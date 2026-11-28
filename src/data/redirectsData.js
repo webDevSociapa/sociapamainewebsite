@@ -25,6 +25,7 @@ export const legacyRedirects = {
   'audit': '/free-website-audit',
   'influencers': '/influencer-marketing-services',
   'influencer-marketing': '/influencer-marketing-services',
+  'influencers-marketplace': '/influencer-marketing-services',
   'creator-vs-influencer': '/influencer-marketing-services',
   'pay-per-click-advertising': '/pay-per-click-ppc-services-india',
   'email-marketing': '/email-marketing-services',

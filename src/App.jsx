@@ -321,7 +321,7 @@ function App() {
             
             <Route path="/about" element={<AboutUs />} />
             <Route path="/our-services" element={<Services />} />
-            <Route path="/influencers-marketplace" element={<Influencer />} />
+            <Route path="/influencers-marketplace" element={<Navigate to="/influencer-marketing-services" replace />} />
             <Route path="/blog" element={<Blog />} />
             <Route path="/blog/:slug" element={<BlogDetail />} />
             <Route path="/career" element={<Career />} />

@@ -90,7 +90,7 @@ export const blogsData = [
   },
   {
     "title": "Turning Customers Into Your Content Creators",
-    "description": "In a world where technology continuously shapes our experiences, geofencing emerges as a fascinating concept. Imagine a digital boundary drawn around a specific geographical area, triggering actions when someone enters or exits it. Sounds intriguing, right? Let's delve deeper into this innovative technology and uncover",
+    "description": "In the ever-evolving world of digital marketing, brands are continually seeking innovative ways to connect with consumers and build trust. One of the most effective strategies to achieve these goals is integrating User-Generated Content (UGC) into your content strategy.",
     "link": "turning-customer",
     "image": "turning-customer-thumb.jpg",
     "localImage": "/images/blog/turning-customer-thumb.jpg"
