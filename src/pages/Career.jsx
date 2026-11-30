@@ -20,6 +20,7 @@ const icons = {
   bd: <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M22 21v-2a4 4 0 0 0-3-3.87" /><path d="M16 3.13a4 4 0 0 1 0 7.75" /></svg>,
   php: <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3" /><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3" /><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5" /></svg>,
   account: <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M21.21 15.89A10 10 0 1 1 8 2.83" /><path d="M22 12A10 10 0 0 0 12 2v10z" /></svg>,
+  camera: <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z" /><circle cx="12" cy="13" r="3" /></svg>,
 
   location: <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" /><circle cx="12" cy="10" r="3" /></svg>,
   briefcase: <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2" /><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" /></svg>,
@@ -83,14 +84,78 @@ export default function Career() {
   };
 
   const jobs = [
-    { title: 'Graphic Designer', exp: '2-5 Years', type: 'Full Time', icon: 'graphic', salary: '₹20,000 - ₹33,000/m' },
-    { title: 'Content Writer', exp: '2-5 Years', type: 'Full Time', icon: 'content', salary: '₹15,000 - ₹25,000/m' },
-    { title: 'UI Developer', exp: '2-5 Years', type: 'Full Time', icon: 'ui', salary: '₹25,000 - ₹40,000/m' },
-    { title: 'PHP Developer', exp: '2-5 Years', type: 'Full Time', icon: 'php', salary: '₹15,000 - ₹30,000/m' },
-    { title: 'Account Manager', exp: '2-5 Years', type: 'Full Time', icon: 'account', salary: '₹25,000 - ₹45,000/m' },
-    { title: 'Brand Manager', exp: '2-5 Years', type: 'Full Time', icon: 'brand', salary: '₹33,000 - ₹45,000/m' },
-    { title: 'SEO Executive', exp: '2-5 Years', type: 'Full Time', icon: 'seo', salary: '₹16,500 - ₹25,000/m' },
-    { title: 'BD Manager', exp: '2-5 Years', type: 'Full Time', icon: 'bd', salary: '₹16,500 - ₹45,000/m' }
+    {
+      title: 'Sr. Brand Strategist - FMCG Brands + Agency Experience (Mandatory)',
+      location: 'Noida, Uttar Pradesh',
+      exp: '7+ Years Experience',
+      type: 'Full Time',
+      icon: 'brand',
+      salary: 'As per Industry Standards'
+    },
+    {
+      title: 'Social Media & Account Manager (FMCG Creative Agency Exp. Mandatory)',
+      location: 'Noida, Uttar Pradesh',
+      exp: 'Agency Experience Mandatory',
+      type: 'Full Time',
+      icon: 'social',
+      salary: 'As per Industry Standards'
+    },
+    {
+      title: 'Graphic + UI/UX + Motion Designer (Creative Agency Exp. - FMCG Mandatory)',
+      location: 'New Delhi, Delhi',
+      exp: 'Agency Experience Mandatory',
+      type: 'Full Time',
+      icon: 'graphic',
+      salary: 'As per Industry Standards'
+    },
+    {
+      title: 'Content Writer (Social Media, Digital Marketing & Creative Advertising Agency)',
+      location: 'Noida, Uttar Pradesh',
+      exp: 'Agency Experience Preferred',
+      type: 'Full Time',
+      icon: 'content',
+      salary: 'As per Industry Standards'
+    },
+    {
+      title: 'Account / Client Servicing Manager (FMCG)',
+      location: 'Noida, Uttar Pradesh',
+      exp: 'Agency Experience Mandatory',
+      type: 'Full Time',
+      icon: 'account',
+      salary: 'As per Industry Standards'
+    },
+    {
+      title: 'Brand Analyst and Presentation Specialist',
+      location: 'Noida, Uttar Pradesh',
+      exp: 'Agency Experience Preferred',
+      type: 'Full Time',
+      icon: 'performance',
+      salary: 'As per Industry Standards'
+    },
+    {
+      title: 'Client Acquisition - Senior Executive (FMCG Creative Agency Mandatory)',
+      location: 'New Delhi, Delhi',
+      exp: '3-4 Years Experience',
+      type: 'Full Time',
+      icon: 'bd',
+      salary: 'As per Industry Standards'
+    },
+    {
+      title: 'Photographer (Product & Recipe Videography)',
+      location: 'Noida, Uttar Pradesh',
+      exp: 'Product & Recipe Shoot Experience',
+      type: 'Full Time',
+      icon: 'camera',
+      salary: 'As per Industry Standards'
+    },
+    {
+      title: 'Executive - Social Media & Content Creation (FMCG Creative Agency Preferred)',
+      location: 'New Delhi, Delhi',
+      exp: '2-4 Years Experience',
+      type: 'Full Time',
+      icon: 'social',
+      salary: 'As per Industry Standards'
+    }
   ];
 
   return (
@@ -190,11 +255,11 @@ export default function Career() {
                     <div className="career-job-meta-list">
                       <div className="career-job-meta-item">
                         <div className="career-job-meta-icon">{icons.location}</div>
-                        Sector 116, Noida
+                        {job.location}
                       </div>
                       <div className="career-job-meta-item">
                         <div className="career-job-meta-icon">{icons.briefcase}</div>
-                        {job.exp} Experience
+                        {job.exp}
                       </div>
                       <div className="career-job-meta-item">
                         <div className="career-job-meta-icon">{icons.rupee}</div>
