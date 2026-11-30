@@ -62,6 +62,9 @@ export default function Awards() {
               src={`${base}images/banners/award/award.webp`}
               alt="Best Creative and Digital Agency Award Banner - Sociapa"
               className="responsive-img w-100"
+              width="1920"
+              height="700"
+              decoding="async"
             />
           </picture>
         </div>
@@ -88,9 +91,14 @@ export default function Awards() {
             <div className="awards-featured-img-wrap">
               <img
                 src={`${base}images/outlook-business-achievers-award-2026.webp`}
+                srcSet={`${base}images/outlook-business-achievers-award-2026-400w.webp 400w, ${base}images/outlook-business-achievers-award-2026.webp 582w`}
+                sizes="(max-width: 768px) 100vw, 480px"
                 alt="Outlook Business Spotlight Achievers Awards 2026 — Innovative Digital & Creative Agency of the Year — Sociapa"
                 className="awards-featured-img"
+                width="582"
+                height="732"
                 loading="lazy"
+                decoding="async"
               />
             </div>
             <div className="awards-featured-content">
@@ -132,9 +140,14 @@ export default function Awards() {
                   <div className="award-card-img-wrapper">
                     <img
                       src={`${base}images/${item.img}`}
+                      srcSet={item.imgSmall ? `${base}images/${item.imgSmall} 400w, ${base}images/${item.img} ${item.width || 800}w` : undefined}
+                      sizes="(max-width: 768px) 100vw, 400px"
                       alt={item.alt}
                       className="award-card-img"
+                      width={item.width || 800}
+                      height={item.height || 500}
                       loading="lazy"
+                      decoding="async"
                     />
                     {/* Category badge */}
                     <div className="award-card-badge">
@@ -274,9 +287,14 @@ export default function Awards() {
               <div className="award-modal-media">
                 <img
                   src={`${base}images/${selectedAward.img}`}
+                  srcSet={selectedAward.imgSmall ? `${base}images/${selectedAward.imgSmall} 400w, ${base}images/${selectedAward.img} ${selectedAward.width || 800}w` : undefined}
+                  sizes="(max-width: 768px) 100vw, 520px"
                   alt={selectedAward.alt}
                   className="award-modal-img"
+                  width={selectedAward.width || 800}
+                  height={selectedAward.height || 500}
                   loading="lazy"
+                  decoding="async"
                 />
                 <div className="award-modal-badge">{selectedAward.tag}</div>
               </div>

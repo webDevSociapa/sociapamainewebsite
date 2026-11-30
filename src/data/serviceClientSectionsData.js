@@ -929,11 +929,11 @@ export const serviceClientSectionsData = {
     "work": [
       {
         "cardNum": "1",
-        "title": "Tennishub.in",
-        "category": "Sports · E-commerce",
-        "description": "Website development and ongoing e-commerce management for an online tennis store.",
+        "title": "Superfood Farm",
+        "category": "Food & FMCG · E-commerce",
+        "description": "Clean, conversion-focused D2C online store for Superfood Farm's natural & clean-label foods.",
         "servicesDelivered": {
-          "raw": "Sitemap and UX planning · UI design for mobile and desktop · Development and CMS · E-commerce and payments where needed · Speed, security and launch support\r\nAlso delivered for this brand: Brand Identity Design, Aggregator Platform Service, SEO | AEO | GEO, Social Media Marketing",
+          "raw": "Sitemap and UX planning · UI design for mobile and desktop · Development and CMS · E-commerce and payments where needed · Speed, security and launch support",
           "core": [
             "Sitemap and UX planning",
             "UI design for mobile and desktop",
@@ -941,55 +941,71 @@ export const serviceClientSectionsData = {
             "E-commerce and payments where needed",
             "Speed, security and launch support"
           ],
-          "alsoDelivered": [
-            "Brand Identity Design",
-            "Aggregator Platform Service",
-            "SEO | AEO | GEO",
-            "Social Media Marketing"
-          ]
-        },
-        "tags": [
-          "Website",
-          "E-commerce",
-          "D2C"
-        ],
-        "link": "https://www.tennishub.in",
-        "imageAlt": "Tennishub.in – Website/App Development",
-        "logo": "images/clients/tennishub.png"
-      },
-      {
-        "cardNum": "2",
-        "title": "Habitat",
-        "category": "Kitchenware · E-commerce",
-        "description": "Online store for a premium kitchenware brand, designed for mobile ordering and gifting.",
-        "servicesDelivered": {
-          "raw": "Sitemap and UX planning · UI design for mobile and desktop · Development and CMS · E-commerce and payments where needed · Speed, security and launch support\r\nAlso delivered for this brand: Brand Identity Design, Packaging and Design, Brand Strategy",
-          "core": [
-            "Sitemap and UX planning",
-            "UI design for mobile and desktop",
-            "Development and CMS",
-            "E-commerce and payments where needed",
-            "Speed, security and launch support"
-          ],
-          "alsoDelivered": [
-            "Brand Identity Design",
-            "Packaging and Design",
-            "Brand Strategy"
-          ]
+          "alsoDelivered": []
         },
         "tags": [
           "Website",
           "D2C",
-          "Lifestyle"
+          "Food"
         ],
-        "link": "https://habitat.co.in",
-        "imageAlt": "Habitat – Website/App Development",
-        "logo": "images/clients/habitat.png"
+        "link": "https://superfoodfarm.in",
+        "imageAlt": "Superfood Farm – Website/App Development",
+        "logo": "images/clients/superfood_farms.png"
+      },
+      {
+        "cardNum": "2",
+        "title": "Snackpure",
+        "category": "Food & FMCG · E-commerce",
+        "description": "Vibrant D2C e-commerce store for Zuari's healthy snacking brand, built for discovery and repeat orders.",
+        "servicesDelivered": {
+          "raw": "Sitemap and UX planning · UI design for mobile and desktop · Development and CMS · E-commerce and payments where needed · Speed, security and launch support",
+          "core": [
+            "Sitemap and UX planning",
+            "UI design for mobile and desktop",
+            "Development and CMS",
+            "E-commerce and payments where needed",
+            "Speed, security and launch support"
+          ],
+          "alsoDelivered": []
+        },
+        "tags": [
+          "Website",
+          "E-commerce",
+          "FMCG"
+        ],
+        "link": "https://www.snackpure.in",
+        "imageAlt": "Snackpure – Website/App Development",
+        "logo": "images/clients/snackpure-logo.png"
       },
       {
         "cardNum": "3",
-        "title": "Patanjali Nutrela Nutrition",
-        "category": "Nutrition · Website",
+        "title": "Zuari Foods",
+        "category": "Food & FMCG · E-commerce",
+        "description": "D2C online store for Zuari Foods, showcasing everyday grocery staples and specialty food products.",
+        "servicesDelivered": {
+          "raw": "Sitemap and UX planning · UI design for mobile and desktop · Development and CMS · E-commerce and payments where needed · Speed, security and launch support",
+          "core": [
+            "Sitemap and UX planning",
+            "UI design for mobile and desktop",
+            "Development and CMS",
+            "E-commerce and payments where needed",
+            "Speed, security and launch support"
+          ],
+          "alsoDelivered": []
+        },
+        "tags": [
+          "Website",
+          "E-commerce",
+          "Food"
+        ],
+        "link": "https://www.zuarifoods.com",
+        "imageAlt": "Zuari Foods – Website/App Development",
+        "logo": "images/clients/zuari_foods.png"
+      },
+      {
+        "cardNum": "4",
+        "title": "Nutrela Nutrition",
+        "category": "Food & FMCG · Nutrition",
         "description": "A dedicated website for Patanjali Foods' nutrition range.",
         "servicesDelivered": {
           "raw": "Sitemap and UX planning · UI design for mobile and desktop · Development and CMS · E-commerce and payments where needed · Speed, security and launch support\r\nAlso delivered for this brand: Brand Strategy, Social Media Marketing, Aggregator Platform Service",
@@ -1012,16 +1028,16 @@ export const serviceClientSectionsData = {
           "Brand"
         ],
         "link": "https://www.nutrelanutrition.com",
-        "imageAlt": "Patanjali Nutrela Nutrition – Website/App Development",
+        "imageAlt": "Nutrela Nutrition – Website/App Development",
         "logo": "images/clients/nutrela_nutrition.png"
       },
       {
-        "cardNum": "4",
-        "title": "Apis India",
-        "category": "Food · Website",
-        "description": "New website presenting a wide natural-foods portfolio under one brand.",
+        "cardNum": "5",
+        "title": "Kapil Anand Agro",
+        "category": "Food & FMCG · B2B",
+        "description": "Corporate website showcasing manufacturing capability to B2B buyers.",
         "servicesDelivered": {
-          "raw": "Sitemap and UX planning · UI design for mobile and desktop · Development and CMS · E-commerce and payments where needed · Speed, security and launch support\r\nAlso delivered for this brand: Brand Identity Design, Packaging and Design, Brand Strategy, Go To Market",
+          "raw": "Sitemap and UX planning · UI design for mobile and desktop · Development and CMS · E-commerce and payments where needed · Speed, security and launch support\r\nAlso delivered for this brand: Brand Identity Design, Packaging and Design, Brand Strategy, Go To Market, Public Relation",
           "core": [
             "Sitemap and UX planning",
             "UI design for mobile and desktop",
@@ -1033,20 +1049,73 @@ export const serviceClientSectionsData = {
             "Brand Identity Design",
             "Packaging and Design",
             "Brand Strategy",
-            "Go To Market"
+            "Go To Market",
+            "Public Relation"
           ]
         },
         "tags": [
           "Website",
-          "Corporate",
+          "B2B",
+          "Manufacturing"
+        ],
+        "link": "https://kapilanandagro.com",
+        "imageAlt": "Kapil Anand Agro – Website/App Development",
+        "logo": "images/clients/kapil_anand_agro.png"
+      },
+      {
+        "cardNum": "6",
+        "title": "Kesari Sugar",
+        "category": "Food & FMCG · Website",
+        "description": "Website for Kesari Golden Sugar, built to present natural, low-GI sugar to consumers and trade partners.",
+        "servicesDelivered": {
+          "raw": "Sitemap and UX planning · UI design for mobile and desktop · Development and CMS · Speed, security and launch support",
+          "core": [
+            "Sitemap and UX planning",
+            "UI design for mobile and desktop",
+            "Development and CMS",
+            "Speed, security and launch support"
+          ],
+          "alsoDelivered": []
+        },
+        "tags": [
+          "Website",
+          "D2C",
+          "FMCG"
+        ],
+        "link": "https://kesarisugar.com",
+        "imageAlt": "Kesari Sugar – Website/App Development",
+        "logo": "images/clients/Kesari-Logo.png"
+      },
+      {
+        "cardNum": "7",
+        "title": "Apis Arabia",
+        "category": "Food & FMCG · Global Website",
+        "description": "International website for Apis Arabia Foods LLC in Dubai, showcasing honey, dates, and saffron across GCC & global markets.",
+        "servicesDelivered": {
+          "raw": "Sitemap and UX planning · UI design for mobile and desktop · Development and CMS · Speed, security and launch support\r\nAlso delivered for this brand: Brand Identity Design, Packaging and Design, Brand Strategy",
+          "core": [
+            "Sitemap and UX planning",
+            "UI design for mobile and desktop",
+            "Development and CMS",
+            "Speed, security and launch support"
+          ],
+          "alsoDelivered": [
+            "Brand Identity Design",
+            "Packaging and Design",
+            "Brand Strategy"
+          ]
+        },
+        "tags": [
+          "Website",
+          "Global",
           "Food"
         ],
-        "link": "https://www.apisindia.com",
-        "imageAlt": "Apis India – Website/App Development",
+        "link": "https://www.apisarabia.ae",
+        "imageAlt": "Apis Arabia – Website/App Development",
         "logo": "images/clients/apis.png"
       },
       {
-        "cardNum": "5",
+        "cardNum": "8",
         "title": "Vanesa Cosmetics",
         "category": "Fragrance · Website",
         "description": "Website built to present a premium fragrance range to trade partners.",
@@ -1075,12 +1144,36 @@ export const serviceClientSectionsData = {
         "logo": "images/clients/vanesa_cosmetics.jpeg"
       },
       {
-        "cardNum": "6",
-        "title": "Kapil Anand Agro",
-        "category": "B2B · Website",
-        "description": "Corporate website showcasing manufacturing capability to B2B buyers.",
+        "cardNum": "9",
+        "title": "Tatva India",
+        "category": "Health & Wellness · Website",
+        "description": "Corporate website for Tatva Health & Wellness, spotlighting its nutrition-led brands and story.",
         "servicesDelivered": {
-          "raw": "Sitemap and UX planning · UI design for mobile and desktop · Development and CMS · E-commerce and payments where needed · Speed, security and launch support\r\nAlso delivered for this brand: Brand Identity Design, Packaging and Design, Brand Strategy, Go To Market, Public Relation",
+          "raw": "Sitemap and UX planning · UI design for mobile and desktop · Development and CMS · Speed, security and launch support",
+          "core": [
+            "Sitemap and UX planning",
+            "UI design for mobile and desktop",
+            "Development and CMS",
+            "Speed, security and launch support"
+          ],
+          "alsoDelivered": []
+        },
+        "tags": [
+          "Website",
+          "Wellness",
+          "Brand"
+        ],
+        "link": "https://tatvaindia.com",
+        "imageAlt": "Tatva India – Website/App Development",
+        "logo": "images/clients/tatva-logo.png"
+      },
+      {
+        "cardNum": "10",
+        "title": "Habitat",
+        "category": "Kitchenware · E-commerce",
+        "description": "Online store for a premium kitchenware brand, designed for mobile ordering and gifting.",
+        "servicesDelivered": {
+          "raw": "Sitemap and UX planning · UI design for mobile and desktop · Development and CMS · E-commerce and payments where needed · Speed, security and launch support\r\nAlso delivered for this brand: Brand Identity Design, Packaging and Design, Brand Strategy",
           "core": [
             "Sitemap and UX planning",
             "UI design for mobile and desktop",
@@ -1091,19 +1184,47 @@ export const serviceClientSectionsData = {
           "alsoDelivered": [
             "Brand Identity Design",
             "Packaging and Design",
-            "Brand Strategy",
-            "Go To Market",
-            "Public Relation"
+            "Brand Strategy"
           ]
         },
         "tags": [
           "Website",
-          "B2B",
-          "Manufacturing"
+          "D2C",
+          "Lifestyle"
         ],
-        "link": "https://kapilanandagro.com",
-        "imageAlt": "Kapil Anand Agro – Website/App Development",
-        "logo": "images/clients/kapil_anand_agro.png"
+        "link": "https://habitat.co.in",
+        "imageAlt": "Habitat – Website/App Development",
+        "logo": "images/clients/habitat.png"
+      },
+      {
+        "cardNum": "11",
+        "title": "Tennis Hub",
+        "category": "Sports · E-commerce",
+        "description": "Website development and ongoing e-commerce management for an online tennis store.",
+        "servicesDelivered": {
+          "raw": "Sitemap and UX planning · UI design for mobile and desktop · Development and CMS · E-commerce and payments where needed · Speed, security and launch support\r\nAlso delivered for this brand: Brand Identity Design, Aggregator Platform Service, SEO | AEO | GEO, Social Media Marketing",
+          "core": [
+            "Sitemap and UX planning",
+            "UI design for mobile and desktop",
+            "Development and CMS",
+            "E-commerce and payments where needed",
+            "Speed, security and launch support"
+          ],
+          "alsoDelivered": [
+            "Brand Identity Design",
+            "Aggregator Platform Service",
+            "SEO | AEO | GEO",
+            "Social Media Marketing"
+          ]
+        },
+        "tags": [
+          "Website",
+          "E-commerce",
+          "D2C"
+        ],
+        "link": "https://tennishub.in",
+        "imageAlt": "Tennis Hub – Website/App Development",
+        "logo": "images/clients/tennishub.png"
       }
     ]
   },

@@ -155,8 +155,11 @@ export default function PackagingDesign() {
           <div className="service-card">
             <div className="service-icon">
               <img
-                src={`${base}assets/images/services_icons/packaging_design/primary_packaging_design.png`}
+                src={`${base}assets/images/services_icons/packaging_design/primary_packaging_design.webp`}
                 alt="Primary Packaging Design"
+                width="60"
+                height="60"
+                decoding="async"
                 loading="lazy"
               />
             </div>
@@ -175,8 +178,11 @@ export default function PackagingDesign() {
           <div className="service-card">
             <div className="service-icon">
               <img
-                src={`${base}assets/images/services_icons/packaging_design/industry_based_packaging.png`}
+                src={`${base}assets/images/services_icons/packaging_design/industry_based_packaging.webp`}
                 alt="Retail & Offline Sales Packaging"
+                width="60"
+                height="60"
+                decoding="async"
                 loading="lazy"
               />
             </div>
@@ -195,8 +201,11 @@ export default function PackagingDesign() {
           <div className="service-card">
             <div className="service-icon">
               <img
-                src={`${base}assets/images/services_icons/packaging_design/ecommerce_packaging_design.png`}
+                src={`${base}assets/images/services_icons/packaging_design/ecommerce_packaging_design.webp`}
                 alt="Ecommerce Packaging Design"
+                width="60"
+                height="60"
+                decoding="async"
                 loading="lazy"
               />
             </div>
@@ -215,8 +224,11 @@ export default function PackagingDesign() {
           <div className="service-card">
             <div className="service-icon">
               <img
-                src={`${base}assets/images/services_icons/packaging_design/ecommerce_packaging_design.png`}
+                src={`${base}assets/images/services_icons/packaging_design/ecommerce_packaging_design.webp`}
                 alt="Quick Commerce Packaging"
+                width="60"
+                height="60"
+                decoding="async"
                 loading="lazy"
               />
             </div>
@@ -235,8 +247,11 @@ export default function PackagingDesign() {
           <div className="service-card">
             <div className="service-icon">
               <img
-                src={`${base}assets/images/services_icons/packaging_design/industry_based_packaging.png`}
+                src={`${base}assets/images/services_icons/packaging_design/industry_based_packaging.webp`}
                 alt="Industry-Based Packaging"
+                width="60"
+                height="60"
+                decoding="async"
                 loading="lazy"
               />
             </div>
@@ -255,8 +270,11 @@ export default function PackagingDesign() {
           <div className="service-card">
             <div className="service-icon">
               <img
-                src={`${base}assets/images/services_icons/packaging_design/packaging_dieline_and_production.png`}
+                src={`${base}assets/images/services_icons/packaging_design/packaging_dieline_and_production.webp`}
                 alt="Packaging Dieline & Production"
+                width="60"
+                height="60"
+                decoding="async"
                 loading="lazy"
               />
             </div>
@@ -290,6 +308,9 @@ export default function PackagingDesign() {
               <img
                 src={`${base}assets/images/services_icons/packaging_design/adobe_illustrator.svg`}
                 alt="Adobe Illustrator"
+                width="60"
+                height="60"
+                decoding="async"
                 loading="lazy"
               />
             </span>
@@ -300,6 +321,9 @@ export default function PackagingDesign() {
               <img
                 src={`${base}assets/images/services_icons/packaging_design/adobe_photoshop.svg`}
                 alt="Adobe Photoshop"
+                width="60"
+                height="60"
+                decoding="async"
                 loading="lazy"
               />
             </span>
@@ -310,6 +334,9 @@ export default function PackagingDesign() {
               <img
                 src={`${base}assets/images/services_icons/packaging_design/adobe_indesign.svg`}
                 alt="Adobe InDesign"
+                width="60"
+                height="60"
+                decoding="async"
                 loading="lazy"
               />
             </span>
@@ -320,6 +347,9 @@ export default function PackagingDesign() {
               <img
                 src={`${base}assets/images/services_icons/packaging_design/artioscad.svg`}
                 alt="ArtiosCAD"
+                width="60"
+                height="60"
+                decoding="async"
                 loading="lazy"
               />
             </span>
@@ -330,6 +360,9 @@ export default function PackagingDesign() {
               <img
                 src={`${base}assets/images/services_icons/packaging_design/die_cutting_tools.svg`}
                 alt="Die Cutting Tools"
+                width="60"
+                height="60"
+                decoding="async"
                 loading="lazy"
               />
             </span>
@@ -340,6 +373,9 @@ export default function PackagingDesign() {
               <img
                 src={`${base}assets/images/services_icons/packaging_design/pantone.svg`}
                 alt="Pantone Colour System"
+                width="60"
+                height="60"
+                decoding="async"
                 loading="lazy"
               />
             </span>
@@ -350,6 +386,9 @@ export default function PackagingDesign() {
               <img
                 src={`${base}assets/images/services_icons/packaging_design/pre_press_software.svg`}
                 alt="Pre-Press Software"
+                width="60"
+                height="60"
+                decoding="async"
                 loading="lazy"
               />
             </span>
@@ -360,6 +399,9 @@ export default function PackagingDesign() {
               <img
                 src={`${base}assets/images/services_icons/packaging_design/esko_suite.svg`}
                 alt="Esko Suite"
+                width="60"
+                height="60"
+                decoding="async"
                 loading="lazy"
               />
             </span>
@@ -370,6 +412,9 @@ export default function PackagingDesign() {
               <img
                 src={`${base}assets/images/services_icons/packaging_design/3d_mock_up_tools.svg`}
                 alt="3D Mock-Up Tools"
+                width="60"
+                height="60"
+                decoding="async"
                 loading="lazy"
               />
             </span>
@@ -380,6 +425,9 @@ export default function PackagingDesign() {
               <img
                 src={`${base}assets/images/services_icons/packaging_design/fssai_compliance.svg`}
                 alt="FSSAI Compliance"
+                width="60"
+                height="60"
+                decoding="async"
                 loading="lazy"
               />
             </span>
@@ -405,8 +453,11 @@ export default function PackagingDesign() {
           <div className="process-step">
             <div className="step-num">
               <img
-                src={`${base}assets/images/services_icons/packaging_design/brief_and_research.png`}
+                src={`${base}assets/images/services_icons/packaging_design/brief_and_research.webp`}
                 alt="Brief & Research"
+                width="60"
+                height="60"
+                decoding="async"
                 loading="lazy"
               />
             </div>
@@ -416,8 +467,11 @@ export default function PackagingDesign() {
           <div className="process-step">
             <div className="step-num">
               <img
-                src={`${base}assets/images/services_icons/packaging_design/concept_design.png`}
+                src={`${base}assets/images/services_icons/packaging_design/concept_design.webp`}
                 alt="Concept Design"
+                width="60"
+                height="60"
+                decoding="async"
                 loading="lazy"
               />
             </div>
@@ -427,8 +481,11 @@ export default function PackagingDesign() {
           <div className="process-step">
             <div className="step-num">
               <img
-                src={`${base}assets/images/services_icons/packaging_design/concept_design.png`}
+                src={`${base}assets/images/services_icons/packaging_design/concept_design.webp`}
                 alt="Refinement"
+                width="60"
+                height="60"
+                decoding="async"
                 loading="lazy"
               />
             </div>
@@ -438,8 +495,11 @@ export default function PackagingDesign() {
           <div className="process-step">
             <div className="step-num">
               <img
-                src={`${base}assets/images/services_icons/packaging_design/dieline_and_pre_press.png`}
+                src={`${base}assets/images/services_icons/packaging_design/dieline_and_pre_press.webp`}
                 alt="Dieline & Pre-Press"
+                width="60"
+                height="60"
+                decoding="async"
                 loading="lazy"
               />
             </div>
@@ -449,8 +509,11 @@ export default function PackagingDesign() {
           <div className="process-step">
             <div className="step-num">
               <img
-                src={`${base}assets/images/services_icons/packaging_design/packaging_dieline_and_production.png`}
+                src={`${base}assets/images/services_icons/packaging_design/packaging_dieline_and_production.webp`}
                 alt="Print-Ready Delivery"
+                width="60"
+                height="60"
+                decoding="async"
                 loading="lazy"
               />
             </div>
@@ -474,8 +537,11 @@ export default function PackagingDesign() {
           <div className="why-card">
             <div className="why-icon">
               <img
-                src={`${base}assets/images/services_icons/packaging_design/channel_specific_expertise.png`}
+                src={`${base}assets/images/services_icons/packaging_design/channel_specific_expertise.webp`}
                 alt="Channel-Specific Expertise"
+                width="60"
+                height="60"
+                decoding="async"
                 loading="lazy"
               />
             </div>
@@ -485,8 +551,11 @@ export default function PackagingDesign() {
           <div className="why-card">
             <div className="why-icon">
               <img
-                src={`${base}assets/images/services_icons/packaging_design/consumer_research_led_design.png`}
+                src={`${base}assets/images/services_icons/packaging_design/consumer_research_led_design.webp`}
                 alt="Consumer Research-Led Design"
+                width="60"
+                height="60"
+                decoding="async"
                 loading="lazy"
               />
             </div>
@@ -496,8 +565,11 @@ export default function PackagingDesign() {
           <div className="why-card">
             <div className="why-icon">
               <img
-                src={`${base}assets/images/services_icons/packaging_design/compliance_ready_packaging.png`}
+                src={`${base}assets/images/services_icons/packaging_design/compliance_ready_packaging.webp`}
                 alt="Compliance-Ready Packaging"
+                width="60"
+                height="60"
+                decoding="async"
                 loading="lazy"
               />
             </div>
@@ -509,6 +581,9 @@ export default function PackagingDesign() {
               <img
                 src={`${base}assets/images/services_icons/packaging_design/die_cutting_tools.svg`}
                 alt="Print Production Support"
+                width="60"
+                height="60"
+                decoding="async"
                 loading="lazy"
               />
             </div>
@@ -518,8 +593,11 @@ export default function PackagingDesign() {
           <div className="why-card">
             <div className="why-icon">
               <img
-                src={`${base}assets/images/services_icons/packaging_design/digital_and_print_optimised.png`}
+                src={`${base}assets/images/services_icons/packaging_design/digital_and_print_optimised.webp`}
                 alt="Digital & Print Optimised"
+                width="60"
+                height="60"
+                decoding="async"
                 loading="lazy"
               />
             </div>
@@ -529,8 +607,11 @@ export default function PackagingDesign() {
           <div className="why-card">
             <div className="why-icon">
               <img
-                src={`${base}assets/images/services_icons/packaging_design/compliance_ready_packaging.png`}
+                src={`${base}assets/images/services_icons/packaging_design/compliance_ready_packaging.webp`}
                 alt="Sustainable Packaging Options"
+                width="60"
+                height="60"
+                decoding="async"
                 loading="lazy"
               />
             </div>

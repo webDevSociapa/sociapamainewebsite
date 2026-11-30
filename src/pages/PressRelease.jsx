@@ -4,7 +4,7 @@ import './PressRelease.css';
 
 const pressArticles = [
   {
-    img: 'madhusudn-pr.jpg',
+    img: 'madhusudn-pr.webp',
     alt: 'Sociapa wins digital and creative mandate for Creamy Foods Limited',
     category: 'Digital & Creative Mandate',
     title: 'Sociapa wins the digital and creative mandate for Creamy Foods Limited',
@@ -13,7 +13,7 @@ const pressArticles = [
     source: 'Social Samosa'
   },
   {
-    img: 'tennisHub.jpg',
+    img: 'tennisHub.webp',
     alt: 'Sociapa secures Tennishub digital mandate',
     category: 'Digital Mandate',
     title: "Sociapa secures Tennishub's digital mandate, enhancing online presence",
@@ -22,7 +22,7 @@ const pressArticles = [
     source: 'Sociapa News'
   },
   {
-    img: 'sociapa-patanjali.jpg',
+    img: 'sociapa-patanjali.webp',
     alt: "Sociapa bags digital mandate for Patanjali's Nutrela Nutrition",
     category: 'Health & Nutrition',
     title: 'Sociapa bags digital mandate for Patanjali’s Nutrela Nutrition',
@@ -31,7 +31,7 @@ const pressArticles = [
     source: 'MediaNews4U'
   },
   {
-    img: 'kesari.jpg',
+    img: 'kesari.webp',
     alt: 'Sociapa bags digital mandate for Kesari Golden Sugar',
     category: 'FMCG Mandate',
     title: 'Sociapa bags the digital mandate for Tatva Health and Wellness’ Kesari Golden Sugar',
@@ -40,7 +40,7 @@ const pressArticles = [
     source: 'Social Samosa'
   },
   {
-    img: 'sociapa-sunstaller-banner.jpg',
+    img: 'sociapa-sunstaller-banner.webp',
     alt: 'Sociapa bags digital mandate for Sun Stellar',
     category: 'CleanTech Mandate',
     title: 'Sociapa bags the digital mandate for Sun Stellar',
@@ -49,7 +49,7 @@ const pressArticles = [
     source: 'Social Samosa'
   },
   {
-    img: 'vedaPress.jpg',
+    img: 'vedaPress.webp',
     alt: 'Sociapa bags digital & creative mandate for House of Veda',
     category: 'Ayurveda & Wellness',
     title: 'Sociapa bags digital & creative mandate for House of Veda',
@@ -58,7 +58,7 @@ const pressArticles = [
     source: 'Exchange4Media'
   },
   {
-    img: 'frenchPress.jpg',
+    img: 'frenchPress.webp',
     alt: 'Sociapa bags digital and creative mandate for French Essence',
     category: 'Fragrance & Lifestyle',
     title: 'Sociapa bags digital and creative mandate for French Essence',
@@ -67,7 +67,7 @@ const pressArticles = [
     source: 'Exchange4Media'
   },
   {
-    img: 'mpridePress.jpg',
+    img: 'mpridePress.webp',
     alt: 'Sociapa bags marketing mandate for Mother’s Pride and Evergreen Public School',
     category: 'Education Sector',
     title: 'Sociapa bags the marketing mandate for Mother’s Pride, Noida and social mandate for Evergreen Public School',
@@ -76,7 +76,7 @@ const pressArticles = [
     source: 'Afaqs!'
   },
   {
-    img: 'takufuPress.jpg',
+    img: 'takufuPress.webp',
     alt: 'The Marketing Agency Sociapa Bags the Digital Mandate for Takufu Dubai',
     category: 'International / Dubai',
     title: 'The Marketing Agency Sociapa Bags the Digital Mandate for Takufu – Home Décor Brand in Dubai',
@@ -85,7 +85,7 @@ const pressArticles = [
     source: 'APN News'
   },
   {
-    img: 'brandMarkPress.jpg',
+    img: 'brandMarkPress.webp',
     alt: 'Sociapa brings Effective solutions for brands via Marketing Tools',
     category: 'Agency Growth',
     title: 'Sociapa brings Effective solutions for brands via Marketing Tools',
@@ -94,7 +94,7 @@ const pressArticles = [
     source: 'Media Bulletins'
   },
   {
-    img: 'laAmePress.jpg',
+    img: 'laAmePress.webp',
     alt: 'Sociapa bags the brand mandate for La Americana',
     category: 'Gourmet FMCG',
     title: 'Sociapa bags the brand mandate for La Americana',
@@ -103,7 +103,7 @@ const pressArticles = [
     source: 'MediaNews4U'
   },
   {
-    img: 'bonnAmericanaPR.jpg',
+    img: 'bonnAmericanaPR.webp',
     alt: 'Sociapa bags digital mandate for Bonn and Americana biscuits',
     category: 'Bakery & FMCG',
     title: 'Sociapa bags digital mandate for Bonn and Americana biscuits',
@@ -112,7 +112,7 @@ const pressArticles = [
     source: 'Exchange4Media'
   },
   {
-    img: 'apis-milind-pr.jpg',
+    img: 'apis-milind-pr.webp',
     alt: 'Sociapa bags PR & digital mandate for Apis India and Milind Soman association',
     category: 'Celebrity Campaign',
     title: 'Sociapa bags PR & digital mandate for Apis India and Milind Soman association',
@@ -121,7 +121,7 @@ const pressArticles = [
     source: 'Social Samosa'
   },
   {
-    img: 'sociapaBis.jpg',
+    img: 'sociapaBis.webp',
     alt: 'The Marketing Agency Sociapa bags project for Bureau of Indian Standard',
     category: 'National Standards & PSU',
     title: 'The Marketing Agency Sociapa bags project for Bureau of Indian Standard',
@@ -130,7 +130,7 @@ const pressArticles = [
     source: 'MediaNews4U'
   },
   {
-    img: 'et-award-800x400.jpg',
+    img: 'et-award-800x400.webp',
     alt: 'ET Leadership Excellence Awards 2023 - Sociapa Honored',
     category: 'National Recognition',
     title: 'ET Leadership Excellence Awards 2023 — Sociapa Honored',
@@ -210,9 +210,14 @@ export default function PressRelease() {
               {/* Image */}
               <div className="pr-featured-img-inner">
                 <img
-                  src={`${base}images/sociapa-outlook-business-800x400.jpg`}
+                  src={`${base}images/sociapa-outlook-business-800x400.webp`}
+                  srcSet={`${base}images/sociapa-outlook-business-800x400-400w.webp 400w, ${base}images/sociapa-outlook-business-800x400.webp 800w`}
+                  sizes="(max-width: 768px) 100vw, 560px"
                   alt="Sociapa - Outlook Business Spotlight Achievers Awards 2026"
+                  width="800"
+                  height="400"
                   loading="lazy"
+                  decoding="async"
                 />
                 <div className="pr-featured-img-badge">
                   Featured Recognition 2026
@@ -264,9 +269,14 @@ export default function PressRelease() {
                 <div className="press-card-img-wrapper">
                   <img
                     src={`${base}images/${article.img}`}
+                    srcSet={`${base}images/${article.img.replace('.webp', '-400w.webp')} 400w, ${base}images/${article.img} 800w`}
+                    sizes="(max-width: 768px) 100vw, 400px"
                     alt={article.alt}
                     className="press-card-img"
+                    width="800"
+                    height="400"
                     loading="lazy"
+                    decoding="async"
                   />
                   {/* Category badge */}
                   <div className="press-card-badge">
