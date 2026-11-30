@@ -220,6 +220,15 @@ export default function ProjectsTab() {
   // ── 4. REAL CLIENT WEBSITES DATA (From Web Development Services) ──
   const websitesData = [
     {
+      id: 'apis-india',
+      logo: `${base}images/clients/apis.png`,
+      brand: 'FOOD & FMCG · WEBSITE',
+      title: 'Apis India',
+      desc: 'Corporate and product showcase website for Apis India, presenting its honey, dates, jams, green tea, and pantry range across India and global markets.',
+      tags: ['Website', 'FMCG', 'Food'],
+      link: 'https://apisindia.com/en',
+    },
+    {
       id: 'superfood-farm',
       logo: `${base}images/clients/superfood_farms.png`,
       brand: 'FOOD & FMCG · E-COMMERCE',

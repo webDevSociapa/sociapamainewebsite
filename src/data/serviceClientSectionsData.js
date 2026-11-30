@@ -929,6 +929,35 @@ export const serviceClientSectionsData = {
     "work": [
       {
         "cardNum": "1",
+        "title": "Apis India",
+        "category": "Food & FMCG · Website",
+        "description": "Corporate and product showcase website for Apis India, presenting its honey, dates, jams, green tea, and pantry range across India and global markets.",
+        "servicesDelivered": {
+          "raw": "Sitemap and UX planning · UI design for mobile and desktop · Development and CMS · Speed, security and launch support\r\nAlso delivered for this brand: Brand Identity Design, Packaging and Design, Brand Strategy, Go To Market",
+          "core": [
+            "Sitemap and UX planning",
+            "UI design for mobile and desktop",
+            "Development and CMS",
+            "Speed, security and launch support"
+          ],
+          "alsoDelivered": [
+            "Brand Identity Design",
+            "Packaging and Design",
+            "Brand Strategy",
+            "Go To Market"
+          ]
+        },
+        "tags": [
+          "Website",
+          "FMCG",
+          "Food"
+        ],
+        "link": "https://apisindia.com/en",
+        "imageAlt": "Apis India – Website/App Development",
+        "logo": "images/clients/apis.png"
+      },
+      {
+        "cardNum": "2",
         "title": "Superfood Farm",
         "category": "Food & FMCG · E-commerce",
         "description": "Clean, conversion-focused D2C online store for Superfood Farm's natural & clean-label foods.",
@@ -953,7 +982,7 @@ export const serviceClientSectionsData = {
         "logo": "images/clients/superfood_farms.png"
       },
       {
-        "cardNum": "2",
+        "cardNum": "3",
         "title": "Snackpure",
         "category": "Food & FMCG · E-commerce",
         "description": "Vibrant D2C e-commerce store for Zuari's healthy snacking brand, built for discovery and repeat orders.",
@@ -978,7 +1007,7 @@ export const serviceClientSectionsData = {
         "logo": "images/clients/snackpure-logo.png"
       },
       {
-        "cardNum": "3",
+        "cardNum": "4",
         "title": "Zuari Foods",
         "category": "Food & FMCG · E-commerce",
         "description": "D2C online store for Zuari Foods, showcasing everyday grocery staples and specialty food products.",
@@ -1003,7 +1032,7 @@ export const serviceClientSectionsData = {
         "logo": "images/clients/zuari_foods.png"
       },
       {
-        "cardNum": "4",
+        "cardNum": "5",
         "title": "Nutrela Nutrition",
         "category": "Food & FMCG · Nutrition",
         "description": "A dedicated website for Patanjali Foods' nutrition range.",
@@ -1032,7 +1061,7 @@ export const serviceClientSectionsData = {
         "logo": "images/clients/nutrela_nutrition.png"
       },
       {
-        "cardNum": "5",
+        "cardNum": "6",
         "title": "Kapil Anand Agro",
         "category": "Food & FMCG · B2B",
         "description": "Corporate website showcasing manufacturing capability to B2B buyers.",
@@ -1063,7 +1092,7 @@ export const serviceClientSectionsData = {
         "logo": "images/clients/kapil_anand_agro.png"
       },
       {
-        "cardNum": "6",
+        "cardNum": "7",
         "title": "Kesari Sugar",
         "category": "Food & FMCG · Website",
         "description": "Website for Kesari Golden Sugar, built to present natural, low-GI sugar to consumers and trade partners.",
@@ -1087,7 +1116,7 @@ export const serviceClientSectionsData = {
         "logo": "images/clients/Kesari-Logo.png"
       },
       {
-        "cardNum": "7",
+        "cardNum": "8",
         "title": "Apis Arabia",
         "category": "Food & FMCG · Global Website",
         "description": "International website for Apis Arabia Foods LLC in Dubai, showcasing honey, dates, and saffron across GCC & global markets.",
@@ -1115,7 +1144,7 @@ export const serviceClientSectionsData = {
         "logo": "images/clients/apis.png"
       },
       {
-        "cardNum": "8",
+        "cardNum": "9",
         "title": "Vanesa Cosmetics",
         "category": "Fragrance · Website",
         "description": "Website built to present a premium fragrance range to trade partners.",
@@ -1144,7 +1173,7 @@ export const serviceClientSectionsData = {
         "logo": "images/clients/vanesa_cosmetics.jpeg"
       },
       {
-        "cardNum": "9",
+        "cardNum": "10",
         "title": "Tatva India",
         "category": "Health & Wellness · Website",
         "description": "Corporate website for Tatva Health & Wellness, spotlighting its nutrition-led brands and story.",
@@ -1168,7 +1197,7 @@ export const serviceClientSectionsData = {
         "logo": "images/clients/tatva-logo.png"
       },
       {
-        "cardNum": "10",
+        "cardNum": "11",
         "title": "Habitat",
         "category": "Kitchenware · E-commerce",
         "description": "Online store for a premium kitchenware brand, designed for mobile ordering and gifting.",
@@ -1197,7 +1226,7 @@ export const serviceClientSectionsData = {
         "logo": "images/clients/habitat.png"
       },
       {
-        "cardNum": "11",
+        "cardNum": "12",
         "title": "Tennis Hub",
         "category": "Sports · E-commerce",
         "description": "Website development and ongoing e-commerce management for an online tennis store.",
