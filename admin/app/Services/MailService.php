@@ -324,6 +324,9 @@ class MailService
             $adminHtml = self::buildEmailTemplate("New Career Application", $fields, "Sociapa Careers • {$date}");
 
             self::sendToAdmins($adminSubject, $adminHtml, $email, $name);
+            if (!in_array('hello@sociapa.com', self::getAdminRecipients(), true)) {
+                self::sendSmtpEmail('hello@sociapa.com', $adminSubject, $adminHtml, $email, $name);
+            }
 
             // User Confirmation Email (DISABLED - Only Admin gets enquiry emails)
             if (self::$sendUserConfirmation && !empty($email) && filter_var($email, FILTER_VALIDATE_EMAIL)) {

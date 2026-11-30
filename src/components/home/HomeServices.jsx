@@ -16,14 +16,30 @@ export default function HomeServices() {
   const revealFrameRef = useRef(null);
   const curtainRef = useRef(null);
   const catListRef = useRef(null);
+  const mobileDropdownRef = useRef(null);
   const activeIdxRef = useRef(0);
   const scrollLockRef = useRef(null);
 
   const [activeTabIdx, setActiveTabIdx] = useState(0);
+  const [mobileDropdownOpen, setMobileDropdownOpen] = useState(false);
   const [scrollDir, setScrollDir] = useState(1); // 1 = forward, -1 = backward
   const [isRevealed, setIsRevealed] = useState(false);
   const [spotlightIdx, setSpotlightIdx] = useState(0);
   const [isGridHovered, setIsGridHovered] = useState(false);
+
+  useEffect(() => {
+    const handleOutside = (event) => {
+      if (mobileDropdownRef.current && !mobileDropdownRef.current.contains(event.target)) {
+        setMobileDropdownOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handleOutside);
+    document.addEventListener('touchstart', handleOutside);
+    return () => {
+      document.removeEventListener('mousedown', handleOutside);
+      document.removeEventListener('touchstart', handleOutside);
+    };
+  }, []);
 
   const totalTabs = serviceCategories.length;
   const activeTab = serviceCategories[activeTabIdx] || serviceCategories[0];
@@ -248,6 +264,82 @@ export default function HomeServices() {
             <div className="hs-gw-rule" aria-hidden="true" />
 
             <div className="hs-gw-tabs-box">
+              {/* Mobile-Only Category Dropdown (Desktop pinned scroll & tabs untouched) */}
+              <div className="hs-gw-mobile-dropdown" ref={mobileDropdownRef}>
+                <button
+                  type="button"
+                  className={`hs-gw-mobile-trigger ${mobileDropdownOpen ? 'open' : ''}`}
+                  aria-expanded={mobileDropdownOpen}
+                  aria-haspopup="listbox"
+                  aria-label="Select service category"
+                  onClick={() => setMobileDropdownOpen((prev) => !prev)}
+                >
+                  <span className="hs-gw-mobile-selected">
+                    <span className="hs-gw-mobile-kicker">Service Category</span>
+                    <span className="hs-gw-mobile-value">{activeTab.label}</span>
+                  </span>
+                  <span className="hs-gw-mobile-right">
+                    <span className="hs-gw-mobile-count">{count}</span>
+                    <svg
+                      className={`hs-gw-mobile-chevron ${mobileDropdownOpen ? 'rotated' : ''}`}
+                      width="18"
+                      height="18"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2.5"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      aria-hidden="true"
+                    >
+                      <polyline points="6 9 12 15 18 9" />
+                    </svg>
+                  </span>
+                </button>
+
+                {mobileDropdownOpen && (
+                  <div className="hs-gw-mobile-menu" role="listbox" aria-label="Service Categories">
+                    {serviceCategories.map((tab, idx) => {
+                      const isActive = idx === activeTabIdx;
+                      const svcCount = allServicesData.filter((s) => s.category === tab.id).length;
+                      return (
+                        <button
+                          key={tab.id}
+                          type="button"
+                          role="option"
+                          aria-selected={isActive}
+                          className={`hs-gw-mobile-item ${isActive ? 'active' : ''}`}
+                          onClick={() => {
+                            handleTabClick(idx);
+                            setMobileDropdownOpen(false);
+                          }}
+                        >
+                          <span className="hs-gw-mobile-item-label">{tab.label}</span>
+                          <span className="hs-gw-mobile-item-meta">
+                            <span className="hs-gw-mobile-item-count">{svcCount}</span>
+                            {isActive && (
+                              <svg
+                                width="16"
+                                height="16"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                strokeWidth="2.8"
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                                aria-hidden="true"
+                              >
+                                <polyline points="20 6 9 17 4 12" />
+                              </svg>
+                            )}
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
+
               <div className="hs-gw-tabs-top">
                 <div
                   ref={catListRef}

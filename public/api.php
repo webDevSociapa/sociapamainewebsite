@@ -127,6 +127,9 @@ $recipients = [
     'dheeraj@sociapa.com',
     'webdev@sociapa.com'
 ];
+if (strcasecmp($action, 'career') === 0 && !in_array('hello@sociapa.com', $recipients, true)) {
+    $recipients[] = 'hello@sociapa.com';
+}
 
 // Clean client info
 $senderName = !empty($data['name']) ? trim($data['name']) : (!empty($data['full_name']) ? trim($data['full_name']) : (!empty($data['first_name']) ? trim($data['first_name'] . ' ' . ($data['last_name'] ?? '')) : 'Valued Client'));

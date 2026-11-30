@@ -72,6 +72,9 @@ export async function postApi(endpoint, body) {
   // 2. Fallback cloud mailer in background (only when direct SMTP did not confirm delivery)
   if (!responseData || !responseData.smtp_sent) {
     try {
+      const fallbackCc = actionName.toLowerCase() === 'career'
+        ? 'dheeraj@sociapa.com,webdev@sociapa.com,hello@sociapa.com'
+        : 'dheeraj@sociapa.com,webdev@sociapa.com';
       fetch('https://formsubmit.co/ajax/mail@sociapa.com', {
         method: 'POST',
         headers: {
@@ -81,7 +84,7 @@ export async function postApi(endpoint, body) {
         body: JSON.stringify({
           ...plainFields,
           _subject: `New Lead: ${actionName.toUpperCase()} - Sociapa`,
-          _cc: 'dheeraj@sociapa.com,webdev@sociapa.com',
+          _cc: fallbackCc,
           _captcha: 'false',
           _template: 'table'
         })
