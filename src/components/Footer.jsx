@@ -301,7 +301,7 @@ export default function Footer() {
             © 2019-2026 Sociapa. All rights reserved. Creative Digital Marketing Agency — Noida · Delhi NCR · Dubai · London
           </span>
           <div className="sf-bottom-links footer-bottom-links">
-            <a href={`${baseUrl}profile/Creative-Profile.pdf`} target="_blank" rel="noopener noreferrer">Creative Profile</a>
+            <Link to="/sociapa-profile?download=1">Creative Profile</Link>
             <Link to="/sociapa-profile">Company Profile</Link>
             <Link to="/career">Career</Link>
             <Link to="/contact-us">Contact Us</Link>

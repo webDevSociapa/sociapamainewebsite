@@ -6,6 +6,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { cityServicePagesData } from '../src/data/cityServicePagesData.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -38,7 +39,8 @@ function escapeHtml(str) {
 
 function cleanCanonical(url, fallbackSlug) {
   const raw = (url || `https://sociapa.com/${fallbackSlug}`).trim();
-  return raw.replace('https://www.sociapa.com', 'https://sociapa.com');
+  const nonWww = raw.replace('https://www.sociapa.com', 'https://sociapa.com');
+  return nonWww === 'https://sociapa.com/' ? nonWww : nonWww.replace(/\/+$/, '');
 }
 
 function deriveH1(explicitH1, title) {
@@ -244,6 +246,23 @@ for (const [slug, page] of Object.entries({ ...extraPages, ...csAliases })) {
     canonical: page.canonical,
     ogTitle: page.title,
     ogDescription: page.description,
+  });
+}
+
+// 5. Nested Service x City SEO landing pages (66 routes)
+for (const [routePath, page] of Object.entries(cityServicePagesData)) {
+  const slug = String(routePath || '').trim().replace(/^\/+/, '');
+  if (!slug || routes.has(slug)) continue;
+  const title = (page.title || '').trim();
+  const description = (page.description || '').trim();
+  routes.set(slug, {
+    slug,
+    title,
+    h1: deriveH1(page.h1, title),
+    description,
+    canonical: cleanCanonical(page.canonical, slug),
+    ogTitle: title,
+    ogDescription: description,
   });
 }
 

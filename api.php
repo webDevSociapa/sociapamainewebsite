@@ -120,6 +120,19 @@ if (!$hasFormValue) {
 }
 
 $action = isset($_GET['action']) ? trim($_GET['action']) : (isset($data['action']) ? trim($data['action']) : 'lead');
+if (strcasecmp($action, 'profile-download') === 0) {
+    $pName  = trim((string)($data['name'] ?? ''));
+    $pPhone = trim((string)($data['phone'] ?? ($data['mobile'] ?? '')));
+    $pEmail = trim((string)($data['email'] ?? ''));
+    if ($pName === '' || $pPhone === '' || !filter_var($pEmail, FILTER_VALIDATE_EMAIL)) {
+        http_response_code(422);
+        echo json_encode([
+            'success' => false,
+            'message' => 'Please provide your name, mobile number, and a valid email address.'
+        ]);
+        exit;
+    }
+}
 $actionTitle = ucwords(str_replace(['-', '_', '/'], ' ', $action));
 
 $recipients = [
@@ -145,9 +158,14 @@ $date = date('d M Y, h:i A') . ' IST';
 $rowsHtml = '';
 foreach ($data as $k => $v) {
     if (strpos($k, '_') === 0) continue; // skip internal metadata like _cc, _template
+    if (strcasecmp($action, 'profile-download') === 0 && in_array(strtolower((string)$k), ['pdf_file', 'source'], true)) continue;
     if (is_array($v)) $v = implode(', ', $v);
     $label = ucwords(str_replace(['_', '-'], ' ', $k));
-    $cleanVal = htmlspecialchars((string)$v, ENT_QUOTES, 'UTF-8');
+    $valStr = trim((string)$v);
+    if ($valStr === '' && strcasecmp((string)$k, 'message') === 0) {
+        $valStr = 'Not provided';
+    }
+    $cleanVal = htmlspecialchars($valStr, ENT_QUOTES, 'UTF-8');
     $rowsHtml .= "
     <tr style='border-bottom:1px solid #f1f5f9;'>
         <td style='padding:12px 16px;font-size:12px;color:#64748b;font-weight:700;text-transform:uppercase;width:35%;'>{$label}</td>
@@ -188,9 +206,13 @@ $htmlBody = "
 </html>";
 
 /**
- * Load SMTP credentials from environment or untracked .env file.
+ * Load key=value settings from untracked .env files once.
  */
-function loadSociapaSmtpConfig(): array {
+function loadSociapaEnvVars(): array {
+    static $cached = null;
+    if ($cached !== null) {
+        return $cached;
+    }
     $env = [];
     $candidates = [
         __DIR__ . '/.env',
@@ -214,23 +236,84 @@ function loadSociapaSmtpConfig(): array {
             }
         }
     }
-    $get = function(string $primary, string $fallback = '', string $default = '') use ($env): string {
-        $val = getenv($primary);
-        if ($val !== false && $val !== '') return (string)$val;
-        if (!empty($env[$primary])) return $env[$primary];
-        if ($fallback !== '') {
-            $fVal = getenv($fallback);
-            if ($fVal !== false && $fVal !== '') return (string)$fVal;
-            if (!empty($env[$fallback])) return $env[$fallback];
-        }
-        return $default;
-    };
+    $cached = $env;
+    return $cached;
+}
+
+function getSociapaEnvValue(string $primary, string $fallback = '', string $default = ''): string {
+    $env = loadSociapaEnvVars();
+    $val = getenv($primary);
+    if ($val !== false && $val !== '') return (string)$val;
+    if (!empty($env[$primary])) return $env[$primary];
+    if ($fallback !== '') {
+        $fVal = getenv($fallback);
+        if ($fVal !== false && $fVal !== '') return (string)$fVal;
+        if (!empty($env[$fallback])) return $env[$fallback];
+    }
+    return $default;
+}
+
+/**
+ * Load SMTP credentials from environment or untracked .env file.
+ */
+function loadSociapaSmtpConfig(): array {
     return [
-        'host' => $get('SMTP_HOST', 'MAIL_HOST', 'smtp.gmail.com'),
-        'port' => (int)$get('SMTP_PORT', 'MAIL_PORT', '465'),
-        'user' => $get('SMTP_USER', 'MAIL_USERNAME', 'webdev@sociapa.com'),
-        'pass' => $get('SMTP_PASS', 'MAIL_PASSWORD', ''),
+        'host' => getSociapaEnvValue('SMTP_HOST', 'MAIL_HOST', 'smtp.gmail.com'),
+        'port' => (int)getSociapaEnvValue('SMTP_PORT', 'MAIL_PORT', '465'),
+        'user' => getSociapaEnvValue('SMTP_USER', 'MAIL_USERNAME', 'webdev@sociapa.com'),
+        'pass' => getSociapaEnvValue('SMTP_PASS', 'MAIL_PASSWORD', ''),
     ];
+}
+
+/**
+ * Save profile download lead directly to MySQL database via PDO.
+ */
+function saveProfileDownloadLead(array $data, string $senderName, string $senderPhone, string $senderEmail, string $messageText): bool {
+    if (!class_exists('PDO')) {
+        return false;
+    }
+    $host = getSociapaEnvValue('DB_HOST', '', '127.0.0.1');
+    $port = getSociapaEnvValue('DB_PORT', '', '3306');
+    $db   = getSociapaEnvValue('DB_DATABASE', '', 'sociapa_admin');
+    $user = getSociapaEnvValue('DB_USERNAME', '', 'root');
+    $pass = getSociapaEnvValue('DB_PASSWORD', '', '');
+
+    try {
+        $dsn = "mysql:host={$host};port={$port};dbname={$db};charset=utf8mb4";
+        $pdo = new PDO($dsn, $user, $pass, [
+            PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+            PDO::ATTR_TIMEOUT => 5,
+        ]);
+        $pdo->exec("
+            CREATE TABLE IF NOT EXISTS `profile_downloads` (
+                `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+                `name` VARCHAR(255) NOT NULL,
+                `phone` VARCHAR(50) NOT NULL,
+                `email` VARCHAR(255) NOT NULL,
+                `message` TEXT NULL,
+                `pdf_file` VARCHAR(255) NULL,
+                `source` VARCHAR(255) NULL,
+                `ip_address` VARCHAR(45) NULL,
+                `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+            ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
+        ");
+        $stmt = $pdo->prepare("
+            INSERT INTO `profile_downloads` (`name`, `phone`, `email`, `message`, `pdf_file`, `source`, `ip_address`)
+            VALUES (:name, :phone, :email, :message, :pdf_file, :source, :ip_address)
+        ");
+        $stmt->execute([
+            ':name'       => mb_substr($senderName, 0, 255),
+            ':phone'      => mb_substr($senderPhone, 0, 50),
+            ':email'      => mb_substr($senderEmail, 0, 255),
+            ':message'    => $messageText !== '' ? $messageText : null,
+            ':pdf_file'   => mb_substr((string)($data['pdf_file'] ?? 'Sociapa-Profile-2026.pdf'), 0, 255),
+            ':source'     => mb_substr((string)($data['source'] ?? '/sociapa-profile'), 0, 255),
+            ':ip_address' => isset($_SERVER['REMOTE_ADDR']) ? mb_substr((string)$_SERVER['REMOTE_ADDR'], 0, 45) : '127.0.0.1',
+        ]);
+        return true;
+    } catch (\Throwable $e) {
+        return false;
+    }
 }
 
 /**
@@ -338,6 +421,12 @@ function sendDirectSmtp(array $recipients, string $subject, string $htmlContent,
     return (substr($dataRes, 0, 3) === '250');
 }
 
+// 0. Save Company Profile Download lead to MySQL DB when applicable
+$dbSaved = false;
+if (strcasecmp($action, 'profile-download') === 0) {
+    $dbSaved = saveProfileDownloadLead($data, $senderName, $senderPhone, $senderEmail, $messageText);
+}
+
 // 1. Deliver via Direct Gmail SMTP Socket (with attachments if uploaded)
 $mailSent = sendDirectSmtp($recipients, $subject, $htmlBody, $senderEmail, $senderName, $attachments);
 
@@ -379,6 +468,7 @@ try {
 echo json_encode([
     'success'     => true,
     'smtp_sent'   => $mailSent,
+    'db_saved'    => $dbSaved,
     'attachments' => count($attachments),
     'message'     => 'Thank you! Your submission has been received successfully.'
 ]);
