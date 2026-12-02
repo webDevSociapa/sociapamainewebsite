@@ -1,5 +1,5 @@
 import { Routes, Route, useLocation, useNavigate, Navigate } from 'react-router-dom'
-import React, { Suspense, useEffect } from 'react'
+import React, { Suspense, useDeferredValue, useEffect } from 'react'
 import Navbar from './components/Navbar'
 import AnalyticsTracker from './components/AnalyticsTracker'
 import ScrollToTop from './components/ScrollToTop'
@@ -173,6 +173,36 @@ function prefetchRoute(href) {
   } catch (e) {}
 }
 
+/**
+ * Preload the active route chunk before React mounts so direct URL loads
+ * never flash a blank Suspense fallback after replacing the initial HTML shell.
+ */
+export function preloadInitialRoute(pathname) {
+  try {
+    const clean = (pathname || '/').replace(/^\/sociapareact/, '').replace(/\/+$/, '') || '/';
+    if (clean === '/') return Promise.resolve();
+    const loader = routeLoaders[clean] || (() => import('./components/DynamicRouteHandler'));
+    return Promise.race([
+      loader().catch(() => {}),
+      new Promise(resolve => setTimeout(resolve, 1200)),
+    ]);
+  } catch (e) {
+    return Promise.resolve();
+  }
+}
+
+const CORE_PREFETCH_ROUTES = [
+  '/about',
+  '/our-services',
+  '/influencer-marketing-services',
+  '/blog',
+  '/career',
+  '/free-website-audit',
+  '/stories',
+  '/case-studies',
+  '/contact-us',
+];
+
 function useRoutePrefetch() {
   useEffect(() => {
     // Instant prefetch when user interacts with any link (hover, touch, keyboard focus)
@@ -188,17 +218,33 @@ function useRoutePrefetch() {
     document.addEventListener('touchstart', onInteraction, { passive: true });
     document.addEventListener('focusin', onInteraction, { passive: true });
 
+    // Warm up primary navbar routes in idle time after initial render
+    let idleId = null;
+    const warmUp = () => {
+      CORE_PREFETCH_ROUTES.forEach((route) => prefetchRoute(route));
+    };
+    if (typeof window !== 'undefined' && 'requestIdleCallback' in window) {
+      idleId = window.requestIdleCallback(warmUp, { timeout: 2500 });
+    } else {
+      idleId = setTimeout(warmUp, 1500);
+    }
+
     return () => {
       document.removeEventListener('mouseover', onInteraction);
       document.removeEventListener('touchstart', onInteraction);
       document.removeEventListener('focusin', onInteraction);
+      if (idleId !== null) {
+        if (typeof window !== 'undefined' && 'cancelIdleCallback' in window) {
+          window.cancelIdleCallback(idleId);
+        } else {
+          clearTimeout(idleId);
+        }
+      }
     };
   }, []);
 }
 
-function useScrollAnimate() {
-  const location = useLocation();
-
+function useScrollAnimate(activePathname) {
   useEffect(() => {
     if (typeof window === 'undefined' || !('IntersectionObserver' in window)) {
       document.querySelectorAll('.animate-on-scroll').forEach(el => el.classList.add('visible'));
@@ -243,7 +289,7 @@ function useScrollAnimate() {
       observer.disconnect();
       mutObserver.disconnect();
     };
-  }, [location.pathname]);
+  }, [activePathname]);
 }
 
 function useInternalLinkInterceptor() {
@@ -289,26 +335,32 @@ function useInternalLinkInterceptor() {
 }
 
 function App() {
-  useScrollAnimate();
   useRoutePrefetch();
   useInternalLinkInterceptor();
   const location = useLocation();
-  const isProfilePage = location.pathname.includes('sociapa-profile') || location.pathname.includes('calendar-2026');
+  const deferredLocation = useDeferredValue(location);
+  const isNavigating =
+    location.pathname !== deferredLocation.pathname ||
+    location.search !== deferredLocation.search;
+  useScrollAnimate(deferredLocation.pathname);
+  const isProfilePage = deferredLocation.pathname.includes('sociapa-profile') || deferredLocation.pathname.includes('calendar-2026');
 
   return (
     <>
       <ScrollToTop />
       <AnalyticsTracker />
       {!isProfilePage && <Navbar />}
+      {isNavigating && <div className="top-progress-bar" />}
       <main style={{ minHeight: '80vh', position: 'relative' }}>
         <Suspense
           fallback={
             <div className="page-route-loader">
               <div className="top-progress-bar" />
+              <div className="page-route-spinner" aria-hidden="true" />
             </div>
           }
         >
-          <Routes>
+          <Routes location={deferredLocation}>
             <Route path="/" element={<Home />} />
             <Route path="/contact-us" element={<ContactUs />} />
             <Route path="/contact" element={<Navigate to="/contact-us" replace />} />

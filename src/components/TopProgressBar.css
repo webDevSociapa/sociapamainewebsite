@@ -33,3 +33,18 @@
   justify-content: center;
   background: transparent;
 }
+
+.page-route-spinner {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 3px solid rgba(210, 12, 12, 0.14);
+  border-top-color: #d20c0c;
+  animation: routeSpin 0.7s linear infinite;
+}
+
+@keyframes routeSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}

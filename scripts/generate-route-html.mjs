@@ -53,16 +53,20 @@ function deriveH1(explicitH1, title) {
 function injectPrerenderBody(html, h1Text, descText, is404 = false) {
   const escapedH1 = escapeHtml(h1Text);
   const escapedDesc = escapeHtml(descText);
+  const srOnlyStyle = 'position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;';
   const bodyHtml = is404
     ? `    <main id="prerender-route-shell" style="max-width:960px;margin:0 auto;padding:120px 24px 64px;font-family:Inter,Outfit,system-ui,sans-serif;color:#111827;text-align:center;">
       <h1 style="font-size:2.5rem;line-height:1.2;font-weight:800;margin:0 0 16px;color:#D20C0C;">${escapedH1}</h1>
       <p style="font-size:1.05rem;line-height:1.7;color:#4b5563;margin:0 0 28px;">${escapedDesc}</p>
       <a href="${basePrefix}" style="display:inline-block;background:#D20C0C;color:#fff;padding:12px 26px;border-radius:999px;font-weight:700;text-decoration:none;">Return to Home</a>
     </main>`
-    : `    <main id="prerender-route-shell" style="max-width:1100px;margin:0 auto;padding:108px 24px 56px;font-family:Inter,Outfit,system-ui,sans-serif;color:#111827;">
-      <h1 style="font-size:2.2rem;line-height:1.25;font-weight:800;margin:0 0 16px;">${escapedH1}</h1>
-      <p style="font-size:1.05rem;line-height:1.7;color:#4b5563;margin:0 0 24px;">${escapedDesc}</p>
-      <nav aria-label="Primary links" style="display:flex;gap:16px;flex-wrap:wrap;font-size:0.95rem;">
+    : `    <main id="prerender-route-shell" aria-busy="true" style="min-height:75vh;display:flex;align-items:center;justify-content:center;">
+      <div style="position:fixed;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#c10306 0%,#ff3b30 50%,#c10306 100%);z-index:999999;pointer-events:none;"></div>
+      <div aria-hidden="true" style="width:34px;height:34px;border-radius:50%;border:3px solid rgba(210,12,12,0.15);border-top-color:#d20c0c;animation:shellSpin 0.7s linear infinite;"></div>
+      <style>@keyframes shellSpin{to{transform:rotate(360deg)}}</style>
+      <h1 style="${srOnlyStyle}">${escapedH1}</h1>
+      <p style="${srOnlyStyle}">${escapedDesc}</p>
+      <nav aria-label="Primary links" style="${srOnlyStyle}">
         <a href="${basePrefix}">Home</a>
         <a href="${basePrefix}our-services">Services</a>
         <a href="${basePrefix}case-studies">Case Studies</a>
