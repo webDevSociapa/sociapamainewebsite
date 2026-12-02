@@ -75,6 +75,7 @@ export default function AggregatorPlatform() {
         <meta property="og:url" content="https://sociapa.com/aggregator-platform-service" />
         <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
         <meta property="og:locale" content="en_US" />
+        <meta property="og:type" content="website" />
         <meta property="og:site_name" content="SOCIAPA" />
         <meta property="og:image" content="https://sociapa.com/images/sociapa-og-preview.png" />
         <meta property="og:image:width" content="1200" />

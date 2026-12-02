@@ -53,9 +53,9 @@ export default function ApisInfluencerFigmaDetail({ csItem, onDownloadClick }) {
               />
             </div>
             <div className="apis-hero-heading-col">
-              <h2 className="apis-hero-headline">
+              <h1 className="apis-hero-headline">
                 CONNECTING WITH AUDIENCES THROUGH A DIVERSE CREATOR ECOSYSTEM
-              </h2>
+              </h1>
             </div>
           </div>
         </div>
@@ -78,10 +78,10 @@ export default function ApisInfluencerFigmaDetail({ csItem, onDownloadClick }) {
         <div className="apis-container">
           <div className="apis-overview-grid">
             <div className="apis-overview-left">
-              <h1 className="apis-overview-title">
+              <h2 className="apis-overview-title">
                 <span className="serif-red">PROJECT</span>{' '}
                 <span className="serif-dark">OVERVIEW</span>
-              </h1>
+              </h2>
               <p className="apis-overview-tagline">
                 Turning an everyday product into a brand that stands out.
               </p>

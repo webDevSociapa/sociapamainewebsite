@@ -826,6 +826,7 @@ export default function CaseStudies() {
         />
         <meta property="og:site_name" content="SOCIAPA" />
         <meta property="og:type" content="website" />
+        <meta property="og:url" content={activeDetailItem ? `https://sociapa.com/case-studies/${idToSlug[activeDetailItem.id] || activeDetailItem.id}` : 'https://sociapa.com/case-studies'} />
         <meta property="og:title" content={activeDetailItem ? `${activeDetailItem.title} | Sociapa Case Studies` : 'Case Studies | Sociapa — Proven Marketing & Packaging ROI'} />
         <meta property="og:description" content="Explore how Sociapa transforms brands and delivers results. Real case studies across FMCG, celebrity launches, packaging design, and performance marketing." />
         <meta property="og:image" content="https://sociapa.com/images/sociapa-og-preview.png" />

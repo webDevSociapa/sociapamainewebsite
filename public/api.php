@@ -266,17 +266,58 @@ function loadSociapaSmtpConfig(): array {
 }
 
 /**
- * Save profile download lead directly to MySQL database via PDO.
+ * Create a PDO connection to MySQL using environment config (local vs live auto-detected).
  */
-function saveProfileDownloadLead(array $data, string $senderName, string $senderPhone, string $senderEmail, string $messageText): bool {
-    if (!class_exists('PDO')) {
-        return false;
+function getSociapaPdo(): ?PDO {
+    static $pdo = null;
+    static $attempted = false;
+    if ($attempted) {
+        return $pdo;
     }
-    $host = getSociapaEnvValue('DB_HOST', '', '127.0.0.1');
-    $port = getSociapaEnvValue('DB_PORT', '', '3306');
-    $db   = getSociapaEnvValue('DB_DATABASE', '', 'sociapa_admin');
-    $user = getSociapaEnvValue('DB_USERNAME', '', 'root');
-    $pass = getSociapaEnvValue('DB_PASSWORD', '', '');
+    $attempted = true;
+
+    if (!class_exists('PDO')) {
+        return null;
+    }
+
+    $env = loadSociapaEnvVars();
+    $httpHost = strtolower((string)($_SERVER['HTTP_HOST'] ?? $_SERVER['SERVER_NAME'] ?? ''));
+    $isLocal = PHP_OS_FAMILY === 'Windows'
+        || $httpHost === 'localhost'
+        || strpos($httpHost, 'localhost:') === 0
+        || strpos($httpHost, '127.0.0.1') === 0;
+
+    $pick = function (array $keys, string $default = '') use ($env): string {
+        foreach ($keys as $k) {
+            $g = getenv($k);
+            if ($g !== false && $g !== '') {
+                return (string)$g;
+            }
+            if (array_key_exists($k, $env) && $env[$k] !== '') {
+                return (string)$env[$k];
+            }
+        }
+        foreach ($keys as $k) {
+            if (array_key_exists($k, $env)) {
+                return (string)$env[$k];
+            }
+        }
+        return $default;
+    };
+
+    if ($isLocal) {
+        $host = $pick(['DB_LOCAL_HOST', 'DB_HOST'], '127.0.0.1');
+        $port = $pick(['DB_LOCAL_PORT', 'DB_PORT'], '3306');
+        $db   = $pick(['DB_LOCAL_DATABASE', 'DB_DATABASE'], 'sociapa_admin');
+        $user = $pick(['DB_LOCAL_USERNAME', 'DB_USERNAME'], 'root');
+        $pass = $pick(['DB_LOCAL_PASSWORD', 'DB_PASSWORD'], '');
+    } else {
+        $host = $pick(['DB_LIVE_HOST', 'DB_HOST'], '127.0.0.1');
+        $port = $pick(['DB_LIVE_PORT', 'DB_PORT'], '3306');
+        $db   = $pick(['DB_LIVE_DATABASE', 'DB_DATABASE'], 'sociapareact');
+        $user = $pick(['DB_LIVE_USERNAME', 'DB_USERNAME'], 'sociapareact');
+        $pass = $pick(['DB_LIVE_PASSWORD', 'DB_PASSWORD'], '');
+    }
 
     try {
         $dsn = "mysql:host={$host};port={$port};dbname={$db};charset=utf8mb4";
@@ -284,35 +325,325 @@ function saveProfileDownloadLead(array $data, string $senderName, string $sender
             PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
             PDO::ATTR_TIMEOUT => 5,
         ]);
+        return $pdo;
+    } catch (\Throwable $e) {
+        $pdo = null;
+        return null;
+    }
+}
+
+/**
+ * Store an uploaded attachment file on disk (e.g. career resumes) and return relative path.
+ */
+function persistLeadAttachment(array $attachments, string $subFolder = 'resumes'): ?string {
+    if (empty($attachments)) {
+        return null;
+    }
+    $att = $attachments[0];
+    $raw = $att['data'] ?? '';
+    if ($raw === '') {
+        return null;
+    }
+    $subFolder = trim($subFolder, '/\\');
+    $candidates = [
+        __DIR__ . '/admin/storage/app/public/' . $subFolder,
+        dirname(__DIR__) . '/admin/storage/app/public/' . $subFolder,
+        __DIR__ . '/uploads/' . $subFolder,
+    ];
+    foreach ($candidates as $dir) {
+        if (!is_dir($dir)) {
+            @mkdir($dir, 0755, true);
+        }
+        if (is_dir($dir) && is_writable($dir)) {
+            $safeName = preg_replace('/[^A-Za-z0-9._-]/', '_', (string)($att['name'] ?? 'file.pdf'));
+            $fileName = date('Ymd_His') . '_' . bin2hex(random_bytes(4)) . '_' . $safeName;
+            $dest = rtrim($dir, '/\\') . '/' . $fileName;
+            if (@file_put_contents($dest, $raw) !== false) {
+                return $subFolder . '/' . $fileName;
+            }
+        }
+    }
+    return null;
+}
+
+/**
+ * Save profile download lead directly to MySQL database via PDO.
+ */
+function saveProfileDownloadLead(PDO $pdo, array $data, string $senderName, string $senderPhone, string $senderEmail, string $messageText): bool {
+    $pdo->exec("
+        CREATE TABLE IF NOT EXISTS `profile_downloads` (
+            `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+            `name` VARCHAR(255) NOT NULL,
+            `phone` VARCHAR(50) NOT NULL,
+            `email` VARCHAR(255) NOT NULL,
+            `message` TEXT NULL,
+            `pdf_file` VARCHAR(255) NULL,
+            `source` VARCHAR(255) NULL,
+            `ip_address` VARCHAR(45) NULL,
+            `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
+    ");
+    $stmt = $pdo->prepare("
+        INSERT INTO `profile_downloads` (`name`, `phone`, `email`, `message`, `pdf_file`, `source`, `ip_address`)
+        VALUES (:name, :phone, :email, :message, :pdf_file, :source, :ip_address)
+    ");
+    $stmt->execute([
+        ':name'       => mb_substr($senderName, 0, 255),
+        ':phone'      => mb_substr($senderPhone, 0, 50),
+        ':email'      => mb_substr($senderEmail, 0, 255),
+        ':message'    => $messageText !== '' ? $messageText : null,
+        ':pdf_file'   => mb_substr((string)($data['pdf_file'] ?? 'Sociapa-Profile-2026.pdf'), 0, 255),
+        ':source'     => mb_substr((string)($data['source'] ?? '/sociapa-profile'), 0, 255),
+        ':ip_address' => isset($_SERVER['REMOTE_ADDR']) ? mb_substr((string)$_SERVER['REMOTE_ADDR'], 0, 45) : '127.0.0.1',
+    ]);
+    return true;
+}
+
+/**
+ * Save ANY website form lead into its corresponding Admin MySQL table.
+ */
+function saveLeadToDatabase(string $action, array $data, string $senderName, string $senderPhone, string $senderEmail, string $targetWebsite, string $messageText, array $attachments): array {
+    $pdo = getSociapaPdo();
+    if (!$pdo) {
+        return ['saved' => false, 'table' => null];
+    }
+
+    $normalized = strtolower(trim($action, '/ '));
+    $ip = isset($_SERVER['REMOTE_ADDR']) ? mb_substr((string)$_SERVER['REMOTE_ADDR'], 0, 45) : '127.0.0.1';
+
+    try {
+        if (in_array($normalized, ['contact', 'contacts', 'enquiry', 'inquiry'], true)) {
+            $pdo->exec("
+                CREATE TABLE IF NOT EXISTS `contacts` (
+                    `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+                    `first_name` VARCHAR(255) NOT NULL,
+                    `last_name` VARCHAR(255) NOT NULL,
+                    `email` VARCHAR(255) NOT NULL,
+                    `phone` VARCHAR(255) NULL,
+                    `message` TEXT NOT NULL,
+                    `status` ENUM('new','read','replied') NOT NULL DEFAULT 'new',
+                    `created_at` TIMESTAMP NULL DEFAULT NULL,
+                    `updated_at` TIMESTAMP NULL DEFAULT NULL
+                ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
+            ");
+            $firstName = trim((string)($data['first_name'] ?? ''));
+            $lastName  = trim((string)($data['last_name'] ?? ''));
+            if ($firstName === '') {
+                $parts = preg_split('/\s+/', trim($senderName), 2);
+                $firstName = $parts[0] ?: 'Client';
+                $lastName  = $lastName !== '' ? $lastName : ($parts[1] ?? '-');
+            }
+            if ($lastName === '') {
+                $lastName = '-';
+            }
+            $msg = $messageText !== '' ? $messageText : '(No message provided)';
+            $stmt = $pdo->prepare("
+                INSERT INTO `contacts` (`first_name`, `last_name`, `email`, `phone`, `message`, `status`, `created_at`, `updated_at`)
+                VALUES (:first_name, :last_name, :email, :phone, :message, 'new', NOW(), NOW())
+            ");
+            $stmt->execute([
+                ':first_name' => mb_substr($firstName, 0, 255),
+                ':last_name'  => mb_substr($lastName, 0, 255),
+                ':email'      => mb_substr($senderEmail, 0, 255),
+                ':phone'      => $senderPhone !== 'Not provided' ? mb_substr($senderPhone, 0, 255) : null,
+                ':message'    => $msg,
+            ]);
+            return ['saved' => true, 'table' => 'contacts'];
+        }
+
+        if ($normalized === 'career' || $normalized === 'careers') {
+            $pdo->exec("
+                CREATE TABLE IF NOT EXISTS `career_applications` (
+                    `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+                    `full_name` VARCHAR(255) NOT NULL,
+                    `email` VARCHAR(255) NOT NULL,
+                    `phone` VARCHAR(255) NOT NULL,
+                    `experience` VARCHAR(255) NOT NULL,
+                    `portfolio_url` VARCHAR(255) NULL,
+                    `position` VARCHAR(255) NOT NULL,
+                    `resume_path` VARCHAR(255) NULL,
+                    `status` ENUM('new','reviewed','shortlisted','rejected') NOT NULL DEFAULT 'new',
+                    `created_at` TIMESTAMP NULL DEFAULT NULL,
+                    `updated_at` TIMESTAMP NULL DEFAULT NULL
+                ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
+            ");
+            $fullName  = trim((string)($data['full_name'] ?? $data['name'] ?? $senderName));
+            $exp       = trim((string)($data['experience'] ?? 'Not specified'));
+            $portfolio = trim((string)($data['portfolio_url'] ?? $data['portfolio'] ?? ''));
+            $position  = trim((string)($data['position'] ?? 'General Application'));
+            $resumePath = persistLeadAttachment($attachments, 'resumes');
+            $stmt = $pdo->prepare("
+                INSERT INTO `career_applications` (`full_name`, `email`, `phone`, `experience`, `portfolio_url`, `position`, `resume_path`, `status`, `created_at`, `updated_at`)
+                VALUES (:full_name, :email, :phone, :experience, :portfolio_url, :position, :resume_path, 'new', NOW(), NOW())
+            ");
+            $stmt->execute([
+                ':full_name'     => mb_substr($fullName !== '' ? $fullName : $senderName, 0, 255),
+                ':email'         => mb_substr($senderEmail, 0, 255),
+                ':phone'         => mb_substr($senderPhone, 0, 255),
+                ':experience'    => mb_substr($exp !== '' ? $exp : 'Not specified', 0, 255),
+                ':portfolio_url' => $portfolio !== '' ? mb_substr($portfolio, 0, 255) : null,
+                ':position'      => mb_substr($position !== '' ? $position : 'General Application', 0, 255),
+                ':resume_path'   => $resumePath !== null ? mb_substr($resumePath, 0, 255) : null,
+            ]);
+            return ['saved' => true, 'table' => 'career_applications'];
+        }
+
+        if ($normalized === 'audit') {
+            $pdo->exec("
+                CREATE TABLE IF NOT EXISTS `audit_requests` (
+                    `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+                    `full_name` VARCHAR(255) NOT NULL,
+                    `email` VARCHAR(255) NOT NULL,
+                    `website_url` VARCHAR(255) NOT NULL,
+                    `phone` VARCHAR(255) NULL,
+                    `goals` VARCHAR(255) NOT NULL,
+                    `status` ENUM('pending','in_progress','completed') NOT NULL DEFAULT 'pending',
+                    `created_at` TIMESTAMP NULL DEFAULT NULL,
+                    `updated_at` TIMESTAMP NULL DEFAULT NULL
+                ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
+            ");
+            $fullName = trim((string)($data['full_name'] ?? $data['name'] ?? $senderName));
+            $goals    = trim((string)($data['goals'] ?? $data['audit'] ?? 'General Audit'));
+            $stmt = $pdo->prepare("
+                INSERT INTO `audit_requests` (`full_name`, `email`, `website_url`, `phone`, `goals`, `status`, `created_at`, `updated_at`)
+                VALUES (:full_name, :email, :website_url, :phone, :goals, 'pending', NOW(), NOW())
+            ");
+            $stmt->execute([
+                ':full_name'   => mb_substr($fullName !== '' ? $fullName : $senderName, 0, 255),
+                ':email'       => mb_substr($senderEmail, 0, 255),
+                ':website_url' => mb_substr($targetWebsite !== '' ? $targetWebsite : 'Not provided', 0, 255),
+                ':phone'       => $senderPhone !== 'Not provided' ? mb_substr($senderPhone, 0, 255) : null,
+                ':goals'       => mb_substr($goals !== '' ? $goals : 'General Audit', 0, 255),
+            ]);
+            return ['saved' => true, 'table' => 'audit_requests'];
+        }
+
+        if ($normalized === 'influencer' || $normalized === 'influencers') {
+            $pdo->exec("
+                CREATE TABLE IF NOT EXISTS `influencer_registrations` (
+                    `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+                    `full_name` VARCHAR(255) NOT NULL,
+                    `email` VARCHAR(255) NOT NULL,
+                    `phone` VARCHAR(255) NOT NULL,
+                    `instagram_handle` VARCHAR(255) NULL,
+                    `category` VARCHAR(255) NULL,
+                    `message` TEXT NULL,
+                    `created_at` TIMESTAMP NULL DEFAULT NULL,
+                    `updated_at` TIMESTAMP NULL DEFAULT NULL
+                ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
+            ");
+            $fullName  = trim((string)($data['full_name'] ?? $data['name'] ?? $senderName));
+            $instagram = trim((string)($data['instagram_handle'] ?? $data['instagram'] ?? ''));
+            $category  = trim((string)($data['category'] ?? ''));
+            $stmt = $pdo->prepare("
+                INSERT INTO `influencer_registrations` (`full_name`, `email`, `phone`, `instagram_handle`, `category`, `message`, `created_at`, `updated_at`)
+                VALUES (:full_name, :email, :phone, :instagram_handle, :category, :message, NOW(), NOW())
+            ");
+            $stmt->execute([
+                ':full_name'        => mb_substr($fullName !== '' ? $fullName : $senderName, 0, 255),
+                ':email'            => mb_substr($senderEmail, 0, 255),
+                ':phone'            => mb_substr($senderPhone, 0, 255),
+                ':instagram_handle' => $instagram !== '' ? mb_substr($instagram, 0, 255) : null,
+                ':category'         => $category !== '' ? mb_substr($category, 0, 255) : null,
+                ':message'          => $messageText !== '' ? $messageText : null,
+            ]);
+            return ['saved' => true, 'table' => 'influencer_registrations'];
+        }
+
+        if ($normalized === 'newsletter') {
+            $pdo->exec("
+                CREATE TABLE IF NOT EXISTS `newsletter_subscribers` (
+                    `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+                    `email` VARCHAR(255) NOT NULL UNIQUE,
+                    `is_active` TINYINT(1) NOT NULL DEFAULT 1,
+                    `subscribed_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+                    `created_at` TIMESTAMP NULL DEFAULT NULL,
+                    `updated_at` TIMESTAMP NULL DEFAULT NULL
+                ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
+            ");
+            $rawEmail = trim((string)($data['email'] ?? ''));
+            if ($rawEmail === '' || !filter_var($rawEmail, FILTER_VALIDATE_EMAIL)) {
+                return ['saved' => false, 'table' => 'newsletter_subscribers'];
+            }
+            $stmt = $pdo->prepare("
+                INSERT INTO `newsletter_subscribers` (`email`, `is_active`, `subscribed_at`, `created_at`, `updated_at`)
+                VALUES (:email, 1, NOW(), NOW(), NOW())
+                ON DUPLICATE KEY UPDATE `is_active` = 1, `updated_at` = NOW()
+            ");
+            $stmt->execute([':email' => mb_substr($rawEmail, 0, 255)]);
+            return ['saved' => true, 'table' => 'newsletter_subscribers'];
+        }
+
+        if ($normalized === 'case-studies' || $normalized === 'case-study-lead') {
+            $pdo->exec("
+                CREATE TABLE IF NOT EXISTS `case_studies` (
+                    `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+                    `name` VARCHAR(255) NOT NULL,
+                    `phone` VARCHAR(50) NOT NULL,
+                    `email` VARCHAR(255) NOT NULL,
+                    `address` TEXT NOT NULL,
+                    `case_study_title` VARCHAR(255) NULL,
+                    `case_study_file` VARCHAR(255) NULL,
+                    `ip_address` VARCHAR(45) NULL,
+                    `status` ENUM('new','contacted','closed') NOT NULL DEFAULT 'new',
+                    `created_at` TIMESTAMP NULL DEFAULT NULL,
+                    `updated_at` TIMESTAMP NULL DEFAULT NULL
+                ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
+            ");
+            $address = trim((string)($data['address'] ?? ''));
+            $csTitle = trim((string)($data['case_study_title'] ?? ''));
+            $csFile  = trim((string)($data['case_study_file'] ?? ''));
+            $stmt = $pdo->prepare("
+                INSERT INTO `case_studies` (`name`, `phone`, `email`, `address`, `case_study_title`, `case_study_file`, `ip_address`, `status`, `created_at`, `updated_at`)
+                VALUES (:name, :phone, :email, :address, :case_study_title, :case_study_file, :ip_address, 'new', NOW(), NOW())
+            ");
+            $stmt->execute([
+                ':name'             => mb_substr($senderName, 0, 255),
+                ':phone'            => mb_substr($senderPhone, 0, 50),
+                ':email'            => mb_substr($senderEmail, 0, 255),
+                ':address'          => $address,
+                ':case_study_title' => $csTitle !== '' ? mb_substr($csTitle, 0, 255) : null,
+                ':case_study_file'  => $csFile !== '' ? mb_substr($csFile, 0, 255) : null,
+                ':ip_address'       => $ip,
+            ]);
+            return ['saved' => true, 'table' => 'case_studies'];
+        }
+
+        if ($normalized === 'profile-download') {
+            saveProfileDownloadLead($pdo, $data, $senderName, $senderPhone, $senderEmail, $messageText);
+            return ['saved' => true, 'table' => 'profile_downloads'];
+        }
+
+        // Fallback for any other/future form action so no lead is ever dropped
         $pdo->exec("
-            CREATE TABLE IF NOT EXISTS `profile_downloads` (
+            CREATE TABLE IF NOT EXISTS `general_leads` (
                 `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+                `action` VARCHAR(100) NOT NULL,
                 `name` VARCHAR(255) NOT NULL,
-                `phone` VARCHAR(50) NOT NULL,
                 `email` VARCHAR(255) NOT NULL,
+                `phone` VARCHAR(50) NULL,
                 `message` TEXT NULL,
-                `pdf_file` VARCHAR(255) NULL,
-                `source` VARCHAR(255) NULL,
+                `payload_json` LONGTEXT NULL,
                 `ip_address` VARCHAR(45) NULL,
                 `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
             ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
         ");
         $stmt = $pdo->prepare("
-            INSERT INTO `profile_downloads` (`name`, `phone`, `email`, `message`, `pdf_file`, `source`, `ip_address`)
-            VALUES (:name, :phone, :email, :message, :pdf_file, :source, :ip_address)
+            INSERT INTO `general_leads` (`action`, `name`, `email`, `phone`, `message`, `payload_json`, `ip_address`)
+            VALUES (:action, :name, :email, :phone, :message, :payload_json, :ip_address)
         ");
         $stmt->execute([
-            ':name'       => mb_substr($senderName, 0, 255),
-            ':phone'      => mb_substr($senderPhone, 0, 50),
-            ':email'      => mb_substr($senderEmail, 0, 255),
-            ':message'    => $messageText !== '' ? $messageText : null,
-            ':pdf_file'   => mb_substr((string)($data['pdf_file'] ?? 'Sociapa-Profile-2026.pdf'), 0, 255),
-            ':source'     => mb_substr((string)($data['source'] ?? '/sociapa-profile'), 0, 255),
-            ':ip_address' => isset($_SERVER['REMOTE_ADDR']) ? mb_substr((string)$_SERVER['REMOTE_ADDR'], 0, 45) : '127.0.0.1',
+            ':action'       => mb_substr($normalized !== '' ? $normalized : 'lead', 0, 100),
+            ':name'         => mb_substr($senderName, 0, 255),
+            ':email'        => mb_substr($senderEmail, 0, 255),
+            ':phone'        => $senderPhone !== 'Not provided' ? mb_substr($senderPhone, 0, 50) : null,
+            ':message'      => $messageText !== '' ? $messageText : null,
+            ':payload_json' => json_encode($data, JSON_UNESCAPED_UNICODE),
+            ':ip_address'   => $ip,
         ]);
-        return true;
+        return ['saved' => true, 'table' => 'general_leads'];
     } catch (\Throwable $e) {
-        return false;
+        return ['saved' => false, 'table' => null];
     }
 }
 
@@ -421,11 +752,10 @@ function sendDirectSmtp(array $recipients, string $subject, string $htmlContent,
     return (substr($dataRes, 0, 3) === '250');
 }
 
-// 0. Save Company Profile Download lead to MySQL DB when applicable
-$dbSaved = false;
-if (strcasecmp($action, 'profile-download') === 0) {
-    $dbSaved = saveProfileDownloadLead($data, $senderName, $senderPhone, $senderEmail, $messageText);
-}
+// 0. Save ANY website form lead directly to MySQL database
+$dbResult = saveLeadToDatabase($action, $data, $senderName, $senderPhone, $senderEmail, $targetWebsite, $messageText, $attachments);
+$dbSaved  = (bool)($dbResult['saved'] ?? false);
+$dbTable  = $dbResult['table'] ?? null;
 
 // 1. Deliver via Direct Gmail SMTP Socket (with attachments if uploaded)
 $mailSent = sendDirectSmtp($recipients, $subject, $htmlBody, $senderEmail, $senderName, $attachments);
@@ -457,6 +787,8 @@ try {
     $entry = [
         'timestamp'   => date('c'),
         'action'      => $action,
+        'db_saved'    => $dbSaved,
+        'db_table'    => $dbTable,
         'smtp_sent'   => $mailSent,
         'attachments' => $attMeta,
         'file_errors' => $fileErrors,
@@ -469,6 +801,7 @@ echo json_encode([
     'success'     => true,
     'smtp_sent'   => $mailSent,
     'db_saved'    => $dbSaved,
+    'db_table'    => $dbTable,
     'attachments' => count($attachments),
     'message'     => 'Thank you! Your submission has been received successfully.'
 ]);

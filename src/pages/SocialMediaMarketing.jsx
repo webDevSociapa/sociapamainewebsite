@@ -64,6 +64,7 @@ export default function SocialMediaMarketing() {
         <meta property="og:url" content="https://sociapa.com/best-social-media-marketing-agency-india" />
         <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
         <meta property="og:locale" content="en_US" />
+        <meta property="og:type" content="website" />
         <meta property="og:site_name" content="SOCIAPA" />
         <meta property="og:image" content="https://sociapa.com/images/sociapa-og-preview.png" />
         <meta property="og:image:width" content="1200" />

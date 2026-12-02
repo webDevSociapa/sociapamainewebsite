@@ -315,7 +315,7 @@ export default function Navbar() {
                         Live Preview
                       </span>
                     </div>
-                    <h4 className="svc-mega-preview-title">{activePreview.title}</h4>
+                    <div className="svc-mega-preview-title">{activePreview.title}</div>
                     <p className="svc-mega-preview-desc">{activePreview.desc}</p>
                   </div>
 
