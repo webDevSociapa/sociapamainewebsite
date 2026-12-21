@@ -7,6 +7,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { cityServicePagesData } from '../src/data/cityServicePagesData.js';
+import { isReviewEligiblePath, buildReviewJsonLd, normalizeAppPath } from '../src/data/reviewsData.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -187,6 +188,8 @@ function injectPrerenderBody(html, h1Text, descText, is404 = false) {
 const legacyMeta = readJson('src/data/legacySeoMeta.json');
 const cities = readJson('src/data/citiesData.json');
 const blogs = readJson('src/data/blogsDetailData.json');
+const cityPathSet = new Set(cities.map((c) => normalizeAppPath(c.path || '')).filter((p) => p && p !== '/'));
+const reviewSchemaScriptTag = `\n  <script type="application/ld+json" data-rh="true" data-sociapa-reviews="true">${JSON.stringify(buildReviewJsonLd())}</script>`;
 
 const routes = new Map();
 
@@ -447,9 +450,18 @@ for (const info of routes.values()) {
   if (routeAssetTags) {
     html = html.replace('</head>', `${routeAssetTags}\n</head>`);
   }
+  if (isReviewEligiblePath(`/${info.slug}`, cityPathSet)) {
+    html = html.replace('</head>', `${reviewSchemaScriptTag}\n</head>`);
+  }
 
   fs.writeFileSync(targetFile, html, 'utf8');
   generatedCount++;
+}
+
+// Inject verified Review schema into root Home HTML (dist/index.html)
+if (!baseHtml.includes('data-sociapa-reviews="true"')) {
+  const homeHtml = baseHtml.replace('</head>', `${reviewSchemaScriptTag}\n</head>`);
+  fs.writeFileSync(baseHtmlPath, homeHtml, 'utf8');
 }
 
 // 5. Generate real dist/404.html for HTTP 404 responses (prevents soft-404)

@@ -7,6 +7,7 @@ import Home from './pages/Home'
 import './components/TopProgressBar.css'
 
 const Footer = React.lazy(() => import('./components/Footer'))
+const ClientReviewsStrip = React.lazy(() => import('./components/ClientReviewsStrip'))
 const FloatingButtons = React.lazy(() => import('./components/FloatingButtons'))
 const CookieConsent = React.lazy(() => import('./components/CookieConsent'))
 
@@ -474,6 +475,7 @@ function App() {
       </main>
       {!isProfilePage && (
         <Suspense fallback={null}>
+          <ClientReviewsStrip pathname={deferredLocation.pathname} />
           <Footer />
           <FloatingButtons />
           <CookieConsent />

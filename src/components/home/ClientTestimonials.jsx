@@ -1,28 +1,6 @@
 import { useState, useEffect, useCallback } from 'react';
+import { CLIENT_REVIEWS } from '../../data/reviewsData';
 import './ClientTestimonials.css';
-
-const CLIENT_REVIEWS = [
-  {
-    id: 'surjya-meher',
-    image: 'images/review.jpg',
-    alt: 'Surjya Meher appreciation post for Team Sociapa — Tatva Kesari IITF 23',
-  },
-  {
-    id: 'sukhpreet-naz',
-    image: 'images/review2.jpg',
-    alt: 'Sukhpreet Naz LinkedIn appreciation post for Team Sociapa — Americana Coconut',
-  },
-  {
-    id: 'abhinav-chaubey',
-    image: 'images/review3.jpg',
-    alt: 'Abhinav Chaubey appreciation letter for Creative Team at Sociapa — Cool & Care SAS',
-  },
-  {
-    id: 'harpriya-bains',
-    image: 'images/review4.png',
-    alt: "Harpriya Bains testimonial for Nutrela x Sociapa Mother's Day campaign",
-  },
-];
 
 // Duplicate list for seamless looping across desktop/tablet/mobile views
 const SLIDES = [...CLIENT_REVIEWS, ...CLIENT_REVIEWS];
@@ -91,7 +69,9 @@ export default function ClientTestimonials() {
         {/* Top Header Row */}
         <div className="client-reviews-header animate-on-scroll">
           <div className="client-reviews-header-left">
-            <span className="client-reviews-eyebrow">CLIENT REVIEWS &amp; FEEDBACK</span>
+            <span className="client-reviews-eyebrow">
+              CLIENT REVIEWS &amp; FEEDBACK · <span className="client-reviews-score-inline">★★★★★ 5.0/5 ({total} Verified)</span>
+            </span>
             <h2 className="client-reviews-title">
               WHAT OUR CLIENTS
               <br />
@@ -150,13 +130,28 @@ export default function ClientTestimonials() {
           >
             {SLIDES.map((item, idx) => (
               <div key={`${item.id}-${idx}`} className="client-reviews-card">
-                <img
-                  src={`${base}${item.image}`}
-                  alt={item.alt}
-                  className="client-reviews-card-img"
-                  loading="lazy"
-                  decoding="async"
-                />
+                <div className="client-reviews-card-media">
+                  <img
+                    src={`${base}${item.image}`}
+                    alt={item.alt}
+                    className="client-reviews-card-img"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <div className="client-reviews-card-meta">
+                  <div className="client-reviews-card-head">
+                    <span className="client-reviews-card-stars" aria-label={`${item.rating} out of 5 stars`}>
+                      ★★★★★
+                    </span>
+                    <span className="client-reviews-card-brand">{item.brand}</span>
+                  </div>
+                  <p className="client-reviews-card-quote">“{item.quote}”</p>
+                  <div className="client-reviews-card-author">
+                    <strong>{item.author}</strong>
+                    <span>{item.role}</span>
+                  </div>
+                </div>
               </div>
             ))}
           </div>
