@@ -1,4 +1,46 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
+
+const localCities = [
+  { name: 'Delhi', slug: 'delhi' },
+  { name: 'Noida', slug: 'noida' },
+  { name: 'Gurgaon', slug: 'gurgaon' },
+  { name: 'Faridabad', slug: 'faridabad' },
+  { name: 'Ghaziabad', slug: 'ghaziabad' },
+  { name: 'Mumbai', slug: 'mumbai' },
+  { name: 'Bengaluru', slug: 'bengaluru' },
+  { name: 'Hyderabad', slug: 'hyderabad' },
+  { name: 'Jaipur', slug: 'jaipur' },
+  { name: 'Kolkata', slug: 'kolkata' },
+  { name: 'Lucknow', slug: 'lucknow' },
+]
+
+const localServices = [
+  {
+    makePath: (c) => `/digital-marketing/best-digital-marketing-agency-in-${c}`,
+    makeLabel: (city) => `Digital Marketing · ${city}`,
+  },
+  {
+    makePath: (c) => `/packaging-and-design/best-packaging-and-design-agency-in-${c}`,
+    makeLabel: (city) => `Packaging Design · ${city}`,
+  },
+  {
+    makePath: (c) => `/social-media-marketing/best-social-media-marketing-agency-in-${c}`,
+    makeLabel: (city) => `Social Media · ${city}`,
+  },
+  {
+    makePath: (c) => `/seo-aeo-geo/best-seo-aeo-geo-agency-in-${c}`,
+    makeLabel: (city) => `SEO / AEO / GEO · ${city}`,
+  },
+  {
+    makePath: (c) => `/website-design-and-development/best-website-design-and-development-agency-in-${c}`,
+    makeLabel: (city) => `Web Design · ${city}`,
+  },
+  {
+    makePath: (c) => `/video-production/best-video-production-agency-in-${c}`,
+    makeLabel: (city) => `Video Production · ${city}`,
+  },
+]
 
 const footerLinks = {
   "Brand & Design": [
@@ -43,42 +85,47 @@ const footerLinks = {
 const socials = [
   {
     label: "Facebook",
+    brand: "facebook",
     href: "https://www.facebook.com/sociapa",
     icon: (
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-        <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M15.12 5.32H17V2.14A26.11 26.11 0 0 0 14.26 2c-2.72 0-4.58 1.66-4.58 4.7v2.62H6.61v3.56h3.07V22h3.68v-9.12h3.06l.46-3.56h-3.52V7.05c0-1.05.29-1.73 1.76-1.73z" />
       </svg>
     ),
   },
   {
     label: "Instagram",
+    brand: "instagram",
     href: "https://www.instagram.com/sociapa.official",
     icon: (
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
         <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
       </svg>
     ),
   },
   {
     label: "YouTube",
+    brand: "youtube",
     href: "https://www.youtube.com/@sociapa",
     icon: (
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
         <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
       </svg>
     ),
   },
   {
     label: "LinkedIn",
+    brand: "linkedin",
     href: "https://www.linkedin.com/company/sociapa",
     icon: (
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-        <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
       </svg>
     ),
   },
   {
     label: "Twitter / X",
+    brand: "x",
     href: "https://twitter.com/sociapa",
     icon: (
       <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -88,10 +135,17 @@ const socials = [
   },
   {
     label: "Snapchat",
+    brand: "snapchat",
     href: "https://www.snapchat.com/add/sociapa?share_id=z-HBGa37PO4&locale=en-GB",
     icon: (
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-        <path d="M12.001 2c-3.113 0-5.467 2.146-5.467 5.093 0 .762.181 1.729.418 2.373.109.301.037.498-.195.666-.356.257-.962.531-1.579.799-.444.193-.664.498-.445.894.254.457.947.674 1.488.825.295.083.479.25.437.564-.093.682-.716 3.161-1.637 3.513-.425.163-.77.104-1.026-.143-.277-.267-.542-.397-.887-.272-.416.151-.559.608-.344.975.318.544 1.05 1.052 2.052 1.255.454.092.836.273 1.066.674.298.519.866.745 1.577.625.688-.117 1.484-.367 2.219-.575.645-.183 1.032-.089 1.341.229.49.506 1.077.506 1.566 0 .309-.318.696-.412 1.341-.229.735.208 1.531.458 2.219.575.711.12 1.279-.106 1.577-.625.23-.401.612-.582 1.066-.674 1.002-.203 1.734-.711 2.052-1.255.215-.367.072-.824-.344-.975-.345-.125-.61.005-.887.272-.256.247-.601.306-1.026.143-.921-.352-1.544-2.831-1.637-3.513-.042-.314.142-.481.437-.564.541-.151 1.234-.368 1.488-.825.219-.396-.001-.701-.445-.894-.617-.268-1.223-.542-1.579-.799-.232-.168-.304-.365-.195-.666.237-.644.418-1.611.418-2.373C17.468 4.146 15.114 2 12.001 2z" />
+      <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true">
+        <path
+          fill="#FFFFFF"
+          stroke="#000000"
+          strokeWidth="1.4"
+          strokeLinejoin="round"
+          d="M12.001 2.4c-2.95 0-5.18 2.04-5.18 4.83 0 .72.17 1.64.4 2.25.1.28.03.47-.18.63-.34.24-.91.5-1.5.76-.42.18-.63.47-.42.85.24.43.9.64 1.41.78.28.08.45.24.41.53-.09.65-.68 3-1.55 3.33-.4.15-.73.1-.97-.14-.26-.25-.51-.38-.84-.26-.39.14-.53.58-.33.92.3.52.99 1 1.95 1.19.43.09.79.26 1.01.64.28.49.82.71 1.5.59.65-.11 1.41-.35 2.1-.55.61-.17.98-.08 1.27.22.47.48 1.02.48 1.49 0 .29-.3.66-.39 1.27-.22.7.2 1.45.44 2.1.55.67.11 1.21-.1 1.5-.59.22-.38.58-.55 1.01-.64.95-.19 1.64-.67 1.95-1.19.2-.35.07-.78-.33-.92-.33-.12-.58 0-.84.26-.24.23-.57.29-.97.14-.87-.33-1.46-2.68-1.55-3.33-.04-.3.13-.46.41-.53.51-.14 1.17-.35 1.41-.78.21-.38 0-.66-.42-.85-.59-.25-1.16-.51-1.5-.76-.22-.16-.29-.35-.18-.63.22-.61.4-1.53.4-2.25 0-2.79-2.23-4.83-5.18-4.83z"
+        />
       </svg>
     ),
   },
@@ -99,11 +153,13 @@ const socials = [
 
 export default function Footer() {
   const baseUrl = import.meta.env.BASE_URL || '/'
+  const [activeCity, setActiveCity] = useState('delhi')
+  const selectedCity = localCities.find((c) => c.slug === activeCity) || localCities[0]
 
   return (
     <footer className="sf footer" itemScope itemType="https://schema.org/LocalBusiness">
       <meta itemProp="name" content="Sociapa" />
-      <meta itemProp="url" content="https://www.sociapa.com" />
+      <meta itemProp="url" content="https://sociapa.com" />
       <meta itemProp="telephone" content="+917082801075" />
       <meta itemProp="email" content="mail@sociapa.com" />
 
@@ -154,10 +210,11 @@ export default function Footer() {
         <div className="sf-grid footer-grid">
           <div className="sf-logo-wrap footer-brand">
             <img
-              src={`${baseUrl}logonew.webp`}
+              src={`${baseUrl}logo-sociapa-footer-1x.webp`}
+              srcSet={`${baseUrl}logo-sociapa-footer-1x.webp 1x, ${baseUrl}logo-sociapa-footer-2x.webp 2x`}
               alt="Sociapa Creative Agency"
-              width="180"
-              height="53"
+              width="113"
+              height="84"
               loading="lazy"
               decoding="async"
               className="sf-logo-img"
@@ -176,7 +233,7 @@ export default function Footer() {
                   href={i.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="social-btn"
+                  className={`social-btn social-btn--${i.brand}`}
                   aria-label={i.label}
                   title={i.label}
                 >
@@ -273,24 +330,57 @@ export default function Footer() {
 
       <div className="sf-tags-wrap">
         <div className="sf-tags-inner">
-          <div className="sf-tags-header">
-            <span>Popular Services &amp; Global Regions</span>
+          <div className="sf-local-topbar">
+            <div className="sf-tags-header">
+              <span>Local Services</span>
+            </div>
+            <div className="sf-city-pills" role="tablist" aria-label="Select city for local services">
+              {localCities.map((city) => (
+                <button
+                  key={city.slug}
+                  type="button"
+                  role="tab"
+                  aria-selected={activeCity === city.slug}
+                  className={`sf-city-btn${activeCity === city.slug ? ' active' : ''}`}
+                  onClick={() => setActiveCity(city.slug)}
+                >
+                  {city.name}
+                </button>
+              ))}
+            </div>
           </div>
-          <div className="sf-tags">
-            <Link to="/brand-identity-design">Branding Agency in Delhi</Link>
-            <Link to="/best-digital-marketing-services-india">Digital Marketing Agency Delhi NCR</Link>
-            <Link to="/creative-designing">Creative Agency in Noida</Link>
-            <Link to="/pay-per-click-ppc-services-india">Advertising Agency Noida Sector 116</Link>
-            <Link to="/best-digital-marketing-services-india">Marketing Agency in Delhi</Link>
-            <Link to="/our-services">Branding Agency Delhi NCR</Link>
-            <Link to="/seo-aeo-geo">SEO Agency Delhi</Link>
-            <Link to="/best-social-media-marketing-agency-india">Social Media Agency Delhi</Link>
-            <Link to="/best-packaging-design-agency-india">Packaging Design Agency India</Link>
-            <Link to="/our-services">Performance Marketing Agency Delhi</Link>
-            <Link to="/best-pr-agency-india">PR Agency Delhi NCR</Link>
-            <Link to="/seo-aeo-geo">AEO &amp; GEO Agency India</Link>
-            <Link to="/best-digital-marketing-services-india">Digital Marketing Agency Dubai UAE</Link>
-            <Link to="/contact-us">Branding Agency London UK</Link>
+          <div className="sf-local-pills">
+            {localServices.map((svc) => {
+              const path = svc.makePath(selectedCity.slug)
+              return (
+                <Link key={path} to={path} className="sf-local-pill">
+                  <span>{svc.makeLabel(selectedCity.name)}</span>
+                  <span className="arrow" aria-hidden="true">→</span>
+                </Link>
+              )
+            })}
+          </div>
+
+          <div className="sf-global-regions">
+            <div className="sf-tags-header">
+              <span>Popular Services &amp; Global Regions</span>
+            </div>
+            <div className="sf-tags">
+              <Link to="/brand-identity-design">Branding Agency in Delhi</Link>
+              <Link to="/best-digital-marketing-services-india">Digital Marketing Agency Delhi NCR</Link>
+              <Link to="/creative-designing">Creative Agency in Noida</Link>
+              <Link to="/pay-per-click-ppc-services-india">Advertising Agency Noida Sector 116</Link>
+              <Link to="/best-digital-marketing-services-india">Marketing Agency in Delhi</Link>
+              <Link to="/our-services">Branding Agency Delhi NCR</Link>
+              <Link to="/seo-aeo-geo">SEO Agency Delhi</Link>
+              <Link to="/best-social-media-marketing-agency-india">Social Media Agency Delhi</Link>
+              <Link to="/best-packaging-design-agency-india">Packaging Design Agency India</Link>
+              <Link to="/our-services">Performance Marketing Agency Delhi</Link>
+              <Link to="/best-pr-agency-india">PR Agency Delhi NCR</Link>
+              <Link to="/seo-aeo-geo">AEO &amp; GEO Agency India</Link>
+              <Link to="/best-digital-marketing-services-india">Digital Marketing Agency Dubai UAE</Link>
+              <Link to="/contact-us">Branding Agency London UK</Link>
+            </div>
           </div>
         </div>
       </div>
@@ -301,7 +391,7 @@ export default function Footer() {
             © 2019-2026 Sociapa. All rights reserved. Creative Digital Marketing Agency — Noida · Delhi NCR · Dubai · London
           </span>
           <div className="sf-bottom-links footer-bottom-links">
-            <Link to="/sociapa-profile?download=1">Creative Profile</Link>
+            <Link to="/sociapa-profile" state={{ autoDownload: true }}>Creative Profile</Link>
             <Link to="/sociapa-profile">Company Profile</Link>
             <Link to="/career">Career</Link>
             <Link to="/contact-us">Contact Us</Link>

@@ -105,7 +105,7 @@ export const blogsData = [
   {
     "title": "Exploring Geofencing: How Technology Draws Boundaries in the Digital World",
     "description": "In a world where technology continuously shapes our experiences, geofencing emerges as a fascinating concept. Imagine a digital boundary drawn around a specific geographical area, triggering actions when someone enters or exits it. Sounds intriguing, right? Let's delve deeper into this innovative technology and uncover",
-    "link": "exploring-geofance",
+    "link": "geofencing",
     "image": "exploring-geofance-thumb.jpg",
     "localImage": "/images/blog/exploring-geofance-thumb.jpg"
   },
@@ -119,7 +119,7 @@ export const blogsData = [
   {
     "title": "The Power of Polygon Targeting in Modern Marketing",
     "description": "Ever wondered how some ads seem to magically appear at just the right moment, offering exactly what you need? Welcome to the world of polygon targeting – a game-changer in the realm of digital marketing. But what exactly is polygon targeting, and why is it causing such a buzz?",
-    "link": "the-power-of-polygon-targeting-in-modern-marketing",
+    "link": "polygon",
     "image": "The-Power-of-Polygon-Targeting-in-Modern-Marketing-thumb.jpg",
     "localImage": "/images/blog/The-Power-of-Polygon-Targeting-in-Modern-Marketing-thumb.jpg"
   },
@@ -140,7 +140,7 @@ export const blogsData = [
   {
     "title": "What Separates a Creator from an Influencer? And Why It Is Critical That You Understand",
     "description": "The rise of social media has opened up effective platforms for brands to reach a vast audience. With a shift in consumer behaviour towards authentic and relatable content, the growth of content creators and influencers has enhanced",
-    "link": "creator-vs-influencer",
+    "link": "influencer-marketing-services",
     "image": "creator-vs-influencer-thumb.png",
     "localImage": "/images/blog/creator-vs-influencer-thumb.png"
   },
@@ -161,7 +161,7 @@ export const blogsData = [
   {
     "title": "How Analytics Improve Your Digital Marketing Plan",
     "description": "One of the main reasons businesses have embraced digital transformation over the past 20 years is that, in contrast to many manual processes, digital processes are calculable, measurable, predictable, and accurate. Digital transformation is valued more highly than everywhere else in the world of digital marketing.",
-    "link": "how-analytics-improve-your-digital-marketing-plan",
+    "link": "putting-talent-first-in-influencer-marketing",
     "image": "analytics.jpg",
     "localImage": "/images/blog/analytics.jpg"
   },
@@ -196,7 +196,7 @@ export const blogsData = [
   {
     "title": "10 Best Video Campaigns Of The Decade",
     "description": "With the changing time, Marketing has moved on from traditional billboards & brochures to Television Ads to the more creative and measurable form in 21st century which is Digital Marketing. Even though it was a slow transition, but a considerable number of brands have started diverting a major chunk of their Marketing budget from offline marketing to Digital Marketing.",
-    "link": "10-Best-Video-Campaigns-Of-The-Decade",
+    "link": "videos",
     "image": "real.png",
     "localImage": "/images/blog/real.png"
   },
@@ -210,7 +210,7 @@ export const blogsData = [
   {
     "title": "How Packaging can influence your market position",
     "description": "Has this ever happened to you, that you leave home with a definite purpose of buying a particular product but eventually end up buying something entirely different?",
-    "link": "How-Packaging-can-influence",
+    "link": "best-packaging-design-agency-india",
     "image": "notepadBrn.png",
     "localImage": "/images/blog/notepadBrn.png"
   },

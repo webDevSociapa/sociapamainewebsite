@@ -140,11 +140,12 @@ export default function Navbar() {
             onClick={() => { window.scrollTo(0, 0); setMenuOpen(false); setServicesOpen(false) }}
           >
             <img
-              src={`${base}logonew.webp`}
+              src={`${base}logo-sociapa-clean-1x.webp?v=64`}
+              srcSet={`${base}logo-sociapa-clean-1x.webp?v=64 1x, ${base}logo-sociapa-clean-2x.webp?v=64 2x, ${base}logo-sociapa-clean-3x.webp?v=64 3x`}
               alt="Sociapa — Your Social Buddy"
               className="navbar-logo"
-              width="220"
-              height="65"
+              width="86"
+              height="64"
               fetchpriority="high"
               decoding="async"
             />
@@ -338,7 +339,15 @@ export default function Navbar() {
       <div className={`mobile-nav ${menuOpen ? 'open' : ''}`}>
         <div className="mobile-nav-header">
           <Link to="/" onClick={() => { window.scrollTo(0, 0); setMenuOpen(false) }}>
-            <img src={`${base}logonew.webp`} alt="Sociapa" className="navbar-logo" width="140" height="37" loading="lazy" />
+            <img
+              src={`${base}logo-sociapa-clean-1x.webp`}
+              srcSet={`${base}logo-sociapa-clean-1x.webp 1x, ${base}logo-sociapa-clean-2x.webp 2x`}
+              alt="Sociapa"
+              className="navbar-logo"
+              width="87"
+              height="65"
+              loading="lazy"
+            />
           </Link>
           <button className="mobile-nav-close" onClick={() => setMenuOpen(false)} aria-label="Close menu">✕</button>
         </div>

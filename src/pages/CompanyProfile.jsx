@@ -41,10 +41,10 @@ export default function CompanyProfile() {
 
   useEffect(() => {
     const params = new URLSearchParams(location.search);
-    if (params.get('download') === '1') {
+    if (params.get('download') === '1' || location.state?.autoDownload) {
       openDownloadModal();
     }
-  }, [location.search]);
+  }, [location.search, location.state]);
 
   useEffect(() => {
     const handleMessage = (event) => {

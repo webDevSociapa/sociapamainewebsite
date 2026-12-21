@@ -3,10 +3,10 @@
 
 <head>
   <meta charset="UTF-8" />
-  <link rel="icon" type="image/x-icon" href="/favicon.ico" />
-  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
-  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
-  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="icon" type="image/x-icon" href="%BASE_URL%favicon.ico" />
+  <link rel="icon" type="image/png" sizes="32x32" href="%BASE_URL%favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="%BASE_URL%favicon-16x16.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="%BASE_URL%apple-touch-icon.png" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="color-scheme" content="light only" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
@@ -72,7 +72,7 @@
       font-style: normal;
       font-weight: 700;
       font-display: swap;
-      src: url('/fonts/outfit-latin-700-normal.woff2') format('woff2');
+      src: url('%BASE_URL%fonts/outfit-latin-700-normal.woff2') format('woff2');
       unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
     }
     @font-face {
@@ -80,7 +80,7 @@
       font-style: normal;
       font-weight: 600;
       font-display: swap;
-      src: url('/fonts/outfit-latin-600-normal.woff2') format('woff2');
+      src: url('%BASE_URL%fonts/outfit-latin-600-normal.woff2') format('woff2');
       unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
     }
     @font-face {
@@ -88,7 +88,7 @@
       font-style: normal;
       font-weight: 400;
       font-display: swap;
-      src: url('/fonts/outfit-latin-400-normal.woff2') format('woff2');
+      src: url('%BASE_URL%fonts/outfit-latin-400-normal.woff2') format('woff2');
       unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
     }
     @font-face {
@@ -96,7 +96,7 @@
       font-style: normal;
       font-weight: 600;
       font-display: swap;
-      src: url('/fonts/inter-latin-600-normal.woff2') format('woff2');
+      src: url('%BASE_URL%fonts/inter-latin-600-normal.woff2') format('woff2');
       unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
     }
     @font-face {
@@ -104,7 +104,7 @@
       font-style: normal;
       font-weight: 400;
       font-display: swap;
-      src: url('/fonts/inter-latin-400-normal.woff2') format('woff2');
+      src: url('%BASE_URL%fonts/inter-latin-400-normal.woff2') format('woff2');
       unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
     }
     /* Fallback Font Metric Overrides to eliminate text layout shift */
@@ -148,9 +148,8 @@
       align-items: center;
     }
     .critical-shell-logo {
-      height: 76px;
-      width: auto;
-      aspect-ratio: 220 / 65;
+      width: 86px;
+      height: 64px;
       object-fit: contain;
       display: block;
     }
@@ -170,8 +169,10 @@
         padding: 0 20px;
       }
       .critical-shell-logo {
+        width: auto;
         height: 65px;
         max-height: 65px;
+        aspect-ratio: 86 / 64;
         transform: scale(0.68);
         transform-origin: left center;
       }
@@ -187,11 +188,12 @@
     }
   </style>
 
-  <link rel="preload" href="/logonew.webp" as="image" />
-  <link rel="preload" href="/images/hero-video-poster.webp" as="image" fetchpriority="high" />
-  <link rel="preload" href="/fonts/outfit-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="/fonts/outfit-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="%BASE_URL%logo-sociapa-clean-1x.webp?v=64" as="image" imagesrcset="%BASE_URL%logo-sociapa-clean-1x.webp?v=64 1x, %BASE_URL%logo-sociapa-clean-2x.webp?v=64 2x, %BASE_URL%logo-sociapa-clean-3x.webp?v=64 3x" />
+  <link rel="preload" href="%BASE_URL%images/hero-video-poster.webp" as="image" fetchpriority="high" />
+  <link rel="preload" href="%BASE_URL%fonts/outfit-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="%BASE_URL%fonts/outfit-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="%BASE_URL%fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet" />
 
   <!-- Google Analytics (GA4 Dual Tracking: G-BPXMCJ52CP & G-S5D0RSK8D5) & Google Ads Stubs -->
   <script>
@@ -241,13 +243,13 @@
       "@graph": [
         {
           "@type": "Organization",
-          "@id": "https://www.sociapa.com/#organization",
+          "@id": "https://sociapa.com/#organization",
           "name": "Sociapa",
           "alternateName": "SOCIAPA",
-          "url": "https://www.sociapa.com",
+          "url": "https://sociapa.com",
           "logo": {
             "@type": "ImageObject",
-            "url": "https://www.sociapa.com/logoSociapa.png",
+            "url": "https://sociapa.com/logoSociapa.png",
             "width": 200,
             "height": 60
           },
@@ -282,21 +284,21 @@
         },
         {
           "@type": "WebSite",
-          "@id": "https://www.sociapa.com/#website",
-          "url": "https://www.sociapa.com",
+          "@id": "https://sociapa.com/#website",
+          "url": "https://sociapa.com",
           "name": "Sociapa",
           "publisher": {
-            "@id": "https://www.sociapa.com/#organization"
+            "@id": "https://sociapa.com/#organization"
           }
         },
         {
           "@type": "ProfessionalService",
-          "@id": "https://www.sociapa.com/#localbusiness",
+          "@id": "https://sociapa.com/#localbusiness",
           "name": "Sociapa - Best Digital Marketing & Advertising Agency",
-          "url": "https://www.sociapa.com",
+          "url": "https://sociapa.com",
           "telephone": "0120 313 0443",
           "priceRange": "$$",
-          "image": "https://www.sociapa.com/logoSociapa.png",
+          "image": "https://sociapa.com/logoSociapa.png",
           "address": {
             "@type": "PostalAddress",
             "streetAddress": "BL-02, Sector 116",
@@ -431,12 +433,12 @@
     <!-- Pre-rendered Critical App Shell: Preserves 100% stable layout & immediate LCP before React boots -->
     <div class="critical-shell-header">
       <div class="critical-shell-header-inner">
-        <img src="/logonew.webp" alt="Sociapa" class="critical-shell-logo" width="220" height="65" fetchpriority="high" />
+        <img src="%BASE_URL%logo-sociapa-clean-1x.webp?v=64" srcset="%BASE_URL%logo-sociapa-clean-1x.webp?v=64 1x, %BASE_URL%logo-sociapa-clean-2x.webp?v=64 2x, %BASE_URL%logo-sociapa-clean-3x.webp?v=64 3x" alt="Sociapa" class="critical-shell-logo" width="86" height="64" fetchpriority="high" />
       </div>
     </div>
     <div class="critical-shell-hero">
       <h1 style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0;">Best Digital Marketing &amp; Advertising Agency in Noida &amp; Delhi NCR - Sociapa</h1>
-      <img src="/images/hero-video-poster.webp" alt="Sociapa Digital Marketing Agency" width="1920" height="1080" fetchpriority="high" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;aspect-ratio:16/9;" />
+      <img src="%BASE_URL%images/hero-video-poster.webp" alt="Sociapa Digital Marketing Agency" width="1920" height="1080" fetchpriority="high" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;aspect-ratio:16/9;" />
     </div>
   </div>
   <script type="module" src="/src/main.jsx"></script>

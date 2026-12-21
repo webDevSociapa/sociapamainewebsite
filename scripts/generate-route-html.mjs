@@ -18,8 +18,112 @@ if (!fs.existsSync(baseHtmlPath)) {
   throw new Error(`Base dist/index.html not found at ${baseHtmlPath}`);
 }
 
-const baseHtml = fs.readFileSync(baseHtmlPath, 'utf8');
+let baseHtml = fs.readFileSync(baseHtmlPath, 'utf8');
 const basePrefix = baseHtml.includes('/sociapareact/assets/') ? '/sociapareact/' : '/';
+if (baseHtml.includes('%BASE_URL%')) {
+  baseHtml = baseHtml.replace(/%BASE_URL%/g, basePrefix);
+  fs.writeFileSync(baseHtmlPath, baseHtml, 'utf8');
+}
+
+// Read Vite manifest so each pre-rendered route preloads its exact JS/CSS chunk in <head>
+let viteManifest = null;
+const manifestPath = path.join(distDir, '.vite', 'manifest.json');
+if (fs.existsSync(manifestPath)) {
+  try {
+    viteManifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
+  } catch {
+    viteManifest = null;
+  }
+}
+
+const slugToManifestEntry = {
+  about: 'src/pages/AboutUs.jsx',
+  'our-services': 'src/pages/Services.jsx',
+  'contact-us': 'src/pages/ContactUs.jsx',
+  contact: 'src/pages/ContactUs.jsx',
+  'influencers-marketplace': 'src/pages/Influencer.jsx',
+  blog: 'src/pages/Blog.jsx',
+  career: 'src/pages/Career.jsx',
+  'best-creative-and-digital-agency-award': 'src/pages/Awards.jsx',
+  'sociapas-press-release': 'src/pages/PressRelease.jsx',
+  'free-website-audit': 'src/pages/Audit.jsx',
+  stories: 'src/pages/Stories.jsx',
+  'case-studies': 'src/pages/CaseStudies.jsx',
+  2026: 'src/pages/Calendar2026.jsx',
+  'calendar-2026': 'src/pages/CalendarViewer.jsx',
+  'sociapa-profile': 'src/pages/CompanyProfile.jsx',
+  'pay-per-click-ppc-services-india': 'src/pages/AdExperience.jsx',
+  'aggregator-platform-service': 'src/pages/AggregatorPlatform.jsx',
+  'brand-identity-design': 'src/pages/BrandIdentityDesign.jsx',
+  'brand-strategy': 'src/pages/BrandStrategy.jsx',
+  'consultation-idea': 'src/pages/ConsultationIdea.jsx',
+  'content-designing': 'src/pages/ContentDevelopment.jsx',
+  'creative-designing': 'src/pages/CreativeDesigning.jsx',
+  'best-digital-marketing-services-india': 'src/pages/DigitalMarketing.jsx',
+  'email-marketing-services': 'src/pages/EmailMarketing.jsx',
+  'go-to-market': 'src/pages/GoToMarket.jsx',
+  'influencer-marketing-services': 'src/pages/InfluencerMarketing.jsx',
+  'best-packaging-design-agency-india': 'src/pages/PackagingDesign.jsx',
+  'best-photography-services': 'src/pages/Photography.jsx',
+  'product-unboxing-experience': 'src/pages/ProductUnboxing.jsx',
+  'best-pr-agency-india': 'src/pages/PublicRelation.jsx',
+  'gst-company-registration-services': 'src/pages/RegistrationServices.jsx',
+  'registration-services': 'src/pages/RegistrationServices.jsx',
+  'seo-aeo-geo': 'src/pages/SeoAeoGeo.jsx',
+  'best-seo-agency-india': 'src/pages/SeoAeoGeo.jsx',
+  'best-social-media-marketing-agency-india': 'src/pages/SocialMediaMarketing.jsx',
+  videos: 'src/pages/VideoProduction.jsx',
+  'best-web-development-agency-india': 'src/pages/WebDevelopment.jsx',
+  geofencing: 'src/pages/Geofencing.jsx',
+  polygon: 'src/pages/Polygon.jsx',
+  'influencer-need': 'src/pages/InfluencerNeed.jsx',
+  'services-app-development': 'src/pages/AppDevelopment.jsx',
+  'privacy-policy': 'src/pages/PrivacyPolicy.jsx',
+  'terms-condition': 'src/pages/TermsCondition.jsx',
+  sitemap: 'src/pages/Sitemap.jsx',
+};
+
+function resolveManifestEntryForSlug(slug) {
+  if (slugToManifestEntry[slug]) return slugToManifestEntry[slug];
+  if (slug === 'case-studies' || slug.startsWith('case-studies/')) return 'src/pages/CaseStudies.jsx';
+  if (slug.startsWith('blog/')) return 'src/pages/BlogDetail.jsx';
+  const parts = slug.split('/').filter(Boolean);
+  if (parts.length === 2) return 'src/pages/CityServicePage.jsx';
+  return 'src/components/DynamicRouteHandler.jsx';
+}
+
+function getRouteAssetTags(slug) {
+  if (!viteManifest) return '';
+  const entryKey = resolveManifestEntryForSlug(slug);
+  const visited = new Set();
+  const jsFiles = new Set();
+  const cssFiles = new Set();
+
+  function walk(key) {
+    if (!key || visited.has(key) || !viteManifest[key]) return;
+    visited.add(key);
+    const chunk = viteManifest[key];
+    if (chunk.file) jsFiles.add(chunk.file);
+    if (Array.isArray(chunk.css)) chunk.css.forEach((c) => cssFiles.add(c));
+    if (Array.isArray(chunk.imports)) chunk.imports.forEach(walk);
+  }
+  walk(entryKey);
+
+  const tags = [];
+  for (const css of cssFiles) {
+    const href = `${basePrefix}${css}`;
+    if (!baseHtml.includes(href)) {
+      tags.push(`  <link rel="stylesheet" crossorigin href="${href}" />`);
+    }
+  }
+  for (const js of jsFiles) {
+    const href = `${basePrefix}${js}`;
+    if (!baseHtml.includes(href)) {
+      tags.push(`  <link rel="modulepreload" crossorigin href="${href}" />`);
+    }
+  }
+  return tags.length ? `\n${tags.join('\n')}` : '';
+}
 
 function readJson(relPath) {
   const fullPath = path.join(rootDir, relPath);
@@ -75,7 +179,9 @@ function injectPrerenderBody(html, h1Text, descText, is404 = false) {
       </nav>
     </main>`;
 
-  return html.replace(/<div class="critical-shell-hero">[\s\S]*?<\/div>/i, bodyHtml);
+  let out = html.replace(/<div class="critical-shell-hero">[\s\S]*?<\/div>/i, bodyHtml);
+  out = out.replace(/class="critical-shell-logo"/i, 'class="critical-shell-logo" style="color:transparent;"');
+  return out;
 }
 
 const legacyMeta = readJson('src/data/legacySeoMeta.json');
@@ -208,6 +314,36 @@ const extraPages = {
     description: 'MADEX Gold winning AI-generated advertising commercial engineered by Sociapa.',
     canonical: 'https://sociapa.com/case-studies/ai-video',
   },
+  'case-studies/gyan-dairy': {
+    title: 'Dairy Brand Social Media Marketing Case Study: Gyan Dairy | Sociapa',
+    h1: 'Gyan Dairy Case Study: How a Dairy Brand Turned a Purity Claim into Proof',
+    description: 'How Sociapa grew Gyan Dairy’s social community 3.1x with 9.29M engagements, 920.9M impressions, and 4x quick-commerce sales.',
+    canonical: 'https://sociapa.com/case-studies/gyan-dairy',
+  },
+  'case-studies/social-media': {
+    title: 'Social Media Marketing Case Study: Gyan Dairy | Sociapa',
+    h1: 'Gyan Dairy — Social Media & Performance Case Study',
+    description: 'Education-led social media & performance growth: 9.29M engagements, 124.4M video views and 3.1x community growth in 13 months.',
+    canonical: 'https://sociapa.com/case-studies/gyan-dairy',
+  },
+  'case-studies/bonn-quick-commerce': {
+    title: 'Bonn Quick Commerce Launch Case Study | Blinkit, Zepto, Swiggy Instamart & Flipkart Minutes | Sociapa',
+    h1: 'Taking India’s First Desi Twist Breads from Launch Day to Four Quick Commerce Platforms',
+    description: 'See how Sociapa launched Bonn’s Desi Twist breads on Blinkit, Zepto, Flipkart Minutes and Swiggy Instamart across 8+ cities, delivering 10.2 Cr+ impressions and 19.7 L+ clicks at a 1.93% CTR.',
+    canonical: 'https://sociapa.com/case-studies/bonn-quick-commerce',
+  },
+  'case-studies/americana-world-coconut-day': {
+    title: 'Americana World Coconut Day Campaign Case Study | #TheCrunchOfIndia | Sociapa',
+    h1: 'Americana × World Coconut Day: How the OG Coconut Cookie Turned a One-Day Occasion into a Seven-Day Brand Story',
+    description: 'How Sociapa helped Americana own World Coconut Day: 640M+ potential reach, 272 publications, 3.1M social reach and #TheCrunchOfIndia trending on X with 9.2M impressions and 84.1% positive sentiment.',
+    canonical: 'https://sociapa.com/case-studies/americana-world-coconut-day',
+  },
+  'case-studies/tupperware-har-diwali-tupperware-wali': {
+    title: 'Tupperware #HarDiwaliTupperwareWali Diwali Campaign Case Study | Celebrity, PR & Social | Sociapa',
+    h1: 'Tupperware #HarDiwaliTupperwareWali: One Festive Idea Amplified Across Celebrity, Newsrooms, Creators and X',
+    description: 'How Sociapa made Tupperware’s 80-year legacy feel relevant this Diwali: Dia Mirza film, Instamart launch, 380 publications, 3.55M social views and #HarDiwaliTupperwareWali trending on X.',
+    canonical: 'https://sociapa.com/case-studies/tupperware-har-diwali-tupperware-wali',
+  },
   'calendar-2026': {
     title: 'Sociapa – Social Media & Marketing Calendar 2026 | Digital Marketing Agency India',
     h1: 'Social Media & Marketing Calendar 2026',
@@ -239,6 +375,11 @@ const csAliases = {
   'case-studies/french-essence': extraPages['case-studies/digital'],
   'case-studies/bikano-performance': extraPages['case-studies/performance'],
   'case-studies/bonn-ai-video': extraPages['case-studies/ai-video'],
+  'case-studies/gyan': extraPages['case-studies/gyan-dairy'],
+  'case-studies/social_media': extraPages['case-studies/social-media'],
+  'case-studies/bonn-ecommerce': extraPages['case-studies/bonn-quick-commerce'],
+  'case-studies/americana': extraPages['case-studies/americana-world-coconut-day'],
+  'case-studies/tupperware-diwali': extraPages['case-studies/tupperware-har-diwali-tupperware-wali'],
 };
 
 for (const [slug, page] of Object.entries({ ...extraPages, ...csAliases })) {
@@ -294,7 +435,18 @@ for (const info of routes.values()) {
   html = html.replace(/<meta\b[^>]*property=["']og:url["'][^>]*>/i, `<meta data-rh="true" property="og:url" content="${canonicalUrl}" />`);
   html = html.replace(/<meta\b[^>]*name=["']twitter:title["'][^>]*>/i, `<meta data-rh="true" name="twitter:title" content="${escapedOgTitle}" />`);
   html = html.replace(/<meta\b[^>]*name=["']twitter:description["'][^>]*>/i, `<meta data-rh="true" name="twitter:description" content="${escapedOgDesc}" />`);
+  if (info.slug === 'sitemap') {
+    if (/<meta\b[^>]*name=["']robots["'][^>]*>/i.test(html)) {
+      html = html.replace(/<meta\b[^>]*name=["']robots["'][^>]*>/i, '<meta data-rh="true" name="robots" content="noindex, follow" />');
+    } else {
+      html = html.replace(/(<meta\b[^>]*name=["']description["'][^>]*>)/i, '$1\n  <meta data-rh="true" name="robots" content="noindex, follow" />');
+    }
+  }
   html = injectPrerenderBody(html, info.h1, info.description, false);
+  const routeAssetTags = getRouteAssetTags(info.slug);
+  if (routeAssetTags) {
+    html = html.replace('</head>', `${routeAssetTags}\n</head>`);
+  }
 
   fs.writeFileSync(targetFile, html, 'utf8');
   generatedCount++;
@@ -304,7 +456,12 @@ for (const info of routes.values()) {
 let notFoundHtml = baseHtml;
 notFoundHtml = notFoundHtml.replace(/<title\b[^>]*>[\s\S]*?<\/title>/i, '<title data-rh="true">404 — Page Not Found | Sociapa</title>');
 notFoundHtml = notFoundHtml.replace(/<meta\b[^>]*name=["']description["'][^>]*>/i, '<meta data-rh="true" name="description" content="The requested page could not be found on Sociapa." />');
-notFoundHtml = notFoundHtml.replace(/<meta\b[^>]*name=["']robots["'][^>]*>/i, '<meta data-rh="true" name="robots" content="noindex, follow" />');
+notFoundHtml = notFoundHtml.replace(/\s*<link\b[^>]*rel=["']canonical["'][^>]*>/i, '');
+if (/<meta\b[^>]*name=["']robots["'][^>]*>/i.test(notFoundHtml)) {
+  notFoundHtml = notFoundHtml.replace(/<meta\b[^>]*name=["']robots["'][^>]*>/i, '<meta data-rh="true" name="robots" content="noindex, follow" />');
+} else {
+  notFoundHtml = notFoundHtml.replace(/(<meta\b[^>]*name=["']description["'][^>]*>)/i, '$1\n  <meta data-rh="true" name="robots" content="noindex, follow" />');
+}
 notFoundHtml = injectPrerenderBody(notFoundHtml, '404 — Page Not Found', 'Sorry, the page you are looking for does not exist or may have been moved.', true);
 fs.writeFileSync(path.join(distDir, '404.html'), notFoundHtml, 'utf8');
 

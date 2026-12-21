@@ -8,9 +8,9 @@ export default function ContactUs() {
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
     "name": "Sociapa",
-    "image": "https://www.sociapa.com/logoSociapa.png",
-    "@id": "https://www.sociapa.com/contact-us/#localbusiness",
-    "url": "https://www.sociapa.com",
+    "image": "https://sociapa.com/logoSociapa.png",
+    "@id": "https://sociapa.com/contact-us/#localbusiness",
+    "url": "https://sociapa.com",
     "telephone": "0120 313 0443",
     "email": "mail@sociapa.com",
     "address": {

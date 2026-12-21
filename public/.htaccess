@@ -24,6 +24,7 @@ AddDefaultCharset UTF-8
   # ------------------------------------------------------------------------------
   RewriteRule ^digital-marketing(\.php)?/?$ best-digital-marketing-services-india [R=301,L,NC]
   RewriteRule ^social-media-marketing-services(\.php)?/?$ best-social-media-marketing-agency-india [R=301,L,NC]
+  RewriteRule ^social-media-marketing/?$ best-social-media-marketing-agency-india [R=301,L,NC]
   RewriteRule ^services-web-development(\.php)?/?$ best-web-development-agency-india [R=301,L,NC]
   RewriteRule ^best-seo-agency-india(\.php)?/?$ seo-aeo-geo [R=301,L,NC]
   RewriteRule ^packaging(\.php)?/?$ best-packaging-design-agency-india [R=301,L,NC]
@@ -37,10 +38,12 @@ AddDefaultCharset UTF-8
   RewriteRule ^services(\.php)?/?$ our-services [R=301,L,NC]
   RewriteRule ^registration-services(\.php)?/?$ gst-company-registration-services [R=301,L,NC]
   RewriteRule ^contact(\.php)?/?$ contact-us [R=301,L,NC]
-  RewriteRule ^careers?(\.php)?/?$ career [R=301,L,NC]
+  RewriteRule ^careers(\.php)?/?$ career [R=301,L,NC]
+  RewriteRule ^career\.php/?$ career [R=301,L,NC]
   RewriteRule ^audit(\.php)?/?$ free-website-audit [R=301,L,NC]
   RewriteRule ^influencers?(\.php)?/?$ influencer-marketing-services [R=301,L,NC]
   RewriteRule ^influencer-marketing(\.php)?/?$ influencer-marketing-services [R=301,L,NC]
+  RewriteRule ^influencers-marketplace(\.php)?/?$ influencer-marketing-services [R=301,L,NC]
   RewriteRule ^creator-vs-influencer(\.php)?/?$ influencer-marketing-services [R=301,L,NC]
   RewriteRule ^pay-per-click-advertising(\.php)?/?$ pay-per-click-ppc-services-india [R=301,L,NC]
   RewriteRule ^email-marketing(\.php)?/?$ email-marketing-services [R=301,L,NC]
@@ -59,6 +62,22 @@ AddDefaultCharset UTF-8
   RewriteRule ^public-relations-agency-delhi(\.php)?/?$ pr-agency-in-delhi-india [R=301,L,NC]
   RewriteRule ^digital-marketing-agency-in-prayagraj-india(\.php)?/?$ digital-marketing-agency-in-allahabad-india [R=301,L,NC]
   RewriteRule ^seo-agency-in-amritser-india(\.php)?/?$ seo-agency-in-amritsar-india [R=301,L,NC]
+
+  # Lowercase mixed-case blog slugs -> canonical casing (301, case-sensitive)
+  RewriteRule ^seven-top-social-media-trends/?$ Seven-top-social-media-trends [R=301,L]
+  RewriteRule ^cutting-edge-of-ai/?$ Cutting-edge-of-AI [R=301,L]
+  RewriteRule ^10-great-taglines-of-all-time/?$ 10-Great-Taglines-of-all-time [R=301,L]
+  RewriteRule ^twitter-advertising-product-suite/?$ Twitter-Advertising-Product-Suite [R=301,L]
+  RewriteRule ^orm-as-an-integral-part/?$ ORM-as-an-Integral-Part [R=301,L]
+  RewriteRule ^evolution-of-big-brands/?$ Evolution-of-Big-Brands [R=301,L]
+  RewriteRule ^steps-to-build-your-brands-on-social-media/?$ Steps-To-Build-Your-Brands-On-Social-Media [R=301,L]
+  RewriteRule ^influencer-marketing-as-a-significant-branding-strategy/?$ Influencer-Marketing-as-a-Significant-Branding-Strategy [R=301,L]
+  RewriteRule ^smholidays-that-need-to-be-a-part-of-your-brand-strategy/?$ SMHolidays-that-need-to-be-a-part-of-your-brand-strategy [R=301,L]
+  RewriteRule ^marketing-era-digital-traditional/?$ Marketing-Era-Digital-Traditional [R=301,L]
+
+  # Strip trailing slash on non-root routes with 301 (excludes admin & static embed/asset dirs)
+  RewriteCond $1 !^(admin|calendar-embed|profile-embed|wp-content|uploads|assets|images|fonts|icons|pdf|profile|video|sociapa-profile-assets)(/|$) [NC]
+  RewriteRule ^(.+)/$ $1 [R=301,L]
 
   # 2. Prerendered route HTML: serve subfolder index.html if present
   RewriteCond %{DOCUMENT_ROOT}/sociapareact/dist/$1/index.html -f

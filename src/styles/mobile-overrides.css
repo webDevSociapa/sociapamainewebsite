@@ -97,6 +97,7 @@
     width: auto !important;
     height: 65px !important;
     max-height: 65px !important;
+    aspect-ratio: 86 / 64 !important;
     object-fit: contain !important;
     transform: scale(0.68) !important;
     transform-origin: left center !important;
