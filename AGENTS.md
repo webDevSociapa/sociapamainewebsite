@@ -33,7 +33,16 @@ See detailed rule reference in [heading_structure.md](file:///.agents/rules/head
 
 ## Live Deployment & Git Push Rule (CRITICAL — Zero Unapproved Deploys)
 1. **NEVER deploy to the live production server (`sociapa.com`) or push to Git (`origin/main`) without explicit user confirmation first.**
-2. Always apply and test edits on **local (`live-code/` + local `dist/` at `http://localhost/sociapareact/`)** first, show the user what changed, and **explicitly ask for confirmation** before running any live server deployment, live file upload, or `git push`.
+2. Always apply and test edits on **local (`src/` + local `dist/` at `http://localhost/sociapareact/`)** first, show the user what changed, and **explicitly ask for confirmation** before running any live server deployment, live file upload, or `git push`.
 3. Even when the user says "fix this now" ("abhi k abhi sahi kro"), fix and verify **locally only** unless the user explicitly mentions deploying live / pushing to server & Git.
-4. **Zero Production Breakage:** When live deployment IS explicitly approved, always create a server backup first, preserve server `.env`/configs, check diffs/syntax cleanly, build with production `/` base, restart cache if needed, and verify live HTTP `200` + assets on `https://sociapa.com/` so nothing breaks in production.
+4. **Zero Production Breakage:** When live deployment IS explicitly approved, always create a server backup first, preserve server `.env`/Nginx configs (`/etc/nginx/sites-enabled/sociapa.com.conf`), check diffs/syntax cleanly, build on the server with production `/` base, restart Varnish/Nginx cache if needed, and verify live `HTTP 200` + assets on `https://sociapa.com/`.
+
+## Single-Pipeline Sync Rule (Local = GitHub = Live Server — MANDATORY)
+Whenever deployment is approved, **Local, GitHub (`origin/main`), and Live VPS (`/home/sociapa/htdocs/sociapa.com/`) MUST stay 100% in sync** through this strict 3-step pipeline:
+1. **Check Parity Before Syncing:** Always diff local `src/`/`public/` against BOTH GitHub (`origin/main`) and live VPS (`/home/sociapa/htdocs/sociapa.com/`) before copying or deploying so no newer live code, components, images, or PDFs are ever overwritten by stale files (like an outdated `live-code/` copy).
+2. **NEVER Upload `dist/` Directly to Live:** Never upload a prebuilt local `dist/` folder directly to production without pushing `src/`, `public/` (images, PDFs, `llms.txt`, `sitemap.xml`, `robots.txt`), `index.html` (`%BASE_URL%`), and `scripts/` to GitHub + VPS first.
+3. **Always Update Both GitHub & Live Together:**
+   - **Step A (GitHub):** Commit and push clean verified source/public changes (no unrelated temp edits/deletes) to `origin/main`.
+   - **Step B (Live Server):** Sync those exact same verified files to VPS `/home/sociapa/htdocs/sociapa.com/`, run `npm run build` (`vite build && node scripts/generate-route-html.mjs` with `/` base + Varnish restart), verify `nginx -t` / live `HTTP 200` + assets + `301` redirects on `https://sociapa.com/`.
+4. **Preserve Existing URLs & Functionality:** Never alter, remove, or break existing routes, redirects, case studies, forms, or APIs (`api.php` / `/admin/`) during any update.
 
