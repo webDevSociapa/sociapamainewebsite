@@ -552,9 +552,9 @@ export default function TupperwareFigmaDetail({ csItem, onDownloadClick }) {
               className="tup-btn-primary"
               onClick={() => onDownloadClick && onDownloadClick(csItem?.downloads?.[0] || {
                 title: 'Tupperware Campaign Report',
-                file: 'assets/case_studies/Gyan%20x%20Sociapa.ppsx',
-                type: 'ppsx',
-                size: '12 MB'
+                file: 'pdf/Tupperware-Influencer-Case-Study.pdf',
+                type: 'pdf',
+                size: '1.4 MB'
               })}
             >
               Download Tupperware Campaign Report ↓

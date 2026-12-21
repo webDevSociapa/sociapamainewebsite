@@ -430,9 +430,9 @@ export default function SebumPackagingFigmaDetail({ csItem, onDownloadClick }) {
               className="sebum-btn-primary"
               onClick={() => onDownloadClick && onDownloadClick(csItem?.downloads?.[0] || {
                 title: 'Sebum Skincare Packaging Portfolio',
-                file: 'assets/case_studies/Gyan%20x%20Sociapa.ppsx',
-                type: 'ppsx',
-                size: '34 MB'
+                file: 'pdf/Sebum-Packaging-Case-Study.pdf',
+                type: 'pdf',
+                size: '2.1 MB'
               })}
             >
               <span>Download Sebüm Portfolio</span>

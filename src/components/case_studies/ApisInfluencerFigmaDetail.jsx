@@ -384,7 +384,36 @@ export default function ApisInfluencerFigmaDetail({ csItem, onDownloadClick }) {
         </div>
       </section>
 
-      {/* ── 12. OTHER SERVICES SLIDER (ALL 7 CASE STUDIES) ── */}
+      {/* ── BOTTOM ACTION CTA ── */}
+      <section style={{ padding: '10px 24px 50px', textAlign: 'center' }}>
+        <div style={{ display: 'flex', justifyContent: 'center', flexWrap: 'wrap', gap: '16px' }}>
+          <button
+            type="button"
+            onClick={() => onDownloadClick && onDownloadClick(csItem?.downloads?.[0] || {
+              title: 'Apis - Influencer Phase 1 Case Study',
+              file: 'pdf/Apis-Influencer-Campaign.pdf',
+              type: 'pdf',
+              size: '3.8 MB'
+            })}
+            style={{
+              display: 'inline-block',
+              padding: '14px 32px',
+              borderRadius: '999px',
+              background: '#C40306',
+              color: '#FFFFFF',
+              fontSize: '0.95rem',
+              fontWeight: 700,
+              border: 'none',
+              cursor: 'pointer',
+              boxShadow: '0 6px 18px rgba(196, 3, 6, 0.28)'
+            }}
+          >
+            Download Apis Case Study ↓
+          </button>
+        </div>
+      </section>
+
+      {/* ── 12. OTHER SERVICES SLIDER (ALL CASE STUDIES) ── */}
       <OtherCaseStudiesSlider currentId="apis-influencer" />
 
     </article>

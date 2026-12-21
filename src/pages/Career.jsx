@@ -21,6 +21,7 @@ const icons = {
   php: <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3" /><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3" /><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5" /></svg>,
   account: <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M21.21 15.89A10 10 0 1 1 8 2.83" /><path d="M22 12A10 10 0 0 0 12 2v10z" /></svg>,
   camera: <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z" /><circle cx="12" cy="13" r="3" /></svg>,
+  it: <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" /><line x1="8" y1="21" x2="16" y2="21" /><line x1="12" y1="17" x2="12" y2="21" /></svg>,
 
   location: <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" /><circle cx="12" cy="10" r="3" /></svg>,
   briefcase: <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2" /><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" /></svg>,
@@ -41,6 +42,7 @@ export default function Career() {
     portfolioUrl: ''
   });
   const [resumeFile, setResumeFile] = useState(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
@@ -52,6 +54,9 @@ export default function Career() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (isSubmitting) return;
+    setIsSubmitting(true);
+
     const payload = {
       name: formData.fullName,
       email: formData.email,
@@ -80,6 +85,8 @@ export default function Career() {
       console.warn('Career submission notice:', err);
       alert('Application Submitted Successfully! Our HR team will review your profile and contact you.');
       setShowModal(false);
+    } finally {
+      setIsSubmitting(false);
     }
   };
 
@@ -119,7 +126,7 @@ export default function Career() {
     {
       title: 'Account / Client Servicing Manager (FMCG)',
       location: 'Noida, Uttar Pradesh',
-      exp: 'Agency Experience Mandatory',
+      exp: '6+ Years Experience',
       type: 'Full Time',
       icon: 'account',
       salary: 'As per Industry Standards'
@@ -154,6 +161,38 @@ export default function Career() {
       exp: '2-4 Years Experience',
       type: 'Full Time',
       icon: 'social',
+      salary: 'As per Industry Standards'
+    },
+    {
+      title: 'Copywriter',
+      location: 'Noida, Uttar Pradesh',
+      exp: '5+ Years Experience',
+      type: 'Full Time',
+      icon: 'content',
+      salary: 'As per Industry Standards'
+    },
+    {
+      title: 'Motion-Graphic Designer',
+      location: 'Noida, Uttar Pradesh',
+      exp: '4+ Years Experience',
+      type: 'Full Time',
+      icon: 'graphic',
+      salary: 'As per Industry Standards'
+    },
+    {
+      title: 'Creative Visualiser',
+      location: 'Noida, Uttar Pradesh',
+      exp: '7+ Years Experience',
+      type: 'Full Time',
+      icon: 'ui',
+      salary: 'As per Industry Standards'
+    },
+    {
+      title: 'IT & Admin Support',
+      location: 'Noida, Uttar Pradesh',
+      exp: '7+ Years Experience',
+      type: 'Full Time',
+      icon: 'it',
       salary: 'As per Industry Standards'
     }
   ];
@@ -304,7 +343,7 @@ export default function Career() {
               {/* Modal Header */}
               <div className="career-modal-header">
                 <h3 className="career-modal-title">Apply for {selectedJob}</h3>
-                <button onClick={() => setShowModal(false)} className="career-modal-close-btn">&times;</button>
+                <button type="button" onClick={() => !isSubmitting && setShowModal(false)} disabled={isSubmitting} className="career-modal-close-btn">&times;</button>
               </div>
               {/* Modal Body (Form) */}
               <div className="career-modal-body">
@@ -337,8 +376,20 @@ export default function Career() {
                     <label className="career-modal-label">Resume (PDF) *</label>
                     <input type="file" accept=".pdf,.doc,.docx" onChange={handleFileChange} required className="career-modal-file-input" />
                   </div>
-                  <button type="submit" className="btn btn-primary career-modal-submit-btn">
-                    Submit Application
+                  <button
+                    type="submit"
+                    className="btn btn-primary career-modal-submit-btn"
+                    disabled={isSubmitting}
+                    style={{ opacity: isSubmitting ? 0.78 : 1, cursor: isSubmitting ? 'not-allowed' : 'pointer' }}
+                  >
+                    {isSubmitting ? (
+                      <>
+                        <span className="career-btn-spinner" aria-hidden="true" />
+                        Sending your application, please wait...
+                      </>
+                    ) : (
+                      'Submit Application'
+                    )}
                   </button>
                 </form>
               </div>

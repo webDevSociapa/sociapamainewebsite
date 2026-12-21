@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef, useLayoutEffect } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Link, useParams, useNavigate, useLocation } from 'react-router-dom';
 import { postApi } from '../config/api';
@@ -10,8 +10,12 @@ import TupperwareFigmaDetail from '../components/case_studies/TupperwareFigmaDet
 import FrenchEssenceDigitalFigmaDetail from '../components/case_studies/FrenchEssenceDigitalFigmaDetail';
 import BikanoPerformanceFigmaDetail from '../components/case_studies/BikanoPerformanceFigmaDetail';
 import BonnAiVideoFigmaDetail from '../components/case_studies/BonnAiVideoFigmaDetail';
+import GyanDairyFigmaDetail from '../components/case_studies/GyanDairyFigmaDetail';
+import BonnQuickCommerceFigmaDetail from '../components/case_studies/BonnQuickCommerceFigmaDetail';
+import AmericanaCoconutDayFigmaDetail from '../components/case_studies/AmericanaCoconutDayFigmaDetail';
+import TupperwareDiwaliFigmaDetail from '../components/case_studies/TupperwareDiwaliFigmaDetail';
 
-// ── 7 EXACT FIGMA CATEGORIES ──
+// ── 8 CASE STUDY CATEGORIES ──
 const figmaCategories = [
   { id: 'all', label: 'ALL CASE STUDIES' },
   { id: 'packaging', label: 'PACKAGING' },
@@ -19,6 +23,7 @@ const figmaCategories = [
   { id: 'product_launch', label: 'PRODUCT LAUNCH' },
   { id: 'digital', label: 'DIGITAL' },
   { id: 'performance', label: 'PERFORMANCE' },
+  { id: 'social_media', label: 'SOCIAL MEDIA' },
   { id: 'ai_video', label: 'AI VIDEO' },
 ];
 
@@ -51,6 +56,23 @@ const slugToCaseStudyId = {
   'AI-video': 'bonn-ai-video',
   'bonn-ai-video': 'bonn-ai-video',
   'bonn': 'bonn-ai-video',
+
+  'gyan-dairy': 'gyan-dairy',
+  'gyan': 'gyan-dairy',
+  'social-media': 'gyan-dairy',
+  'social_media': 'gyan-dairy',
+
+  'bonn-quick-commerce': 'bonn-quick-commerce',
+  'bonn-ecommerce': 'bonn-quick-commerce',
+  'bonn-quickcommerce': 'bonn-quick-commerce',
+
+  'americana-world-coconut-day': 'americana-world-coconut-day',
+  'americana': 'americana-world-coconut-day',
+  'americana-coconut-day': 'americana-world-coconut-day',
+
+  'tupperware-har-diwali-tupperware-wali': 'tupperware-diwali',
+  'har-diwali-tupperware-wali': 'tupperware-diwali',
+  'tupperware-diwali': 'tupperware-diwali',
 };
 
 const categoryToSlug = {
@@ -60,6 +82,7 @@ const categoryToSlug = {
   product_launch: 'product-launch',
   digital: 'digital',
   performance: 'performance',
+  social_media: 'social-media',
   ai_video: 'ai-video',
 };
 
@@ -71,6 +94,10 @@ const idToSlug = {
   'french-essence': 'digital',
   'bikano-performance': 'performance',
   'bonn-ai-video': 'ai-video',
+  'gyan-dairy': 'gyan-dairy',
+  'bonn-quick-commerce': 'bonn-quick-commerce',
+  'americana-world-coconut-day': 'americana-world-coconut-day',
+  'tupperware-diwali': 'tupperware-har-diwali-tupperware-wali',
 };
 
 // ── ALL CASE STUDIES DATA (LISTING + FIGMA DETAIL VIEW) ──
@@ -152,8 +179,8 @@ const allCaseStudiesData = [
     id: 'sebum-skincare',
     category: 'packaging',
     categoryLabel: 'PACKAGING',
-    fileType: 'ppsx',
-    fileSize: '34 MB',
+    fileType: 'pdf',
+    fileSize: '2.1 MB',
     brand: 'Sebum',
     title: 'Sebum — Modern Clinical Skincare Packaging',
     tagline: 'Modern clinical skincare packaging, dieline architecture & brand identity',
@@ -213,9 +240,9 @@ const allCaseStudiesData = [
     downloads: [
       {
         title: 'Sebum Skincare Packaging Portfolio',
-        file: 'assets/case_studies/Gyan%20x%20Sociapa.ppsx',
-        type: 'ppsx',
-        size: '34 MB',
+        file: 'pdf/Sebum-Packaging-Case-Study.pdf',
+        type: 'pdf',
+        size: '2.1 MB',
       },
     ],
     serviceLink: '/best-packaging-design-agency-india',
@@ -299,7 +326,7 @@ const allCaseStudiesData = [
     category: 'influencer',
     categoryLabel: 'INFLUENCER CAMPAIGN',
     fileType: 'pdf',
-    fileSize: '4.2 MB',
+    fileSize: '1.4 MB',
     brand: 'Tupperware',
     title: 'Tupperware — The Great Tupperware Festival',
     tagline: 'Turning a festive sale into relatable, creator-led storytelling',
@@ -341,9 +368,9 @@ const allCaseStudiesData = [
     downloads: [
       {
         title: 'Tupperware Campaign Report',
-        file: 'assets/case_studies/Gyan%20x%20Sociapa.ppsx',
-        type: 'ppsx',
-        size: '12 MB',
+        file: 'pdf/Tupperware-Influencer-Case-Study.pdf',
+        type: 'pdf',
+        size: '1.4 MB',
       },
     ],
     serviceLink: '/influencer-marketing-services',
@@ -354,7 +381,7 @@ const allCaseStudiesData = [
     category: 'digital',
     categoryLabel: 'DIGITAL',
     fileType: 'pdf',
-    fileSize: '24 MB',
+    fileSize: '1.8 MB',
     brand: 'French Essence',
     title: 'French Essence — Luxury Fragrance Digital Evolution',
     tagline: 'Brand repositioning, high-fashion tabletop shoots & social content engine',
@@ -408,9 +435,9 @@ const allCaseStudiesData = [
     downloads: [
       {
         title: 'French Essence Digital & Creative Case Study',
-        file: 'assets/case_studies/Sociapa%20-%20Digital%20Case%20Study%20.pdf',
+        file: 'pdf/French-Essence-Digital-Case-Study.pdf',
         type: 'pdf',
-        size: '24 MB',
+        size: '1.8 MB',
       },
     ],
     serviceLink: '/best-digital-marketing-services-india',
@@ -420,8 +447,8 @@ const allCaseStudiesData = [
     id: 'bikano-performance',
     category: 'performance',
     categoryLabel: 'PERFORMANCE',
-    fileType: 'ppsx',
-    fileSize: '35 MB',
+    fileType: 'pdf',
+    fileSize: '455 KB',
     brand: 'Bikano',
     title: 'Bikano — Scaled Performance & Festive Off-Take',
     tagline: 'Hyper-targeted festive ads, quick-commerce growth & ROAS maximization',
@@ -475,9 +502,9 @@ const allCaseStudiesData = [
     downloads: [
       {
         title: 'Bikano Performance Marketing Overview',
-        file: 'assets/case_studies/Sociapa_Bonn%20Social%20Media%20Launch.ppsx',
-        type: 'ppsx',
-        size: '35 MB',
+        file: 'pdf/Bikano-Performance-Case-Study.pdf',
+        type: 'pdf',
+        size: '455 KB',
       },
     ],
     serviceLink: '/pay-per-click-ppc-services-india',
@@ -556,32 +583,177 @@ const allCaseStudiesData = [
     serviceLink: '/videos',
     serviceLinkText: 'Explore Video Production & AI Creative Services',
   },
+  {
+    id: 'gyan-dairy',
+    category: 'social_media',
+    categories: ['social_media', 'performance'],
+    categoryLabel: 'SOCIAL MEDIA • PERFORMANCE',
+    fileType: 'pdf',
+    fileSize: '2.2 MB',
+    brand: 'Gyan Dairy',
+    title: 'Gyan Dairy — Purity-Led Social & Performance Growth',
+    tagline: '9.29M engagements, 920.9M impressions, 3.1x community & 4x quick-commerce sales',
+    clientCompany: 'Gyan Dairy',
+    listingImage: 'images/case_study/gyan_dairy/gyan-hero-banner.jpg',
+    detailHeroImage: 'images/case_study/gyan_dairy/gyan-hero-banner.jpg',
+    cardBg: '#FFFFFF',
+    accentColor: '#FFF1F0',
+    brandColor: '#C8282A',
+    headlineScript: 'Vishwaas se Bhara',
+    overview:
+      'Sociapa transformed Gyan Dairy’s digital presence from offer-led posts to proof-driven storytelling across podcasts, factory walkthrough films, farmer stories, festive creator recipes, programmatic and Connected TV — delivering 920.9M impressions, 9.29M engagements, 3.1x community growth, and 4x quick-commerce sales.',
+    stats: [
+      { label: 'Total Impressions', value: '920.9M' },
+      { label: 'Social Engagements', value: '9.29M' },
+      { label: 'Community Growth', value: '3.1x' },
+      { label: 'Quick-Commerce Sales', value: '4x' },
+    ],
+    downloads: [
+      {
+        title: 'Gyan Dairy Campaign Report',
+        file: 'pdf/Gyan-Dairy-Case-Study.pdf',
+        type: 'pdf',
+        size: '2.2 MB',
+      },
+    ],
+    serviceLink: '/best-social-media-marketing-agency-india',
+    serviceLinkText: 'Explore Social Media Marketing Services',
+  },
+  {
+    id: 'bonn-quick-commerce',
+    category: 'performance',
+    categories: ['performance', 'social_media'],
+    categoryLabel: 'QUICK COMMERCE • PERFORMANCE',
+    fileType: 'pdf',
+    fileSize: '-',
+    brand: 'Bonn',
+    title: 'Bonn — Quick Commerce Launch Across 4 Platforms',
+    tagline: '10.2 Cr+ impressions, 19.7 L+ clicks at 1.93% CTR across Blinkit, Zepto, Flipkart Minutes & Swiggy Instamart',
+    clientCompany: 'Bonn Group',
+    listingImage: 'images/case_study/bonn_quick_commerce/desitwist_range.jpg',
+    detailHeroImage: 'images/case_study/bonn_quick_commerce/desitwist_range.jpg',
+    cardBg: '#FFFFFF',
+    accentColor: '#FFF1F0',
+    brandColor: '#C8282A',
+    headlineScript: 'Desi Twist, City by City',
+    overview:
+      'Sociapa launched Bonn’s Desi Twist breads on Blinkit, Zepto, Flipkart Minutes and Swiggy Instamart across 8+ cities, delivering 10.2 Cr+ impressions and 19.7 L+ clicks at a 1.93% CTR.',
+    stats: [
+      { label: 'Total Impressions', value: '10.2 Cr+' },
+      { label: 'Clicks to Store Listings', value: '19.7 L+' },
+      { label: 'Campaign CTR', value: '1.93%' },
+      { label: 'Platforms Live', value: '4' },
+    ],
+    downloads: [
+      {
+        title: 'Bonn Quick Commerce Launch Case Study',
+        file: 'pdf/Bonn-Quick-Commerce-Case-Study.pdf',
+        type: 'pdf',
+        size: '5.3 MB',
+      },
+    ],
+    serviceLink: '/best-digital-marketing-services-india',
+    serviceLinkText: 'Explore Performance Marketing Services',
+  },
+  {
+    id: 'americana-world-coconut-day',
+    category: 'influencer',
+    categories: ['influencer', 'social_media'],
+    categoryLabel: 'SOCIAL MEDIA • INFLUENCER',
+    fileType: 'pdf',
+    fileSize: '-',
+    brand: 'Americana',
+    title: 'Americana — World Coconut Day: #TheCrunchOfIndia',
+    tagline: '640M+ potential reach, 272 publications, 3.1M social reach and a national X trend',
+    clientCompany: 'Americana Biscuits (Bonn Group)',
+    listingImage: 'images/case_study/americana_world_coconut_day/kv_katrina.jpg',
+    detailHeroImage: 'images/case_study/americana_world_coconut_day/kv_katrina.jpg',
+    cardBg: '#FFFFFF',
+    accentColor: '#FFF1F0',
+    brandColor: '#C8282A',
+    headlineScript: 'Crunchh Bole Toh Americana',
+    overview:
+      'Sociapa helped Americana own World Coconut Day with #TheCrunchOfIndia: 640M+ potential reach, 272 publications, 3.1M social reach and 9.2M impressions on X at 84.1% positive sentiment.',
+    stats: [
+      { label: 'Total Potential Reach', value: '640M+' },
+      { label: 'Publications', value: '272' },
+      { label: 'Social Reach', value: '3.1M' },
+      { label: 'Impressions on X', value: '9.2M' },
+    ],
+    downloads: [
+      {
+        title: 'Americana World Coconut Day Case Study',
+        file: 'pdf/Americana-World-Coconut-Day-Case-Study.pdf',
+        type: 'pdf',
+        size: '3.0 MB',
+      },
+    ],
+    serviceLink: '/best-social-media-marketing-agency-india',
+    serviceLinkText: 'Explore Social Media Marketing Services',
+  },
+  {
+    id: 'tupperware-diwali',
+    category: 'influencer',
+    categories: ['influencer', 'social_media'],
+    categoryLabel: 'FESTIVE • CELEBRITY • PR',
+    fileType: 'pdf',
+    fileSize: '-',
+    brand: 'Tupperware',
+    title: 'Tupperware — #HarDiwaliTupperwareWali Diwali Campaign',
+    tagline: '3.55M social views, 380 publications and #HarDiwaliTupperwareWali trending on X',
+    clientCompany: 'Tupperware India',
+    listingImage: 'images/case_study/tupperware_har_diwali/hero_dia.jpg',
+    detailHeroImage: 'images/case_study/tupperware_har_diwali/hero_dia.jpg',
+    cardBg: '#FFFFFF',
+    accentColor: '#FFF1F0',
+    brandColor: '#C8282A',
+    headlineScript: 'Har Diwali, Tupperware Wali',
+    overview:
+      'Sociapa made Tupperware’s 80-year legacy feel relevant this Diwali with a Dia Mirza film, Instamart launch, 380 publications, 3.55M social views and a trending hashtag on X.',
+    stats: [
+      { label: 'Social Content Views', value: '3.55M' },
+      { label: 'Celebrity Video Views', value: '1.72M+' },
+      { label: 'Online Publications', value: '380' },
+      { label: 'Positive Sentiment on X', value: '80.4%' },
+    ],
+    downloads: [
+      {
+        title: 'Tupperware #HarDiwaliTupperwareWali Case Study',
+        file: 'pdf/Tupperware-Har-Diwali-Case-Study.pdf',
+        type: 'pdf',
+        size: '1.8 MB',
+      },
+    ],
+    serviceLink: '/influencer-marketing-services',
+    serviceLinkText: 'Explore Influencer Marketing Services',
+  },
 ];
+
+// ── SERIES ORDER: Bonn → Gyan → Apis → Americana → Tupperware (Festive), then the rest in original order ──
+const CASE_STUDY_SERIES_ORDER = ['bonn-quick-commerce', 'gyan-dairy', 'apis-influencer', 'americana-world-coconut-day', 'tupperware-diwali'];
+const seriesOrderedCaseStudies = [...allCaseStudiesData].sort((a, b) => {
+  const ai = CASE_STUDY_SERIES_ORDER.indexOf(a.id);
+  const bi = CASE_STUDY_SERIES_ORDER.indexOf(b.id);
+  return (ai === -1 ? 999 : ai) - (bi === -1 ? 999 : bi);
+});
 
 // ── DOWNLOAD TRIGGER HELPER ──
 function triggerDocDownload(fileUrl, fileName) {
   const link = document.createElement('a');
   link.href = fileUrl;
-  link.target = '_blank';
   link.rel = 'noopener noreferrer';
-  if (!fileUrl.endsWith('.pdf')) {
-    link.download = fileName;
-  }
+  const urlBaseName = decodeURIComponent((fileUrl.split('/').pop() || '').split('?')[0]);
+  link.download = urlBaseName || fileName || 'Sociapa-Case-Study';
   document.body.appendChild(link);
   link.click();
   document.body.removeChild(link);
 }
 
-// ── LEAD DOWNLOAD MODAL COMPONENT ──
+// ── LEAD DOWNLOAD MODAL COMPONENT (STRICT DB SUBMISSION GATE) ──
 function LeadDownloadModal({ csItem, doc, onClose, onSuccess }) {
-  const [formData, setFormData] = useState(() => {
-    try {
-      const saved = localStorage.getItem('sociapa_case_study_lead') || sessionStorage.getItem('sociapa_case_study_lead');
-      if (saved) return JSON.parse(saved);
-    } catch (e) { }
-    return { name: '', phone: '', email: '', company: '' };
-  });
+  const [formData, setFormData] = useState({ name: '', phone: '', email: '', company: '' });
   const [error, setError] = useState('');
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   useEffect(() => {
     const handleKeyDown = (e) => {
@@ -602,98 +774,152 @@ function LeadDownloadModal({ csItem, doc, onClose, onSuccess }) {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!formData.name.trim() || !formData.phone.trim() || !formData.email.trim()) {
-      setError('Please fill in your name, mobile, and email.');
+    if (isSubmitting) return;
+
+    const cleanName = formData.name.trim();
+    const cleanPhone = formData.phone.trim();
+    const cleanEmail = formData.email.trim();
+    const phoneDigits = cleanPhone.replace(/\D/g, '');
+
+    if (cleanName.length < 2) {
+      setError('Please enter your full name.');
+      return;
+    }
+    if (!/^[+\d][\d\s\-()]{6,19}$/.test(cleanPhone) || phoneDigits.length < 7) {
+      setError('Please enter a valid mobile number.');
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
+      setError('Please enter a valid email address.');
       return;
     }
 
+    setIsSubmitting(true);
+    setError('');
     const payload = {
-      name: formData.name.trim(),
-      phone: formData.phone.trim(),
-      email: formData.email.trim(),
+      name: cleanName,
+      phone: cleanPhone,
+      email: cleanEmail,
       address: formData.company.trim() || 'Sociapa Case Study Lead',
       case_study_title: doc ? doc.title : csItem.title,
       case_study_file: doc ? doc.file : csItem.id,
     };
 
     try {
-      localStorage.setItem('sociapa_case_study_lead', JSON.stringify(payload));
-      sessionStorage.setItem('sociapa_case_study_lead', JSON.stringify(payload));
-    } catch (err) { }
-
-    try {
-      await postApi('/case-studies', payload);
+      const res = await postApi('/case-studies', payload);
+      const resData = await res.json().catch(() => ({ success: false }));
+      if (!res.ok || !resData.success || (resData.db_saved !== true && !resData.duplicate_ignored)) {
+        setError(resData.message || 'Unable to save your details right now. Please try again.');
+        return;
+      }
+      onSuccess(doc);
     } catch (err) {
-      console.warn('Background lead sync notice:', err);
+      setError('Unable to submit your details right now. Please try again.');
+    } finally {
+      setIsSubmitting(false);
     }
-
-    onSuccess(doc);
   };
 
+  const docTitle = doc ? doc.title : csItem.title;
+  const docMeta = doc && (doc.type || doc.size)
+    ? `${(doc.type || 'FILE').toUpperCase()}${doc.size ? ` · ${doc.size}` : ''}`
+    : '';
+
   return (
-    <div className="cs-figma-modal-backdrop" onClick={onClose} role="dialog" aria-modal="true">
+    <div className="cs-figma-modal-backdrop" onClick={() => !isSubmitting && onClose()} role="dialog" aria-modal="true" aria-labelledby="cs-modal-heading">
       <div className="cs-figma-modal-card" onClick={(e) => e.stopPropagation()}>
-        <button type="button" className="cs-figma-modal-close" onClick={onClose} aria-label="Close modal">
+        <button type="button" className="cs-figma-modal-close" onClick={() => !isSubmitting && onClose()} disabled={isSubmitting} aria-label="Close modal">
           ✕
         </button>
 
+        {/* Branded Obsidian & Crimson Header */}
         <div className="cs-figma-modal-header">
-          <span className="cs-figma-modal-badge">{csItem.categoryLabel}</span>
-          <h3 className="cs-figma-modal-title">Download Case Study</h3>
+          <div className="cs-figma-modal-top-tags">
+            <span className="cs-figma-modal-badge">{csItem.categoryLabel}</span>
+            {docMeta && <span className="cs-figma-modal-filepill">{docMeta}</span>}
+          </div>
+          <h3 id="cs-modal-heading" className="cs-figma-modal-title">Unlock Case Study Deck</h3>
           <p className="cs-figma-modal-subtitle">
-            Please share your details to download <strong>{doc ? doc.title : csItem.title}</strong>.
+            Get instant access to <strong>{docTitle}</strong>
           </p>
         </div>
 
+        {/* Value Proof Strip */}
+        <div className="cs-figma-modal-strip">
+          <span>✦ Verified ROI Data</span>
+          <span>📊 Full Strategy Deck</span>
+          <span>⚡ Instant Download</span>
+        </div>
+
         <form className="cs-figma-modal-form" onSubmit={handleSubmit}>
-          {error && <div className="cs-figma-modal-error">{error}</div>}
+          {error && <div className="cs-figma-modal-error" role="alert">{error}</div>}
 
           <div className="cs-figma-form-group">
             <label htmlFor="cs-name">Full Name <span>*</span></label>
-            <input
-              id="cs-name"
-              type="text"
-              name="name"
-              value={formData.name}
-              onChange={handleChange}
-              placeholder="Enter your name"
-              required
-              autoFocus
-            />
+            <div className="cs-input-icon-wrap">
+              <span className="cs-input-icon" aria-hidden="true">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+              </span>
+              <input
+                id="cs-name"
+                type="text"
+                name="name"
+                value={formData.name}
+                onChange={handleChange}
+                placeholder="e.g. Rahul Sharma"
+                required
+                autoFocus
+              />
+            </div>
           </div>
 
           <div className="cs-figma-form-group">
             <label htmlFor="cs-phone">Mobile Number <span>*</span></label>
-            <input
-              id="cs-phone"
-              type="tel"
-              name="phone"
-              value={formData.phone}
-              onChange={handleChange}
-              placeholder="e.g. +91 98765 43210"
-              required
-            />
+            <div className="cs-input-icon-wrap">
+              <span className="cs-input-icon" aria-hidden="true">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+              </span>
+              <input
+                id="cs-phone"
+                type="tel"
+                name="phone"
+                value={formData.phone}
+                onChange={handleChange}
+                placeholder="e.g. +91 98765 43210"
+                required
+              />
+            </div>
           </div>
 
           <div className="cs-figma-form-group">
             <label htmlFor="cs-email">Work Email <span>*</span></label>
-            <input
-              id="cs-email"
-              type="email"
-              name="email"
-              value={formData.email}
-              onChange={handleChange}
-              placeholder="e.g. rahul@brand.com"
-              required
-            />
+            <div className="cs-input-icon-wrap">
+              <span className="cs-input-icon" aria-hidden="true">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+              </span>
+              <input
+                id="cs-email"
+                type="email"
+                name="email"
+                value={formData.email}
+                onChange={handleChange}
+                placeholder="e.g. rahul@brand.com"
+                required
+              />
+            </div>
           </div>
 
-          <button type="submit" className="cs-figma-modal-btn">
-            Download Now ✦
+          <button
+            type="submit"
+            className="cs-figma-modal-btn"
+            disabled={isSubmitting}
+            style={{ opacity: isSubmitting ? 0.75 : 1, cursor: isSubmitting ? 'not-allowed' : 'pointer' }}
+          >
+            {isSubmitting ? 'Unlocking Case Study...' : 'Download Case Study Now ↓'}
           </button>
 
           <p className="cs-figma-modal-privacy">
-            🔒 100% Privacy. Your details are safe with Sociapa.
+            🔒 100% Confidential · Trusted by 100+ Leading FMCG &amp; D2C Brands
           </p>
         </form>
       </div>
@@ -708,6 +934,7 @@ export default function CaseStudies() {
   const navigate = useNavigate();
   const location = useLocation();
   const [selectedDownload, setSelectedDownload] = useState(null);
+  const filterScrollTargetRef = useRef(null);
 
   // Read ?cat= param if user navigated with category filter
   const searchParams = new URLSearchParams(location.search);
@@ -725,6 +952,16 @@ export default function CaseStudies() {
       setActiveCategory(catQuery);
     }
   }, [catQuery]);
+
+  // Listing filter tabs: after filtering, place the sticky pills + first card row
+  // right under the navbar — in a layout effect (before paint) so there's no
+  // visible jump/flicker and the page never flies to the top.
+  useLayoutEffect(() => {
+    if (filterScrollTargetRef.current == null) return;
+    const targetY = filterScrollTargetRef.current;
+    filterScrollTargetRef.current = null;
+    window.scrollTo(0, targetY);
+  }, [activeCategory]);
 
   // Match slug to case study id (supports both product-launch and mint-chocon, etc.)
   const activeStudyId = slug ? slugToCaseStudyId[slug] : null;
@@ -745,7 +982,18 @@ export default function CaseStudies() {
         navigate(`/case-studies/${targetSlug}`);
       }
     } else {
-      navigate(catId === 'all' ? '/case-studies' : `/case-studies?cat=${catId}`, { replace: true });
+      // Listing filter tabs: capture the target scroll (pills + first row under
+      // navbar) BEFORE filtering, update the URL without a router navigation
+      // (no remount/flicker), and let the layout effect above apply the scroll
+      // before paint so the page stays put visually.
+      const gridEl = document.getElementById('case-studies-cards-grid');
+      const pillsEl = document.querySelector('.cs2-filter-section');
+      if (gridEl && pillsEl) {
+        const gridTop = gridEl.getBoundingClientRect().top + window.scrollY;
+        filterScrollTargetRef.current = Math.max(0, gridTop - pillsEl.offsetHeight - 90);
+      }
+      const url = catId === 'all' ? window.location.pathname : `${window.location.pathname}?cat=${catId}`;
+      window.history.replaceState(null, '', url);
     }
   };
 
@@ -769,32 +1017,22 @@ export default function CaseStudies() {
 
   const filteredCaseStudies =
     activeCategory === 'all'
-      ? allCaseStudiesData
-      : allCaseStudiesData.filter((cs) => cs.category === activeCategory);
+      ? seriesOrderedCaseStudies
+      : seriesOrderedCaseStudies.filter(
+          (cs) =>
+            cs.category === activeCategory ||
+            (Array.isArray(cs.categories) && cs.categories.includes(activeCategory))
+        );
 
-  // DOWNLOAD CLICK HANDLER (ONLY TRIGGERED WHEN USER CLICKS DOWNLOAD IN DETAIL VIEW)
-  const handleDownloadClick = (csItem, doc) => {
-    let saved = null;
-    try {
-      const raw = localStorage.getItem('sociapa_case_study_lead') || sessionStorage.getItem('sociapa_case_study_lead');
-      if (raw) saved = JSON.parse(raw);
-    } catch (e) { }
+  // DOWNLOAD CLICK HANDLER (SUPPORTS BOTH (doc) AND (csItem, doc); ALWAYS REQUIRES FORM SUBMISSION TO DB)
+  const handleDownloadClick = (itemOrDoc, maybeDoc) => {
+    const isSingleDocArg = maybeDoc === undefined && itemOrDoc && itemOrDoc.file;
+    const resolvedCsItem = isSingleDocArg ? (activeDetailItem || itemOrDoc) : itemOrDoc;
+    const resolvedDoc = isSingleDocArg ? itemOrDoc : (maybeDoc || itemOrDoc?.downloads?.[0]);
+    if (!resolvedDoc || !resolvedDoc.file) return;
 
-    const fileUrl = `${base}${doc.file}`;
-    if (saved && saved.name && (saved.phone || saved.email)) {
-      triggerDocDownload(fileUrl, doc.title);
-      postApi('/case-studies', {
-        name: saved.name,
-        phone: saved.phone,
-        email: saved.email,
-        address: saved.company || 'Direct Download',
-        case_study_title: doc.title,
-        case_study_file: doc.file,
-      }).catch(() => { });
-      return;
-    }
-
-    setSelectedDownload({ csItem, doc, fileUrl });
+    const fileUrl = `${base}${resolvedDoc.file}`;
+    setSelectedDownload({ csItem: resolvedCsItem, doc: resolvedDoc, fileUrl });
   };
 
   const handleModalSuccess = (doc) => {
@@ -840,7 +1078,7 @@ export default function CaseStudies() {
       </Helmet>
 
       {/* ── TOP HERO BANNER (RELEVANT BANNER ACROSS ALL PAGES EXCEPT EXACT FIGMA DESIGNS) ── */}
-      {(!activeDetailItem || (activeDetailItem.id !== 'sebum-skincare' && activeDetailItem.id !== 'mint-chocon' && activeDetailItem.id !== 'apis-influencer' && activeDetailItem.id !== 'tupperware-influencer' && activeDetailItem.id !== 'french-essence' && activeDetailItem.id !== 'bikano-performance' && activeDetailItem.id !== 'bonn-ai-video')) && (
+      {(!activeDetailItem || (activeDetailItem.id !== 'sebum-skincare' && activeDetailItem.id !== 'mint-chocon' && activeDetailItem.id !== 'apis-influencer' && activeDetailItem.id !== 'tupperware-influencer' && activeDetailItem.id !== 'french-essence' && activeDetailItem.id !== 'bikano-performance' && activeDetailItem.id !== 'bonn-ai-video' && activeDetailItem.id !== 'gyan-dairy' && activeDetailItem.id !== 'bonn-quick-commerce' && activeDetailItem.id !== 'americana-world-coconut-day' && activeDetailItem.id !== 'tupperware-diwali')) && (
         <section className="hero-banner-section">
           <picture>
             <source
@@ -877,9 +1115,9 @@ export default function CaseStudies() {
           VIEW 1: FULL FIGMA DETAIL VIEW (SHOWN ONLY WHEN USER CLICKS A CARD)
           ══════════════════════════════════════════════════════════════ */}
       {activeDetailItem ? (
-        <div className={`cs-detail-view-container animate-fade-in${(activeDetailItem.id === 'sebum-skincare' || activeDetailItem.id === 'mint-chocon' || activeDetailItem.id === 'apis-influencer' || activeDetailItem.id === 'tupperware-influencer' || activeDetailItem.id === 'french-essence' || activeDetailItem.id === 'bikano-performance' || activeDetailItem.id === 'bonn-ai-video') ? ' mint-chocon-mode' : ''}`}>
+        <div className={`cs-detail-view-container animate-fade-in${(activeDetailItem.id === 'sebum-skincare' || activeDetailItem.id === 'mint-chocon' || activeDetailItem.id === 'apis-influencer' || activeDetailItem.id === 'tupperware-influencer' || activeDetailItem.id === 'french-essence' || activeDetailItem.id === 'bikano-performance' || activeDetailItem.id === 'bonn-ai-video' || activeDetailItem.id === 'gyan-dairy' || activeDetailItem.id === 'bonn-quick-commerce' || activeDetailItem.id === 'americana-world-coconut-day' || activeDetailItem.id === 'tupperware-diwali') ? ' mint-chocon-mode' : ''}`}>
           {/* Top Bar with Back Button (Excluded on exact Figma layouts with built-in navigation) */}
-          {(activeDetailItem.id !== 'sebum-skincare' && activeDetailItem.id !== 'mint-chocon' && activeDetailItem.id !== 'apis-influencer' && activeDetailItem.id !== 'tupperware-influencer' && activeDetailItem.id !== 'french-essence' && activeDetailItem.id !== 'bikano-performance' && activeDetailItem.id !== 'bonn-ai-video') && (
+          {(activeDetailItem.id !== 'sebum-skincare' && activeDetailItem.id !== 'mint-chocon' && activeDetailItem.id !== 'apis-influencer' && activeDetailItem.id !== 'tupperware-influencer' && activeDetailItem.id !== 'french-essence' && activeDetailItem.id !== 'bikano-performance' && activeDetailItem.id !== 'bonn-ai-video' && activeDetailItem.id !== 'gyan-dairy' && activeDetailItem.id !== 'bonn-quick-commerce' && activeDetailItem.id !== 'americana-world-coconut-day' && activeDetailItem.id !== 'tupperware-diwali') && (
             <div className="cs-detail-top-nav">
               <button
                 type="button"
@@ -927,6 +1165,26 @@ export default function CaseStudies() {
             />
           ) : activeDetailItem.id === 'bonn-ai-video' ? (
             <BonnAiVideoFigmaDetail
+              csItem={activeDetailItem}
+              onDownloadClick={handleDownloadClick}
+            />
+          ) : activeDetailItem.id === 'gyan-dairy' ? (
+            <GyanDairyFigmaDetail
+              csItem={activeDetailItem}
+              onDownloadClick={handleDownloadClick}
+            />
+          ) : activeDetailItem.id === 'bonn-quick-commerce' ? (
+            <BonnQuickCommerceFigmaDetail
+              csItem={activeDetailItem}
+              onDownloadClick={handleDownloadClick}
+            />
+          ) : activeDetailItem.id === 'americana-world-coconut-day' ? (
+            <AmericanaCoconutDayFigmaDetail
+              csItem={activeDetailItem}
+              onDownloadClick={handleDownloadClick}
+            />
+          ) : activeDetailItem.id === 'tupperware-diwali' ? (
+            <TupperwareDiwaliFigmaDetail
               csItem={activeDetailItem}
               onDownloadClick={handleDownloadClick}
             />
@@ -1132,7 +1390,13 @@ export default function CaseStudies() {
                   style={{ cursor: 'pointer' }}
                 >
                   {/* Image Block */}
-                  <div className="cs2-card-img-wrap" style={{ backgroundColor: cs.cardBg || '#FFFFFF' }}>
+                  <div
+                    className="cs2-card-img-wrap"
+                    style={{
+                      backgroundColor: cs.cardBg || '#FFFFFF',
+                      '--cs2-img': `url("${base}${cs.listingImage}")`,
+                    }}
+                  >
                     <img
                       src={`${base}${cs.listingImage}`}
                       alt={cs.title}
@@ -1152,18 +1416,33 @@ export default function CaseStudies() {
                     <p className="cs2-card-tagline">{cs.tagline}</p>
                   </div>
 
-                  {/* Card Bottom: Open Figma Details */}
-                  <button
-                    type="button"
-                    className="cs2-expand-btn"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      handleCardClick(cs);
-                    }}
-                  >
-                    <span className="cs2-expand-label">Details &amp; Results</span>
-                    <span className="cs2-expand-icon">→</span>
-                  </button>
+                  {/* Card Bottom: Open Figma Details + Gated Download */}
+                  <div className="cs2-card-actions">
+                    <button
+                      type="button"
+                      className="cs2-expand-btn"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        handleCardClick(cs);
+                      }}
+                    >
+                      <span className="cs2-expand-label">Details &amp; Results</span>
+                      <span className="cs2-expand-icon">→</span>
+                    </button>
+                    {cs.downloads && cs.downloads[0] && (
+                      <button
+                        type="button"
+                        className="cs2-download-btn"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          handleDownloadClick(cs, cs.downloads[0]);
+                        }}
+                      >
+                        <span>Download</span>
+                        <span aria-hidden="true">↓</span>
+                      </button>
+                    )}
+                  </div>
                 </article>
               ))}
             </div>

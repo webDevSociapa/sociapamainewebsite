@@ -334,9 +334,9 @@ export default function BikanoPerformanceFigmaDetail({ csItem, onDownloadClick }
               className="bp-btn-primary"
               onClick={() => onDownloadClick && onDownloadClick(csItem?.downloads?.[0] || {
                 title: 'Bikano Performance Marketing Overview',
-                file: 'assets/case_studies/Sociapa_Bonn%20Social%20Media%20Launch.ppsx',
-                type: 'ppsx',
-                size: '35 MB'
+                file: 'pdf/Bikano-Performance-Case-Study.pdf',
+                type: 'pdf',
+                size: '455 KB'
               })}
             >
               <span>Download Bikano Performance Report</span>

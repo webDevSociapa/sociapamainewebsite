@@ -322,10 +322,10 @@
   bottom: 0;
   background-color: rgba(0, 0, 0, 0.6);
   display: flex;
-  align-items: center;
-  justify-content: center;
   z-index: 9999;
-  padding: 20px;
+  padding: 16px;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 .career-modal-card {
@@ -333,8 +333,12 @@
   border-radius: 16px;
   width: 100%;
   max-width: 600px;
+  margin: auto;
   position: relative;
   overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100dvh - 32px);
   box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
 }
 
@@ -345,6 +349,8 @@
   justify-content: space-between;
   align-items: center;
   background: #FAFAFC;
+  flex-shrink: 0;
+  gap: 12px;
 }
 
 .career-modal-title {
@@ -364,6 +370,9 @@
 
 .career-modal-body {
   padding: 32px;
+  flex: 1;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 .career-modal-grid-2col {
@@ -410,14 +419,84 @@
   width: 100%;
   padding: 14px;
   font-size: 1.1rem;
+  display: inline-flex;
+  align-items: center;
   justify-content: center;
+  gap: 10px;
   border: none;
   cursor: pointer;
+}
+
+.career-btn-spinner {
+  width: 18px;
+  height: 18px;
+  border: 2.5px solid rgba(255, 255, 255, 0.35);
+  border-top-color: #ffffff;
+  border-radius: 50%;
+  display: inline-block;
+  animation: careerBtnSpin 0.7s linear infinite;
+  flex-shrink: 0;
+}
+
+@keyframes careerBtnSpin {
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 @media(max-width: 768px) {
   .career-modal-grid-2col {
     grid-template-columns: 1fr;
+  }
+
+  .career-modal-backdrop {
+    padding: 10px;
+  }
+
+  .career-modal-card {
+    max-width: 100%;
+    max-height: calc(100dvh - 20px);
+    border-radius: 14px;
+  }
+
+  .career-modal-header {
+    padding: 16px 18px;
+  }
+
+  .career-modal-title {
+    font-size: 1.12rem;
+    line-height: 1.3;
+  }
+
+  .career-modal-close-btn {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+  }
+
+  .career-modal-body {
+    padding: 18px 16px 20px;
+  }
+
+  .career-modal-input {
+    min-height: 48px;
+    font-size: 16px;
+    padding: 12px 14px;
+  }
+
+  .career-modal-file-input {
+    min-height: 48px;
+    font-size: 16px;
+    padding: 12px 14px;
+  }
+
+  .career-modal-submit-btn {
+    min-height: 52px;
+    font-size: 1rem;
   }
 
   .career-perks-grid {
@@ -432,8 +511,7 @@
 
 @media(max-width: 480px) {
   .career-modal-card {
-    padding: 24px 16px;
-    max-width: 94vw;
+    max-width: 100%;
   }
 
   .career-job-card {
@@ -457,7 +535,15 @@
   }
 
   .career-modal-card {
-    padding: 20px 12px;
+    max-width: 100%;
+  }
+
+  .career-modal-header {
+    padding: 14px 14px;
+  }
+
+  .career-modal-body {
+    padding: 16px 14px 18px;
   }
 }
 

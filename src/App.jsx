@@ -181,10 +181,24 @@ export function preloadInitialRoute(pathname) {
   try {
     const clean = (pathname || '/').replace(/^\/sociapareact/, '').replace(/\/+$/, '') || '/';
     if (clean === '/') return Promise.resolve();
-    const loader = routeLoaders[clean] || (() => import('./components/DynamicRouteHandler'));
+    let loader = routeLoaders[clean];
+    if (!loader) {
+      if (clean.startsWith('/case-studies/')) {
+        loader = routeLoaders['/case-studies'];
+      } else if (clean.startsWith('/blog/')) {
+        loader = () => import('./pages/BlogDetail');
+      } else if (clean.startsWith('/admin')) {
+        loader = routeLoaders['/admin'];
+      } else {
+        const segments = clean.split('/').filter(Boolean);
+        loader = segments.length === 2
+          ? () => import('./pages/CityServicePage')
+          : () => import('./components/DynamicRouteHandler');
+      }
+    }
     return Promise.race([
       loader().catch(() => {}),
-      new Promise(resolve => setTimeout(resolve, 1200)),
+      new Promise(resolve => setTimeout(resolve, 2500)),
     ]);
   } catch (e) {
     return Promise.resolve();
@@ -422,6 +436,7 @@ function App() {
             {/* Legacy 301 Redirects from Old PHP site */}
             <Route path="/digital-marketing" element={<Navigate to="/best-digital-marketing-services-india" replace />} />
             <Route path="/social-media-marketing-services" element={<Navigate to="/best-social-media-marketing-agency-india" replace />} />
+            <Route path="/social-media-marketing" element={<Navigate to="/best-social-media-marketing-agency-india" replace />} />
             <Route path="/services-web-development" element={<Navigate to="/best-web-development-agency-india" replace />} />
             <Route path="/packaging" element={<Navigate to="/best-packaging-design-agency-india" replace />} />
             <Route path="/how-packaging-can-influence" element={<Navigate to="/best-packaging-design-agency-india" replace />} />

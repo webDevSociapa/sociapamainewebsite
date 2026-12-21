@@ -387,9 +387,9 @@ export default function FrenchEssenceDigitalFigmaDetail({ csItem, onDownloadClic
               className="fe-btn-primary"
               onClick={() => onDownloadClick && onDownloadClick(csItem?.downloads?.[0] || {
                 title: 'French Essence Digital & Creative Case Study',
-                file: 'assets/case_studies/Sociapa%20-%20Digital%20Case%20Study%20.pdf',
+                file: 'pdf/French-Essence-Digital-Case-Study.pdf',
                 type: 'pdf',
-                size: '24 MB'
+                size: '1.8 MB'
               })}
             >
               Download French Essence Case Study ↓

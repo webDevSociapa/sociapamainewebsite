@@ -67,7 +67,51 @@ const caseStudiesList = [
     image: 'images/case_study/other_services/other_service_ai_video.jpg',
     alt: 'AI Video Production — Bonn Gen Z Beat',
   },
+  {
+    id: 'gyan-dairy',
+    slug: 'gyan-dairy',
+    categoryLabel: 'SOCIAL MEDIA • PERFORMANCE',
+    title: 'Gyan Dairy — Purity-Led Social & Performance Growth',
+    tagline: '9.29M engagements, 920.9M impressions, 3.1x community & 4x quick-commerce sales',
+    image: 'images/case_study/gyan_dairy/gyan-hero-banner.jpg',
+    alt: 'Social Media & Performance Marketing — Gyan Dairy Case Study',
+  },
+  {
+    id: 'bonn-quick-commerce',
+    slug: 'bonn-quick-commerce',
+    categoryLabel: 'QUICK COMMERCE • PERFORMANCE',
+    title: 'Bonn — Quick Commerce Launch Across 4 Platforms',
+    tagline: '10.2 Cr+ impressions, 19.7 L+ clicks at 1.93% CTR on Blinkit, Zepto, Flipkart Minutes & Swiggy Instamart',
+    image: 'images/case_study/bonn_quick_commerce/desitwist_range.jpg',
+    alt: 'Bonn Quick Commerce Launch — Desi Twist breads on Blinkit, Zepto, Flipkart Minutes & Swiggy Instamart',
+  },
+  {
+    id: 'americana-world-coconut-day',
+    slug: 'americana-world-coconut-day',
+    categoryLabel: 'SOCIAL MEDIA • INFLUENCER',
+    title: 'Americana — World Coconut Day: #TheCrunchOfIndia',
+    tagline: '640M+ potential reach, 272 publications, 3.1M social reach and a national X trend',
+    image: 'images/case_study/americana_world_coconut_day/kv_katrina.jpg',
+    alt: 'Americana World Coconut Day — #TheCrunchOfIndia campaign',
+  },
+  {
+    id: 'tupperware-diwali',
+    slug: 'tupperware-har-diwali-tupperware-wali',
+    categoryLabel: 'FESTIVE • CELEBRITY • PR',
+    title: 'Tupperware — #HarDiwaliTupperwareWali Diwali Campaign',
+    tagline: '3.55M social views, 380 publications and #HarDiwaliTupperwareWali trending on X',
+    image: 'images/case_study/tupperware_har_diwali/hero_dia.jpg',
+    alt: 'Tupperware Diwali campaign with Dia Mirza',
+  },
 ];
+
+// Series order: Bonn → Gyan → Apis → Americana → Tupperware (Festive), then the rest in original order
+const CASE_STUDY_SERIES_ORDER = ['bonn-quick-commerce', 'gyan-dairy', 'apis-influencer', 'americana-world-coconut-day', 'tupperware-diwali'];
+const orderedCaseStudiesList = [...caseStudiesList].sort((a, b) => {
+  const ai = CASE_STUDY_SERIES_ORDER.indexOf(a.id);
+  const bi = CASE_STUDY_SERIES_ORDER.indexOf(b.id);
+  return (ai === -1 ? 999 : ai) - (bi === -1 ? 999 : bi);
+});
 
 export default function OtherCaseStudiesSlider({ currentId = '' }) {
   const base = import.meta.env.BASE_URL || '/';
@@ -89,7 +133,7 @@ export default function OtherCaseStudiesSlider({ currentId = '' }) {
     if (cardEl) {
       const cardWidth = cardEl.offsetWidth + 28; // width + gap
       const index = Math.round(scrollLeft / cardWidth);
-      setActiveIndex(Math.max(0, Math.min(index, caseStudiesList.length - 1)));
+      setActiveIndex(Math.max(0, Math.min(index, orderedCaseStudiesList.length - 1)));
     }
   }, []);
 
@@ -101,13 +145,17 @@ export default function OtherCaseStudiesSlider({ currentId = '' }) {
     el.addEventListener('scroll', updateScrollState, { passive: true });
     window.addEventListener('resize', updateScrollState);
 
-    // If currentId is specified, smooth scroll so the current card is in view
-    const currentIndex = caseStudiesList.findIndex((item) => item.id === currentId);
+    // If currentId is specified, scroll ONLY the slider track horizontally so the
+    // current card is in view — never scroll the page itself (detail must open from top)
+    const currentIndex = orderedCaseStudiesList.findIndex((item) => item.id === currentId);
     if (currentIndex > 0) {
       const cardEl = el.children[currentIndex];
       if (cardEl) {
         setTimeout(() => {
-          cardEl.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+          const elRect = el.getBoundingClientRect();
+          const cardRect = cardEl.getBoundingClientRect();
+          const targetLeft = cardRect.left - elRect.left + el.scrollLeft - (el.clientWidth - cardEl.offsetWidth) / 2;
+          el.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' });
         }, 150);
       }
     }
@@ -131,7 +179,10 @@ export default function OtherCaseStudiesSlider({ currentId = '' }) {
     if (!el) return;
     const cardEl = el.children[index];
     if (cardEl) {
-      cardEl.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'start' });
+      const elRect = el.getBoundingClientRect();
+      const cardRect = cardEl.getBoundingClientRect();
+      const targetLeft = cardRect.left - elRect.left + el.scrollLeft;
+      el.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' });
     }
   };
 
@@ -164,7 +215,7 @@ export default function OtherCaseStudiesSlider({ currentId = '' }) {
 
           {/* Cards Track */}
           <div className="cs-slider-track" ref={trackRef}>
-            {caseStudiesList.map((item) => {
+            {orderedCaseStudiesList.map((item) => {
               const isCurrent = item.id === currentId;
 
               const cardContent = (
@@ -241,7 +292,7 @@ export default function OtherCaseStudiesSlider({ currentId = '' }) {
 
         {/* Carousel Pagination Dots */}
         <div className="cs-slider-dots-row" role="tablist" aria-label="Slider Pagination">
-          {caseStudiesList.map((item, idx) => (
+          {orderedCaseStudiesList.map((item, idx) => (
             <button
               key={item.id}
               type="button"
