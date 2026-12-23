@@ -1,5 +1,27 @@
 export const blogsData = [
   {
+    "title": "Digital Marketing Agency in India for Consumer Brands: What Works in 2027",
+    "description": "Learn what works in 2027 for consumer brands in India — search, owned content, social media, niche influencers, goal-driven paid ads, and choosing the right agency.",
+    "link": "digital-marketing-agency-india-consumer-brands-2027",
+    "image": "digital-marketing-consumer-brands-2027-thumb.jpg",
+    "localImage": "/images/blogs/digital-marketing-consumer-brands-2027-thumb.jpg",
+    "isCircular": true,
+    "category": "ADS_PERFORMANCE",
+    "edition": "2027 Edition",
+    "readTime": "7 min read"
+  },
+  {
+    "title": "From Idea to Launch: Working with an App Development Company in Delhi",
+    "description": "A practical step-by-step guide to taking your mobile app from idea to launch — MVP planning, UX wireframes, platform choices, testing, and launch strategy.",
+    "link": "app-development-company-in-delhi-idea-to-launch",
+    "image": "app-development-company-delhi-thumb.jpg",
+    "localImage": "/images/blogs/app-development-company-delhi-thumb.jpg",
+    "isCircular": true,
+    "category": "BRAND_SEO",
+    "edition": "Founder Guide",
+    "readTime": "8 min read"
+  },
+  {
     "title": "462 Million Indians Watch Short-Form Video: What Brands Must Know in 2026",
     "description": "India is now the world's largest short-form video market. Here's what the data says — and what every brand should be doing differently right now.",
     "link": "short-form-video-india-2026",

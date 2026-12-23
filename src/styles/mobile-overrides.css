@@ -142,8 +142,8 @@
   }
 
   /* Top Breathing Room for Inner Hero Sections Under Fixed Navbar */
-  body section:first-of-type:not(.home-hero-section):not(.hero-banner-section):not(.serInsideBnr):not(.audit-hero-banner-section),
-  main section:first-of-type:not(.home-hero-section):not(.hero-banner-section):not(.serInsideBnr):not(.audit-hero-banner-section),
+  body section:first-of-type:not(.home-hero-section):not(.hero-banner-section):not(.serInsideBnr):not(.audit-hero-banner-section):not(.blogView),
+  main section:first-of-type:not(.home-hero-section):not(.hero-banner-section):not(.serInsideBnr):not(.audit-hero-banner-section):not(.blogView),
   .page-hero-section,
   .blog-hero-section,
   .services-hero-section,
@@ -720,8 +720,8 @@
    ───────────────────────────────────────────────────────────────────────────── */
 @media (max-width: 480px) {
 
-  body section:first-of-type:not(.home-hero-section):not(.hero-banner-section):not(.serInsideBnr):not(.audit-hero-banner-section),
-  main section:first-of-type:not(.home-hero-section):not(.hero-banner-section):not(.serInsideBnr):not(.audit-hero-banner-section),
+  body section:first-of-type:not(.home-hero-section):not(.hero-banner-section):not(.serInsideBnr):not(.audit-hero-banner-section):not(.blogView),
+  main section:first-of-type:not(.home-hero-section):not(.hero-banner-section):not(.serInsideBnr):not(.audit-hero-banner-section):not(.blogView),
   .page-hero-section,
   .blog-hero-section,
   .services-hero-section,

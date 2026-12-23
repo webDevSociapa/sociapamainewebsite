@@ -44,7 +44,7 @@
   </url>
 <url>
     <loc>https://sociapa.com/case-studies</loc>
-    <lastmod>2026-10-16</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -90,6 +90,30 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
+  <url>
+    <loc>https://sociapa.com/case-studies/gyan-dairy</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://sociapa.com/case-studies/bonn-quick-commerce</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://sociapa.com/case-studies/americana-world-coconut-day</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://sociapa.com/case-studies/tupperware-har-diwali-tupperware-wali</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
 <url>
     <loc>https://sociapa.com/stories</loc>
     <lastmod>2026-10-16</lastmod>
@@ -124,12 +148,6 @@
     <loc>https://sociapa.com/terms-condition</loc>
     <lastmod>2026-10-16</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-  </url>
-<url>
-    <loc>https://sociapa.com/sitemap</loc>
-    <lastmod>2026-10-16</lastmod>
-    <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
 <url>
@@ -289,8 +307,50 @@
     <priority>0.8</priority>
   </url>
 <url>
+    <loc>https://sociapa.com/digital-marketing-agency-india-consumer-brands-2027</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+<url>
+    <loc>https://sociapa.com/app-development-company-in-delhi-idea-to-launch</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+<url>
     <loc>https://sociapa.com/chatgpt-ads-in-india</loc>
     <lastmod>2026-10-16</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+<url>
+    <loc>https://sociapa.com/short-form-video-india-2026</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+<url>
+    <loc>https://sociapa.com/india-media-market-2026</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+<url>
+    <loc>https://sociapa.com/india-digital-consumer-2026</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+<url>
+    <loc>https://sociapa.com/india-digital-advertising-2026</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+<url>
+    <loc>https://sociapa.com/ai-ctv-retail-media-india-2026</loc>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>

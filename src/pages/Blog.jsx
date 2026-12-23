@@ -11,6 +11,7 @@ export default function Blog() {
   const [activeCategory, setActiveCategory] = useState('ALL');
   const [subscribeEmail, setSubscribeEmail] = useState('');
   const [subscribeSuccess, setSubscribeSuccess] = useState(false);
+  const [isSubscribing, setIsSubscribing] = useState(false);
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -18,7 +19,8 @@ export default function Blog() {
 
   const handleSubscribe = async (e) => {
     e.preventDefault();
-    if (!subscribeEmail) return;
+    if (!subscribeEmail || isSubscribing) return;
+    setIsSubscribing(true);
     try {
       const response = await postApi('/newsletter', { email: subscribeEmail });
       let data = {};
@@ -35,13 +37,16 @@ export default function Blog() {
       setSubscribeSuccess(true);
       setSubscribeEmail('');
       setTimeout(() => setSubscribeSuccess(false), 5000);
+    } finally {
+      setIsSubscribing(false);
     }
   };
 
-  // Helper to categorize articles based on title & description
-  const getCategory = (title, desc) => {
+  // Helper to categorize articles based on explicit category or title & description
+  const getCategory = (title, desc, explicitCategory) => {
+    if (explicitCategory) return explicitCategory;
     const text = (title + ' ' + desc).toLowerCase();
-    if (text.includes('chatgpt') || text.includes('openai') || text.includes('ai') || text.includes('future') || text.includes('trend') || text.includes('2026') || text.includes('2025')) return 'AI_TRENDS';
+    if (text.includes('chatgpt') || text.includes('openai') || text.includes('ai') || text.includes('future') || text.includes('trend') || text.includes('2027') || text.includes('2026') || text.includes('2025')) return 'AI_TRENDS';
     if (text.includes('ad') || text.includes('ppc') || text.includes('performance') || text.includes('roi') || text.includes('meta')) return 'ADS_PERFORMANCE';
     return 'BRAND_SEO';
   };
@@ -74,7 +79,7 @@ export default function Blog() {
     if (!matchesSearch) return false;
     if (activeCategory === 'ALL') return true;
 
-    const cat = getCategory(blog.title, blog.description);
+    const cat = getCategory(blog.title, blog.description, blog.category);
     return cat === activeCategory;
   });
 
@@ -195,7 +200,7 @@ export default function Blog() {
                   />
                   <div className="blog-featured-overlay-badge">
                     <span className="blog-badge-pulse" />
-                    <span>TOP STORY • 2026 EDITION</span>
+                    <span>TOP STORY • {(featuredBlog.edition || '2026 EDITION').toUpperCase()}</span>
                   </div>
                 </div>
 
@@ -203,8 +208,8 @@ export default function Blog() {
                 <div className="blog-featured-content">
                   <div className="blog-featured-meta">
                     <span className="blog-featured-badge">FEATURED ARTICLE</span>
-                    <span className="blog-featured-readtime">• {featuredBlog.link && featuredBlog.link.includes('chatgpt') ? '12 min read' : '6 min read'}</span>
-                    <span className="blog-featured-date">• 2026 Edition</span>
+                    <span className="blog-featured-readtime">• {featuredBlog.readTime || (featuredBlog.link && featuredBlog.link.includes('chatgpt') ? '12 min read' : '6 min read')}</span>
+                    <span className="blog-featured-date">• {featuredBlog.edition || '2026 Edition'}</span>
                   </div>
 
                   <h2 className="blog-featured-title">
@@ -268,10 +273,10 @@ export default function Blog() {
                         loading="lazy"
                         onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = `${base}images/blog/sociapa-News.jpg`; }}
                       />
-                      <span className={`blog-card-cat-badge badge-${getCategory(blog.title, blog.description).toLowerCase()}`}>
-                        {getCategory(blog.title, blog.description).replace('_', ' ')}
+                      <span className={`blog-card-cat-badge badge-${getCategory(blog.title, blog.description, blog.category).toLowerCase()}`}>
+                        {getCategory(blog.title, blog.description, blog.category).replace('_', ' ')}
                       </span>
-                      <span className="blog-card-read-badge">5 min read</span>
+                      <span className="blog-card-read-badge">{blog.readTime || '5 min read'}</span>
                     </div>
 
                     {/* Card Content */}
@@ -341,8 +346,13 @@ export default function Blog() {
                 placeholder="Enter your business email address..."
                 className="blog-newsletter-input"
               />
-              <button type="submit" className="blog-newsletter-btn">
-                Subscribe Free
+              <button
+                type="submit"
+                className="blog-newsletter-btn"
+                disabled={isSubscribing}
+                style={{ opacity: isSubscribing ? 0.7 : 1, cursor: isSubscribing ? 'not-allowed' : 'pointer' }}
+              >
+                {isSubscribing ? 'Subscribing...' : 'Subscribe Free'}
               </button>
             </form>
           )}
