@@ -1,4 +1,4 @@
-﻿import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
 import './Sitemap.css';
@@ -21,7 +21,7 @@ const sitemapData = [
       { label: 'Careers at Sociapa', href: '/career', badge: 'Hiring', desc: 'Join our 60+ in-house creative & digital innovators' },
       { label: 'Contact Us', href: '/contact-us', badge: 'Connect', desc: 'Noida HQ, Delhi NCR, Dubai UAE & London UK offices' },
       { label: 'Free Website Audit', href: '/free-website-audit', badge: 'Free Tool', desc: 'Instant comprehensive SEO & technical website report' },
-      { label: 'Marketing Calendar 2026', href: '/2026', badge: 'Guide', desc: 'Strategic event dates and social campaign calendar' },
+      { label: 'Marketing Calendar 2027', href: '/calendar-2026', badge: '2027 Guide', desc: 'Month-by-month 2027 event dates and social campaign calendar' },
       { label: 'Company Profile Deck', href: '/sociapa-profile', badge: 'Credentials', desc: 'Official agency credentials & service presentation' }
     ]
   },
@@ -67,7 +67,7 @@ const sitemapData = [
     gradient: 'linear-gradient(135deg, #4338CA 0%, #312E81 100%)',
     description: 'Celebrity partnerships, film production and bespoke web engineering.',
     links: [
-      { label: 'Influencers Marketplace', href: '/influencers-marketplace', badge: '5,000+ Creators', desc: 'Curated roster of micro, macro & celebrity advocates' },
+      { label: 'Influencers Marketplace', href: '/influencer-marketing-services', badge: '5,000+ Creators', desc: 'Curated roster of micro, macro & celebrity advocates' },
       { label: 'Influencer Marketing Agency', href: '/influencer-marketing-services', badge: 'Campaigns', desc: 'End-to-end creator matchmaking, contracts & reporting' },
       { label: 'Need Influencers for Brand', href: '/influencer-need', badge: 'Hiring', desc: 'Direct creator briefing & brand campaign onboarding' },
       { label: 'Video Production & TVCs', href: '/videos', badge: 'Production', desc: 'High-end TV commercials, brand films & viral Reels' },
@@ -114,7 +114,7 @@ const sitemapData = [
 const popularDestinations = [
   { label: 'Our Services', href: '/our-services', icon: '⚡' },
   { label: 'Case Studies', href: '/case-studies', icon: '📈' },
-  { label: 'Influencers', href: '/influencers-marketplace', icon: '🌟' },
+  { label: 'Influencers', href: '/influencer-marketing-services', icon: '🌟' },
   { label: 'Free Audit', href: '/free-website-audit', icon: '🔍' },
   { label: 'SEO/AEO/GEO', href: '/seo-aeo-geo', icon: '🤖' },
   { label: 'Video Production', href: '/videos', icon: '🎥' },

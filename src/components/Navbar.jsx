@@ -17,7 +17,7 @@ const navItems = [
   { label: 'Stories', href: '/stories' },
   { label: 'Case Studies', href: '/case-studies' },
   { label: 'Contact Us', href: '/contact-us' },
-  { label: 'Calendar 2026', href: '/calendar-2026' },
+  { label: 'Calendar 2027', href: '/calendar-2026' },
 ]
 
 function ServiceRouteLink({ to, className, onClick, onMouseEnter, onFocus, children }) {

@@ -358,7 +358,9 @@ function App() {
     location.pathname !== deferredLocation.pathname ||
     location.search !== deferredLocation.search;
   useScrollAnimate(deferredLocation.pathname);
-  const isProfilePage = deferredLocation.pathname.includes('sociapa-profile') || deferredLocation.pathname.includes('calendar-2026');
+  const isProfilePage =
+    deferredLocation.pathname.includes('sociapa-profile') ||
+    deferredLocation.pathname.includes('calendar-2026');
 
   return (
     <>
@@ -403,6 +405,7 @@ function App() {
             <Route path="/case-studio" element={<Navigate to="/case-studies" replace />} />
             <Route path="/2026" element={<Calendar2026 />} />
             <Route path="/calendar-2026" element={<CalendarViewer />} />
+            <Route path="/calendar-2027" element={<Navigate to="/calendar-2026" replace />} />
             <Route path="/pay-per-click-ppc-services-india" element={<AdExperience />} />
             
             {/* New Service Routes */}

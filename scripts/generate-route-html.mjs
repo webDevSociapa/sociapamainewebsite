@@ -348,10 +348,10 @@ const extraPages = {
     canonical: 'https://sociapa.com/case-studies/tupperware-har-diwali-tupperware-wali',
   },
   'calendar-2026': {
-    title: 'Sociapa – Social Media & Marketing Calendar 2026 | Digital Marketing Agency India',
-    h1: 'Social Media & Marketing Calendar 2026',
+    title: 'Sociapa – Social Media & Marketing Calendar 2027 | Digital Marketing Agency India',
+    h1: 'Social Media & Marketing Calendar 2027',
     description:
-      "Explore Sociapa's complete 2026 Social Media & Marketing Calendar. Month-by-month guide to important dates, festivals, campaigns, and commercial moments for brands in India.",
+      "Explore Sociapa's complete 2027 Social Media & Marketing Calendar. Month-by-month guide to important dates, festivals, campaigns, and commercial moments for brands in India.",
     canonical: 'https://sociapa.com/calendar-2026',
   },
   'sociapa-profile': {

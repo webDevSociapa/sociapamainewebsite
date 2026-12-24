@@ -1,0 +1,1526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sociapa – Social Media &amp; Marketing Calendar 2027 | Digital Marketing Agency India</title>
+
+<!-- Embed iframe mode -->
+<meta name="robots" content="noindex, nofollow">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sociapa.com/calendar-2026">
+<meta property="og:title" content="Sociapa Social Media &amp; Marketing Calendar 2027">
+<meta property="og:description" content="Month-by-month marketing calendar 2027 for brands in India – key dates, festivals, events, and campaign opportunities.">
+<meta property="og:image" content="https://sociapa.com/calendar-embed/2027/00-cover.webp">
+<meta property="og:site_name" content="Sociapa">
+<meta property="og:locale" content="en_IN">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@sociapa">
+<meta name="twitter:title" content="Sociapa Social Media &amp; Marketing Calendar 2027">
+<meta name="twitter:description" content="Plan your 2027 brand campaigns around India's major dates and festivals.">
+<meta name="twitter:image" content="https://sociapa.com/calendar-embed/2027/00-cover.webp">
+
+<style>
+/* ─── Reset & Variables ─── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --red: #d20c0c;
+  --red-bright: #ff2e2e;
+  --dark-red: #9c0707;
+  --black: #070709;
+  --surface: rgba(20, 20, 24, 0.82);
+  --card: #141418;
+  --border: rgba(255, 255, 255, 0.08);
+  --text: #FFFFFF;
+  --muted: rgba(255, 255, 255, 0.68);
+  font-size: 16px;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--black);
+  color: var(--text);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* ─── Ambient Studio Backdrop ─── */
+.studio-bg {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(ellipse 75% 48% at 50% 34%, rgba(210, 12, 12, 0.22), transparent 68%),
+    radial-gradient(circle at 15% 82%, rgba(210, 12, 12, 0.09), transparent 45%),
+    radial-gradient(circle at 85% 15%, rgba(255, 255, 255, 0.03), transparent 40%),
+    linear-gradient(180deg, #09090c 0%, #050507 100%);
+}
+.studio-grid {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-size: 28px 28px;
+  mask-image: radial-gradient(ellipse 85% 75% at 50% 40%, #000 35%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 40%, #000 35%, transparent 100%);
+}
+
+/* ─── Top Bar ─── */
+.topbar {
+  width: 100%;
+  background: rgba(11, 11, 14, 0.86);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 0 24px 0 148px;
+  height: 54px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  position: sticky;
+  top: 0;
+  z-index: 200;
+  flex-shrink: 0;
+}
+.topbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.topbar-logo {
+  font-size: 17px;
+  font-weight: 900;
+  letter-spacing: 3px;
+  color: #fff;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+.topbar-logo em { color: var(--red-bright); font-style: normal; }
+.topbar-sep { color: rgba(255, 255, 255, 0.25); font-size: 16px; }
+.topbar-sub {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.82);
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.edition-pill {
+  background: linear-gradient(135deg, rgba(210, 12, 12, 0.26), rgba(210, 12, 12, 0.12));
+  border: 1px solid rgba(255, 68, 68, 0.45);
+  color: #ff8080;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  padding: 3px 9px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.mode-switch {
+  display: inline-flex;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 2px;
+}
+.mode-btn {
+  background: transparent;
+  border: none;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 5px 11px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.mode-btn.active {
+  background: var(--red);
+  color: #fff;
+  box-shadow: 0 2px 10px rgba(210, 12, 12, 0.45);
+}
+.topbar-meta {
+  font-size: 12px;
+  color: var(--muted);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border);
+  padding: 4px 11px;
+  border-radius: 999px;
+  letter-spacing: 0.6px;
+}
+.topbar-meta strong { color: #fff; font-weight: 700; }
+
+/* ─── Progress bar ─── */
+.progress-rail {
+  width: 100%;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.06);
+  position: relative;
+  z-index: 199;
+  flex-shrink: 0;
+}
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #8b0000, var(--red), #ff4b4b);
+  box-shadow: 0 0 12px rgba(210, 12, 12, 0.85);
+  transition: width 0.35s cubic-bezier(.4,0,.2,1);
+  width: 7.7%;
+}
+
+/* ─── Main viewport ─── */
+.viewer {
+  width: 100%;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 16px 20px 0;
+  max-width: 1380px;
+  position: relative;
+  z-index: 2;
+}
+
+/* ─── Quick Month Select Bar ─── */
+.sections-bar {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 0 0 12px;
+}
+.section-pill {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 11.5px;
+  padding: 5px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  letter-spacing: 0.4px;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+  font-weight: 600;
+}
+.section-pill:hover {
+  background: rgba(210, 12, 12, 0.18);
+  border-color: rgba(210, 12, 12, 0.65);
+  color: #fff;
+  transform: translateY(-1px);
+}
+.section-pill.active {
+  background: linear-gradient(135deg, #e01212, #b30808);
+  border-color: rgba(255, 90, 90, 0.65);
+  color: #fff;
+  box-shadow: 0 4px 14px rgba(210, 12, 12, 0.42);
+}
+
+/* ─── Live Month Spotlight Header ─── */
+.spotlight-strip {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  background: rgba(20, 20, 25, 0.72);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  padding: 10px 16px;
+  margin-bottom: 14px;
+}
+.spotlight-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ff3b3b;
+  box-shadow: 0 0 0 0 rgba(255, 59, 59, 0.7);
+  animation: pulseDot 2s infinite;
+  flex-shrink: 0;
+}
+@keyframes pulseDot {
+  0% { box-shadow: 0 0 0 0 rgba(255, 59, 59, 0.7); }
+  70% { box-shadow: 0 0 0 8px rgba(255, 59, 59, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(255, 59, 59, 0); }
+}
+.spotlight-title {
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: #fff;
+}
+.spotlight-chips {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.date-chip {
+  font-size: 11px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.9);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 3px 10px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.date-chip b {
+  color: #ff6b6b;
+  font-weight: 800;
+}
+
+/* ─── 3D Slide Stage ─── */
+.stage {
+  width: 100%;
+  position: relative;
+  user-select: none;
+  perspective: 1800px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+}
+
+.stage-arrow-btn {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: rgba(20, 20, 25, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #fff;
+  font-size: 20px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+  transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  z-index: 12;
+}
+.stage-arrow-btn:hover:not(:disabled) {
+  background: var(--red);
+  border-color: rgba(255, 110, 110, 0.75);
+  transform: scale(1.08);
+  box-shadow: 0 10px 28px rgba(210, 12, 12, 0.45);
+}
+.stage-arrow-btn:disabled {
+  opacity: 0.25;
+  cursor: not-allowed;
+}
+
+.book-shadow {
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow:
+    0 24px 70px rgba(0, 0, 0, 0.85),
+    0 0 80px rgba(210, 12, 12, 0.16),
+    0 0 0 1px rgba(255, 255, 255, 0.12);
+  position: relative;
+  background: #141418;
+  aspect-ratio: 2168 / 1558;
+  max-height: calc(100vh - 280px);
+  max-width: calc(100% - 132px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: box-shadow 0.3s ease;
+}
+.book-shadow:hover {
+  box-shadow:
+    0 28px 80px rgba(0, 0, 0, 0.9),
+    0 0 95px rgba(210, 12, 12, 0.24),
+    0 0 0 1px rgba(255, 90, 90, 0.28);
+}
+
+/* Subtle glass rim depth without covering calendar content */
+.book-shadow::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.12) 0%, transparent 2%, transparent 98%, rgba(0, 0, 0, 0.08) 100%);
+  pointer-events: none;
+  z-index: 3;
+}
+
+.slide-display {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform-style: preserve-3d;
+}
+
+.slide-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  cursor: zoom-in;
+}
+
+/* Loading spinner */
+.loading-overlay {
+  position: absolute;
+  inset: 0;
+  background: #0A0A0C;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  z-index: 50;
+  transition: opacity 0.25s;
+}
+.loading-overlay.hidden { opacity: 0; pointer-events: none; }
+.spinner {
+  width: 42px;
+  height: 42px;
+  border: 3px solid rgba(255, 255, 255, 0.12);
+  border-top-color: var(--red);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.loading-text { font-size: 12px; letter-spacing: 1.5px; color: var(--muted); text-transform: uppercase; }
+
+/* 3D Page Flip Animations */
+@keyframes flipNext {
+  0%   { transform: rotateY(-10deg) translateX(4%) scale(0.985); opacity: 0.35; }
+  100% { transform: rotateY(0deg) translateX(0) scale(1); opacity: 1; }
+}
+@keyframes flipPrev {
+  0%   { transform: rotateY(10deg) translateX(-4%) scale(0.985); opacity: 0.35; }
+  100% { transform: rotateY(0deg) translateX(0) scale(1); opacity: 1; }
+}
+.animate-next { animation: flipNext 0.34s cubic-bezier(.22,1,.36,1); }
+.animate-prev { animation: flipPrev 0.34s cubic-bezier(.22,1,.36,1); }
+
+/* Nav overlay zones */
+.nav-zone {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 16%;
+  z-index: 10;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  opacity: 0.72;
+  transition: opacity 0.2s;
+}
+.nav-zone:hover { opacity: 1; }
+.nav-zone.left { left: 0; justify-content: flex-start; padding-left: 14px; }
+.nav-zone.right { right: 0; justify-content: flex-end; padding-right: 14px; }
+.nav-zone-arrow {
+  width: 44px;
+  height: 44px;
+  background: rgba(15, 15, 18, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  color: #fff;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.55);
+  transition: transform 0.2s, background 0.2s, border-color 0.2s;
+}
+.nav-zone:hover .nav-zone-arrow {
+  background: var(--red);
+  border-color: rgba(255, 120, 120, 0.7);
+  transform: scale(1.08);
+}
+
+/* ─── Bento All-Months Grid Mode ─── */
+.grid-view {
+  display: none;
+  width: 100%;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 18px;
+  padding: 6px 0 24px;
+}
+.grid-view.active { display: grid; }
+.stage.hidden, .controls-dock.hidden, .kbd-hints.hidden, .thumb-section.hidden { display: none; }
+
+.grid-card {
+  background: rgba(20, 20, 25, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 14px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.24s cubic-bezier(.22,1,.36,1), border-color 0.24s, box-shadow 0.24s;
+  display: flex;
+  flex-direction: column;
+}
+.grid-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(210, 12, 12, 0.75);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65), 0 0 28px rgba(210, 12, 12, 0.22);
+}
+.grid-card.active {
+  border-color: var(--red);
+  box-shadow: 0 0 0 1px var(--red), 0 12px 32px rgba(210, 12, 12, 0.25);
+}
+.grid-card-img {
+  width: 100%;
+  aspect-ratio: 2168 / 1558;
+  object-fit: cover;
+  display: block;
+}
+.grid-card-body {
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.grid-card-title {
+  font-size: 13px;
+  font-weight: 800;
+  color: #fff;
+}
+.grid-card-sub {
+  font-size: 11px;
+  color: #ff7c7c;
+  font-weight: 700;
+}
+
+/* ─── Bottom Floating Control Dock ─── */
+.controls-dock {
+  margin: 14px 0 8px;
+  padding: 7px 14px;
+  background: rgba(18, 18, 22, 0.88);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 999px;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.55);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.btn {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #fff;
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.18s ease;
+  flex-shrink: 0;
+  text-decoration: none;
+}
+.btn:hover:not(:disabled) {
+  background: var(--red);
+  border-color: var(--red);
+  color: #fff;
+  transform: translateY(-1px);
+}
+.btn.active-toggle {
+  background: rgba(210, 12, 12, 0.28);
+  border-color: var(--red);
+  color: #ff9c9c;
+}
+.btn:disabled { opacity: 0.3; cursor: not-allowed; }
+.btn-primary {
+  background: linear-gradient(135deg, #e01212, #b00808);
+  border-color: rgba(255, 100, 100, 0.45);
+  color: #fff;
+  width: 38px;
+  height: 38px;
+  font-size: 15px;
+  box-shadow: 0 4px 14px rgba(210, 12, 12, 0.42);
+}
+.btn-primary:hover:not(:disabled) { background: #ff1e1e; border-color: #ff6666; }
+
+.page-info {
+  font-size: 13px;
+  color: var(--muted);
+  letter-spacing: 0.5px;
+  min-width: 68px;
+  text-align: center;
+}
+.page-info strong { color: #fff; font-size: 15px; }
+
+.page-jump {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #fff;
+  padding: 4px 6px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  width: 46px;
+  text-align: center;
+  outline: none;
+  transition: border-color 0.15s;
+}
+.page-jump:focus { border-color: var(--red); }
+
+.controls-sep { width: 1px; height: 22px; background: rgba(255, 255, 255, 0.12); margin: 0 2px; }
+
+.btn-download {
+  width: auto;
+  padding: 0 14px;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #fff;
+  background: linear-gradient(135deg, #d20c0c, #990606);
+  border-color: rgba(255, 110, 110, 0.45);
+  box-shadow: 0 4px 14px rgba(210, 12, 12, 0.35);
+}
+.btn-download svg { width: 14px; height: 14px; }
+
+.btn-share {
+  width: auto;
+  padding: 0 12px;
+  gap: 5px;
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+/* ─── Keyboard Hints ─── */
+.kbd-hints {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+.kbd {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-family: monospace;
+  font-size: 10px;
+  color: #fff;
+}
+
+/* ─── Thumbnail strip ─── */
+.thumb-section {
+  width: 100%;
+  padding: 0 0 18px;
+}
+.thumb-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  padding: 0 2px;
+}
+.thumb-label {
+  font-size: 10.5px;
+  color: var(--muted);
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+.thumb-strip {
+  display: flex;
+  gap: 9px;
+  overflow-x: auto;
+  padding: 6px 4px 10px;
+  scroll-behavior: smooth;
+  scrollbar-width: thin;
+  scrollbar-color: var(--red) rgba(255,255,255,0.06);
+}
+.thumb-strip::-webkit-scrollbar { height: 4px; }
+.thumb-strip::-webkit-scrollbar-track { background: rgba(255,255,255,0.06); border-radius: 2px; }
+.thumb-strip::-webkit-scrollbar-thumb { background: var(--red); border-radius: 2px; }
+
+.thumb {
+  flex-shrink: 0;
+  width: 102px;
+  aspect-ratio: 2168 / 1558;
+  border-radius: 7px;
+  overflow: hidden;
+  cursor: pointer;
+  border: 2px solid rgba(255, 255, 255, 0.08);
+  transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+  position: relative;
+  background: var(--card);
+}
+.thumb:hover {
+  border-color: rgba(255, 90, 90, 0.75);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.65);
+}
+.thumb.active {
+  border-color: var(--red-bright);
+  transform: translateY(-3px);
+  box-shadow: 0 0 0 2px rgba(210, 12, 12, 0.5), 0 10px 22px rgba(210, 12, 12, 0.35);
+}
+.thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.thumb-badge {
+  position: absolute;
+  bottom: 3px;
+  left: 4px;
+  font-size: 9px;
+  font-weight: 800;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.78);
+  padding: 1px 5px;
+  border-radius: 3px;
+  pointer-events: none;
+}
+
+/* ─── Lightbox ─── */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(4, 4, 6, 0.94);
+  backdrop-filter: blur(10px);
+  z-index: 10000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+.lightbox.open { display: flex; }
+.lightbox img {
+  max-width: 92vw;
+  max-height: 86vh;
+  object-fit: contain;
+  border-radius: 8px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(255,255,255,0.12);
+}
+.lightbox-close {
+  position: absolute;
+  top: 16px;
+  right: 22px;
+  font-size: 34px;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.lightbox-close:hover { background: var(--red); border-color: var(--red); }
+.lightbox-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #fff;
+  font-size: 20px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.lightbox-nav:hover { background: var(--red); border-color: var(--red); }
+.lightbox-nav.prev { left: 18px; }
+.lightbox-nav.next { right: 18px; }
+.lightbox-caption {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(15, 15, 20, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  padding: 6px 16px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #fff;
+}
+
+/* ─── SEO & Campaign CTA Block ─── */
+.seo-block {
+  width: 100%;
+  max-width: 1380px;
+  padding: 12px 20px 38px;
+  position: relative;
+  z-index: 2;
+}
+.campaign-cta {
+  background: linear-gradient(135deg, rgba(210, 12, 12, 0.92) 0%, rgba(125, 6, 6, 0.95) 100%);
+  border: 1px solid rgba(255, 120, 120, 0.32);
+  border-radius: 16px;
+  padding: 24px 28px;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  box-shadow: 0 16px 40px rgba(210, 12, 12, 0.25);
+}
+.campaign-cta h2 {
+  font-size: 19px;
+  font-weight: 800;
+  color: #fff;
+  margin-bottom: 4px;
+}
+.campaign-cta p {
+  font-size: 13.5px;
+  color: rgba(255, 255, 255, 0.88);
+  max-width: 680px;
+}
+.campaign-cta-btn {
+  background: #fff;
+  color: var(--red);
+  font-size: 13px;
+  font-weight: 800;
+  padding: 11px 22px;
+  border-radius: 999px;
+  text-decoration: none;
+  white-space: nowrap;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+  transition: transform 0.18s ease;
+}
+.campaign-cta-btn:hover { transform: translateY(-2px); }
+
+.seo-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+.seo-card {
+  background: rgba(20, 20, 25, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-top: 3px solid var(--red);
+  border-radius: 12px;
+  padding: 20px 22px;
+}
+.seo-card h3 {
+  font-size: 12px;
+  color: #fff;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+  font-weight: 800;
+}
+.seo-card p {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+/* ─── Footer ─── */
+footer {
+  width: 100%;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 18px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--muted);
+  background: rgba(9, 9, 12, 0.92);
+  position: relative;
+  z-index: 2;
+}
+footer span { color: #fff; font-weight: 700; }
+
+@media (max-width: 900px) {
+  .topbar-sub, .topbar-sep, .edition-pill { display: none; }
+}
+@media (max-width: 768px) {
+  .topbar { padding: 0 12px 0 112px; height: 48px; }
+  .topbar-logo { font-size: 14px; }
+  .seo-grid { grid-template-columns: 1fr; }
+  .thumb { width: 78px; }
+  .stage-arrow-btn { display: none; }
+  .book-shadow { max-width: 100%; width: 100%; max-height: calc(100vh - 290px); }
+  .kbd-hints { display: none; }
+  .spotlight-strip { padding: 10px 12px; }
+}
+</style>
+</head>
+<body>
+
+<div class="studio-bg"></div>
+<div class="studio-grid"></div>
+
+<!-- Top Bar -->
+<header class="topbar">
+  <div class="topbar-brand">
+    <a href="/" class="topbar-logo" target="_top">SOCIA<em>PA</em></a>
+    <span class="topbar-sep">|</span>
+    <span class="topbar-sub">Social Media &amp; Marketing Calendar</span>
+    <span class="edition-pill">2027 Edition</span>
+  </div>
+  <div class="topbar-actions">
+    <div class="mode-switch" role="tablist" aria-label="View mode">
+      <button type="button" class="mode-btn active" id="bookModeBtn">📖 Flipbook</button>
+      <button type="button" class="mode-btn" id="gridModeBtn">⊞ All Months</button>
+    </div>
+    <div class="topbar-meta">
+      <strong id="pageCurrent">1</strong> / <span id="pageTotal">13</span>
+    </div>
+  </div>
+</header>
+
+<!-- Progress Bar -->
+<div class="progress-rail">
+  <div class="progress-fill" id="progressFill"></div>
+</div>
+
+<main class="viewer">
+
+  <!-- Quick Month Pills -->
+  <nav class="sections-bar" id="monthPills" aria-label="Quick month jump"></nav>
+
+  <!-- Live Month Spotlight Header -->
+  <div class="spotlight-strip" id="spotlightStrip">
+    <div class="spotlight-title-wrap">
+      <span class="live-dot" aria-hidden="true"></span>
+      <span class="spotlight-title" id="spotlightTitle">2027 Important Dates • Cover</span>
+    </div>
+    <div class="spotlight-chips" id="spotlightChips"></div>
+  </div>
+
+  <!-- Slide Stage (Flipbook Mode) -->
+  <div class="stage" id="stageWrap">
+    <button type="button" class="stage-arrow-btn" id="zoneLeft" title="Previous Month" aria-label="Previous Month">&#10094;</button>
+    <div class="book-shadow">
+      <div class="slide-display" id="slideDisplay">
+        <div class="loading-overlay" id="loadingOverlay">
+          <div class="spinner"></div>
+          <div class="loading-text">Loading Calendar 2027...</div>
+        </div>
+        <img class="slide-image" id="slideImg" src="2027/00-cover.webp" alt="Sociapa 2027 Important Dates Calendar Cover" />
+      </div>
+    </div>
+    <button type="button" class="stage-arrow-btn" id="zoneRight" title="Next Month" aria-label="Next Month">&#10095;</button>
+  </div>
+
+  <!-- Bento Grid View (All Months Mode) -->
+  <section class="grid-view" id="gridView" aria-label="All 2027 Calendar Pages"></section>
+
+  <!-- Floating Bottom Control Dock -->
+  <div class="controls-dock" id="controlsDock">
+    <button class="btn btn-primary" id="prevBtn" title="Previous Month" aria-label="Previous Month">&#10094;</button>
+    <div class="page-info">
+      <strong id="ctrlCurrent">1</strong> / <span id="ctrlTotal">13</span>
+    </div>
+    <button class="btn btn-primary" id="nextBtn" title="Next Month" aria-label="Next Month">&#10095;</button>
+
+    <div class="controls-sep"></div>
+
+    <input type="number" id="pageJump" class="page-jump" min="1" max="13" value="1" title="Go to page" aria-label="Page number">
+
+    <div class="controls-sep"></div>
+
+    <button class="btn" id="autoPlayBtn" title="Auto Slideshow" aria-label="Auto Slideshow">&#9654;</button>
+    <button class="btn" id="zoomBtn" title="Zoom In (Z)" aria-label="Zoom in">&#128269;</button>
+    <button class="btn" id="fsBtn" title="Fullscreen (F)" aria-label="Fullscreen">&#x26F6;</button>
+    <button class="btn btn-share" id="shareBtn" title="Copy Calendar Link" aria-label="Copy Calendar Link">&#128279; Share</button>
+
+    <a href="../profile/calendar-27.pdf" download="Sociapa-Calendar-2027.pdf" class="btn btn-download" title="Download 2027 Calendar PDF" target="_blank" rel="noreferrer">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+        <polyline points="7 10 12 15 17 10"/>
+        <line x1="12" y1="15" x2="12" y2="3"/>
+      </svg>
+      <span>Download PDF</span>
+    </a>
+  </div>
+
+  <!-- Keyboard Shortcuts Hints -->
+  <div class="kbd-hints" id="kbdHints">
+    <span class="kbd">&#8592;</span>
+    <span class="kbd">&#8594;</span>
+    <span>Flip Month</span>
+    <span>·</span>
+    <span class="kbd">Space</span>
+    <span>Next</span>
+    <span>·</span>
+    <span class="kbd">F</span>
+    <span>Fullscreen</span>
+    <span>·</span>
+    <span class="kbd">Z</span>
+    <span>Zoom</span>
+    <span>·</span>
+    <span>Click page to zoom</span>
+  </div>
+
+  <!-- Thumbnail Strip -->
+  <div class="thumb-section" id="thumbSection">
+    <div class="thumb-header">
+      <span class="thumb-label">Month-by-Month Strip</span>
+      <span class="thumb-label" id="currentMonthBadge">Cover Page</span>
+    </div>
+    <div class="thumb-strip" id="thumbStrip" role="navigation" aria-label="Month thumbnails"></div>
+  </div>
+
+</main>
+
+<!-- Campaign CTA + SEO Cards -->
+<section class="seo-block" aria-label="About Sociapa 2027 Calendar">
+  <div class="campaign-cta">
+    <div>
+      <h2>Ready to Turn 2027 Key Dates into High-ROI Campaigns?</h2>
+      <p>Partner with Sociapa for festive creatives, influencer activations, Reels production, and performance marketing built around every big 2027 moment.</p>
+    </div>
+    <a href="/contact-us" id="ctaContactLink" class="campaign-cta-btn" target="_top">Plan Your 2027 Campaigns →</a>
+  </div>
+
+  <div class="seo-grid">
+    <div class="seo-card">
+      <h3>Strategic Campaign Dates</h3>
+      <p>A comprehensive curation of India's major commercial holidays, cultural festivals, wellness days, and marketing moments to supercharge your brand calendar in 2027.</p>
+    </div>
+    <div class="seo-card">
+      <h3>Multi-Channel Planning</h3>
+      <p>Tailored for FMCG, D2C, e-Commerce, and retail brands executing social media campaigns, influencer collaborations, and performance media across Meta, Google, and Quick Commerce.</p>
+    </div>
+    <div class="seo-card">
+      <h3>Crafted by Sociapa</h3>
+      <p>Sociapa is India's leading brand and creative digital agency. Awarded Agency of the Year 2021 &amp; ET Leadership Excellence 2023. Turning businesses into beloved brands.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <p>&copy; 2027 <span>Sociapa</span> · Social Media &amp; Marketing Calendar 2027 · All Rights Reserved</p>
+</footer>
+
+<!-- Lightbox Zoom Modal -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()" aria-modal="true" aria-label="Zoomed view">
+  <button class="lightbox-close" onclick="closeLightbox()" aria-label="Close zoom">&times;</button>
+  <button class="lightbox-nav prev" id="lbPrev" onclick="event.stopPropagation(); prevPage(); updateLightbox();" aria-label="Previous page">&#10094;</button>
+  <img id="lightboxImg" src="" alt="Zoomed Calendar 2027 Page" onclick="event.stopPropagation()" />
+  <button class="lightbox-nav next" id="lbNext" onclick="event.stopPropagation(); nextPage(); updateLightbox();" aria-label="Next page">&#10095;</button>
+  <div class="lightbox-caption" id="lbCaption"></div>
+</div>
+
+<script>
+const SLIDES = [
+  {
+    file: '2027/00-cover.webp',
+    short: 'Cover',
+    full: '2027 Important Dates • Cover',
+    highlights: [
+      ['12 Months', 'Full Year Roadmap'],
+      ['70+', 'Key Dates & Festivals'],
+      ['India', 'Brand Campaign Guide']
+    ]
+  },
+  {
+    file: '2027/01-jan.webp',
+    short: 'Jan',
+    full: 'January 2027',
+    highlights: [
+      ['1 Jan', "New Year's Day"],
+      ['13 Jan', 'Lohri'],
+      ['14 Jan', 'Makar Sankranti'],
+      ['15 Jan', 'Pongal / Army Day'],
+      ['26 Jan', 'Republic Day']
+    ]
+  },
+  {
+    file: '2027/02-feb.webp',
+    short: 'Feb',
+    full: 'February 2027',
+    highlights: [
+      ['4 Feb', 'World Cancer Day'],
+      ['9 Feb', 'Ramadan'],
+      ['11 Feb', 'Vasant Panchami'],
+      ['13 Feb', 'World Radio Day'],
+      ['28 Feb', 'National Science Day']
+    ]
+  },
+  {
+    file: '2027/03-mar.webp',
+    short: 'Mar',
+    full: 'March 2027',
+    highlights: [
+      ['6 Mar', 'Maha Shivaratri'],
+      ['8 Mar', "Women's Day"],
+      ['10 Mar', 'Eid al-Fitr*'],
+      ['22 Mar', 'Holi'],
+      ['26 Mar', 'Good Friday']
+    ]
+  },
+  {
+    file: '2027/04-apr.webp',
+    short: 'Apr',
+    full: 'April 2027',
+    highlights: [
+      ['7 Apr', 'World Health Day'],
+      ['14 Apr', 'Baisakhi / Vishu'],
+      ['15 Apr', 'Ram Navami'],
+      ['22 Apr', 'Earth Day'],
+      ['23 Apr', 'World Book Day']
+    ]
+  },
+  {
+    file: '2027/05-may.webp',
+    short: 'May',
+    full: 'May 2027',
+    highlights: [
+      ['1 May', 'Labour Day'],
+      ['9 May', "Mother's Day"],
+      ['11 May', 'Tech Day'],
+      ['17 May', 'Eid al-Adha*'],
+      ['20 May', 'Buddha Purnima']
+    ]
+  },
+  {
+    file: '2027/06-jun.webp',
+    short: 'Jun',
+    full: 'June 2027',
+    highlights: [
+      ['1 Jun', 'World Milk Day'],
+      ['5 Jun', 'Environment Day'],
+      ['7 Jun', 'Food Safety Day'],
+      ['20 Jun', "Father's Day"],
+      ['21 Jun', 'Yoga Day']
+    ]
+  },
+  {
+    file: '2027/07-jul.webp',
+    short: 'Jul',
+    full: 'July 2027',
+    highlights: [
+      ['1 Jul', "Doctors' Day"],
+      ['5 Jul', 'Rath Yatra'],
+      ['7 Jul', 'Chocolate Day'],
+      ['18 Jul', 'Guru Purnima'],
+      ['26 Jul', 'Kargil Vijay Diwas']
+    ]
+  },
+  {
+    file: '2027/08-aug.webp',
+    short: 'Aug',
+    full: 'August 2027',
+    highlights: [
+      ['1 Aug', 'Friendship Day'],
+      ['15 Aug', 'Independence Day'],
+      ['17 Aug', 'Raksha Bandhan'],
+      ['19 Aug', 'Photography Day'],
+      ['25 Aug', 'Janmashtami']
+    ]
+  },
+  {
+    file: '2027/09-sep.webp',
+    short: 'Sep',
+    full: 'September 2027',
+    highlights: [
+      ['4 Sep', 'Ganesh Chaturthi'],
+      ['5 Sep', "Teachers' Day"],
+      ['12 Sep', 'Onam'],
+      ['14 Sep', 'Hindi Diwas'],
+      ['30 Sep', 'Sharad Navratri']
+    ]
+  },
+  {
+    file: '2027/10-oct.webp',
+    short: 'Oct',
+    full: 'October 2027',
+    highlights: [
+      ['2 Oct', 'Gandhi Jayanti'],
+      ['5 Oct', 'Durga Puja'],
+      ['9 Oct', 'Dussehra'],
+      ['27 Oct', 'Dhanteras'],
+      ['29 Oct', 'Diwali']
+    ]
+  },
+  {
+    file: '2027/11-nov.webp',
+    short: 'Nov',
+    full: 'November 2027',
+    highlights: [
+      ['4 Nov', 'Chhath Puja'],
+      ['11 Nov', 'Education Day'],
+      ['14 Nov', "Children's Day"],
+      ['19 Nov', "Men's Day"],
+      ['26 Nov', 'Constitution Day']
+    ]
+  },
+  {
+    file: '2027/12-dec.webp',
+    short: 'Dec',
+    full: 'December 2027',
+    highlights: [
+      ['1 Dec', 'World AIDS Day'],
+      ['4 Dec', 'Indian Navy Day'],
+      ['10 Dec', 'Human Rights Day'],
+      ['25 Dec', 'Christmas Day'],
+      ['31 Dec', "New Year's Eve"]
+    ]
+  }
+];
+
+let currentPage = 1;
+const totalPages = SLIDES.length;
+let autoPlayTimer = null;
+
+const basePath = window.location.pathname.includes('/calendar-embed')
+  ? (window.location.pathname.replace(/\/calendar-embed.*$/, '/') || '/')
+  : (window.location.pathname.replace(/\/calendar-202[67].*$/, '/') || '/');
+
+const logoLink = document.querySelector('.topbar-logo');
+if (logoLink && logoLink.tagName === 'A') logoLink.href = basePath;
+const ctaContactLink = document.getElementById('ctaContactLink');
+if (ctaContactLink) ctaContactLink.href = `${basePath}contact-us`;
+
+const slideImg = document.getElementById('slideImg');
+const slideDisplay = document.getElementById('slideDisplay');
+const loadingOverlay = document.getElementById('loadingOverlay');
+const progressFill = document.getElementById('progressFill');
+const pageCurrent = document.getElementById('pageCurrent');
+const pageTotal = document.getElementById('pageTotal');
+const ctrlCurrent = document.getElementById('ctrlCurrent');
+const ctrlTotal = document.getElementById('ctrlTotal');
+const pageJump = document.getElementById('pageJump');
+const prevBtn = document.getElementById('prevBtn');
+const nextBtn = document.getElementById('nextBtn');
+const monthPills = document.getElementById('monthPills');
+const thumbStrip = document.getElementById('thumbStrip');
+const currentMonthBadge = document.getElementById('currentMonthBadge');
+const spotlightTitle = document.getElementById('spotlightTitle');
+const spotlightChips = document.getElementById('spotlightChips');
+const gridView = document.getElementById('gridView');
+const stageWrap = document.getElementById('stageWrap');
+const controlsDock = document.getElementById('controlsDock');
+const kbdHints = document.getElementById('kbdHints');
+const thumbSection = document.getElementById('thumbSection');
+const bookModeBtn = document.getElementById('bookModeBtn');
+const gridModeBtn = document.getElementById('gridModeBtn');
+const autoPlayBtn = document.getElementById('autoPlayBtn');
+const shareBtn = document.getElementById('shareBtn');
+
+pageTotal.textContent = totalPages;
+ctrlTotal.textContent = totalPages;
+pageJump.max = totalPages;
+
+// Build Month Pills, Thumbnails & All-Months Bento Grid
+SLIDES.forEach((slide, idx) => {
+  const pageNum = idx + 1;
+
+  const pill = document.createElement('button');
+  pill.className = 'section-pill' + (idx === 0 ? ' active' : '');
+  pill.textContent = slide.short;
+  pill.onclick = () => {
+    setMode('book');
+    goToPage(pageNum);
+  };
+  monthPills.appendChild(pill);
+
+  const thumbBox = document.createElement('div');
+  thumbBox.className = 'thumb' + (idx === 0 ? ' active' : '');
+  thumbBox.onclick = () => goToPage(pageNum);
+  const thumbImg = document.createElement('img');
+  thumbImg.src = slide.file;
+  thumbImg.alt = slide.full;
+  thumbImg.loading = idx < 4 ? 'eager' : 'lazy';
+  thumbBox.appendChild(thumbImg);
+  const badge = document.createElement('span');
+  badge.className = 'thumb-badge';
+  badge.textContent = slide.short;
+  thumbBox.appendChild(badge);
+  thumbStrip.appendChild(thumbBox);
+
+  const card = document.createElement('div');
+  card.className = 'grid-card' + (idx === 0 ? ' active' : '');
+  card.onclick = () => {
+    setMode('book');
+    goToPage(pageNum);
+  };
+  card.innerHTML = `
+    <img class="grid-card-img" src="${slide.file}" alt="Sociapa ${slide.full}" loading="${idx < 5 ? 'eager' : 'lazy'}" />
+    <div class="grid-card-body">
+      <span class="grid-card-title">${slide.full}</span>
+      <span class="grid-card-sub">${idx === 0 ? 'Cover' : `${slide.highlights.length}+ Key Dates`} →</span>
+    </div>
+  `;
+  gridView.appendChild(card);
+});
+
+function setMode(mode) {
+  const isGrid = mode === 'grid';
+  bookModeBtn.classList.toggle('active', !isGrid);
+  gridModeBtn.classList.toggle('active', isGrid);
+  gridView.classList.toggle('active', isGrid);
+  stageWrap.classList.toggle('hidden', isGrid);
+  controlsDock.classList.toggle('hidden', isGrid);
+  kbdHints.classList.toggle('hidden', isGrid);
+  thumbSection.classList.toggle('hidden', isGrid);
+  if (isGrid && autoPlayTimer) toggleAutoPlay();
+}
+
+bookModeBtn.onclick = () => setMode('book');
+gridModeBtn.onclick = () => setMode('grid');
+
+function preloadNeighbors(num) {
+  [num - 1, num + 1].forEach((idx) => {
+    if (idx >= 1 && idx <= totalPages) {
+      const img = new Image();
+      img.src = SLIDES[idx - 1].file;
+    }
+  });
+}
+
+function showSlide(num, direction) {
+  const slide = SLIDES[num - 1];
+  if (!slide) return;
+
+  currentPage = num;
+  slideImg.alt = `Sociapa ${slide.full}`;
+
+  const applyAnim = () => {
+    loadingOverlay.classList.add('hidden');
+    slideDisplay.classList.remove('animate-next', 'animate-prev');
+    void slideDisplay.offsetWidth;
+    if (direction === 'next') slideDisplay.classList.add('animate-next');
+    if (direction === 'prev') slideDisplay.classList.add('animate-prev');
+  };
+
+  if (slideImg.getAttribute('src') !== slide.file) {
+    slideImg.onload = applyAnim;
+    slideImg.src = slide.file;
+    if (slideImg.complete) applyAnim();
+  } else {
+    applyAnim();
+  }
+
+  updateState();
+  preloadNeighbors(num);
+}
+
+function updateState() {
+  const slide = SLIDES[currentPage - 1];
+  pageCurrent.textContent = currentPage;
+  ctrlCurrent.textContent = currentPage;
+  pageJump.value = currentPage;
+
+  const pct = (currentPage / totalPages) * 100;
+  progressFill.style.width = pct + '%';
+
+  prevBtn.disabled = (currentPage <= 1);
+  nextBtn.disabled = (currentPage >= totalPages);
+  document.getElementById('zoneLeft').disabled = (currentPage <= 1);
+  document.getElementById('zoneRight').disabled = (currentPage >= totalPages);
+
+  currentMonthBadge.textContent = slide.full;
+  spotlightTitle.textContent = slide.full;
+  spotlightChips.innerHTML = slide.highlights
+    .map(([date, label]) => `<span class="date-chip"><b>${date}</b> ${label}</span>`)
+    .join('');
+
+  const pills = monthPills.querySelectorAll('.section-pill');
+  pills.forEach((p, idx) => p.classList.toggle('active', idx + 1 === currentPage));
+
+  const thumbs = thumbStrip.querySelectorAll('.thumb');
+  thumbs.forEach((t, idx) => t.classList.toggle('active', idx + 1 === currentPage));
+  if (thumbs[currentPage - 1]) {
+    thumbs[currentPage - 1].scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+  }
+
+  const cards = gridView.querySelectorAll('.grid-card');
+  cards.forEach((c, idx) => c.classList.toggle('active', idx + 1 === currentPage));
+}
+
+function goToPage(num) {
+  const clamped = Math.max(1, Math.min(totalPages, num));
+  if (clamped === currentPage) return;
+  showSlide(clamped, clamped > currentPage ? 'next' : 'prev');
+}
+
+function prevPage() {
+  if (currentPage > 1) showSlide(currentPage - 1, 'prev');
+}
+
+function nextPage() {
+  if (currentPage < totalPages) showSlide(currentPage + 1, 'next');
+}
+
+prevBtn.onclick = prevPage;
+nextBtn.onclick = nextPage;
+document.getElementById('zoneLeft').onclick = prevPage;
+document.getElementById('zoneRight').onclick = nextPage;
+
+pageJump.onchange = (e) => {
+  const val = parseInt(e.target.value, 10);
+  if (!isNaN(val)) goToPage(val);
+};
+
+// Auto-play Slideshow
+function toggleAutoPlay() {
+  if (autoPlayTimer) {
+    clearInterval(autoPlayTimer);
+    autoPlayTimer = null;
+    autoPlayBtn.classList.remove('active-toggle');
+    autoPlayBtn.innerHTML = '&#9654;';
+  } else {
+    autoPlayBtn.classList.add('active-toggle');
+    autoPlayBtn.innerHTML = '&#10074;&#10074;';
+    autoPlayTimer = setInterval(() => {
+      if (currentPage < totalPages) nextPage();
+      else showSlide(1, 'next');
+    }, 3400);
+  }
+}
+autoPlayBtn.onclick = toggleAutoPlay;
+
+// Share Link
+shareBtn.onclick = () => {
+  let shareUrl = window.location.href;
+  try {
+    if (window.top && window.top.location && window.top.location.href) {
+      shareUrl = window.top.location.href;
+    }
+  } catch {}
+  const done = () => {
+    const orig = shareBtn.innerHTML;
+    shareBtn.innerHTML = '✓ Copied!';
+    shareBtn.style.background = '#10b981';
+    shareBtn.style.borderColor = '#10b981';
+    setTimeout(() => {
+      shareBtn.innerHTML = orig;
+      shareBtn.style.background = '';
+      shareBtn.style.borderColor = '';
+    }, 2000);
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(shareUrl).then(done).catch(done);
+  } else {
+    done();
+  }
+};
+
+// Fullscreen Toggle
+const fsBtn = document.getElementById('fsBtn');
+fsBtn.onclick = toggleFullscreen;
+function toggleFullscreen() {
+  if (!document.fullscreenElement) {
+    document.documentElement.requestFullscreen().catch(() => {});
+  } else {
+    document.exitFullscreen();
+  }
+}
+
+// Zoom / Lightbox
+const lightbox = document.getElementById('lightbox');
+const lightboxImg = document.getElementById('lightboxImg');
+const lbCaption = document.getElementById('lbCaption');
+const zoomBtn = document.getElementById('zoomBtn');
+
+function updateLightbox() {
+  const slide = SLIDES[currentPage - 1];
+  lightboxImg.src = slide.file;
+  lightboxImg.alt = `Sociapa ${slide.full}`;
+  lbCaption.textContent = `${slide.full} (${currentPage} / ${totalPages})`;
+}
+
+function openLightbox() {
+  updateLightbox();
+  lightbox.classList.add('open');
+}
+
+function closeLightbox() {
+  lightbox.classList.remove('open');
+}
+
+zoomBtn.onclick = openLightbox;
+slideImg.onclick = openLightbox;
+
+// Keyboard Navigation
+window.addEventListener('keydown', (e) => {
+  if (lightbox.classList.contains('open')) {
+    if (e.key === 'Escape') closeLightbox();
+    else if (e.key === 'ArrowRight') { nextPage(); updateLightbox(); }
+    else if (e.key === 'ArrowLeft') { prevPage(); updateLightbox(); }
+    return;
+  }
+  if (e.target.tagName === 'INPUT') return;
+
+  if (e.key === 'ArrowRight' || e.key === ' ') {
+    e.preventDefault();
+    nextPage();
+  } else if (e.key === 'ArrowLeft') {
+    e.preventDefault();
+    prevPage();
+  } else if (e.key === 'f' || e.key === 'F') {
+    toggleFullscreen();
+  } else if (e.key === 'z' || e.key === 'Z') {
+    openLightbox();
+  }
+});
+
+// Touch Gestures for Mobile
+let touchStartX = 0;
+let touchEndX = 0;
+
+slideDisplay.addEventListener('touchstart', (e) => {
+  touchStartX = e.changedTouches[0].screenX;
+}, { passive: true });
+
+slideDisplay.addEventListener('touchend', (e) => {
+  touchEndX = e.changedTouches[0].screenX;
+  const diff = touchEndX - touchStartX;
+  if (Math.abs(diff) > 45) {
+    if (diff < 0) nextPage();
+    else prevPage();
+  }
+}, { passive: true });
+
+// Initial load
+showSlide(1, 'none');
+</script>
+
+</body>
+</html>
