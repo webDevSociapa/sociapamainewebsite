@@ -27,6 +27,7 @@ scratch/
 
 # Archives & Large Bundles
 *.zip
+!public/brand-kit/*.zip
 *.tar.gz
 *.tgz
 *.rar
