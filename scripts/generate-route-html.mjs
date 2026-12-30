@@ -53,6 +53,8 @@ const slugToManifestEntry = {
   2026: 'src/pages/Calendar2026.jsx',
   'calendar-2026': 'src/pages/CalendarViewer.jsx',
   'sociapa-profile': 'src/pages/CompanyProfile.jsx',
+  'ecommerce-profile': 'src/pages/EcommerceProfile.jsx',
+  'brand-guidelines': 'src/pages/BrandGuidelines.jsx',
   'pay-per-click-ppc-services-india': 'src/pages/AdExperience.jsx',
   'aggregator-platform-service': 'src/pages/AggregatorPlatform.jsx',
   'brand-identity-design': 'src/pages/BrandIdentityDesign.jsx',
@@ -360,6 +362,20 @@ const extraPages = {
     description:
       'Full-service brand & creative agency – digital marketing, social media, packaging, photography, SEO/AEO/GEO and PR. 100+ brands. 7+ years.',
     canonical: 'https://sociapa.com/sociapa-profile',
+  },
+  'ecommerce-profile': {
+    title: 'Sociapa – E-commerce & Quick Commerce Portfolio 2026 | Quick Commerce Listing',
+    h1: 'Sociapa E-commerce & Quick Commerce Portfolio 2026 – Quick Commerce Listing',
+    description:
+      "Sociapa's e-commerce and quick commerce creative portfolio: listing images, A+ and B+ content, PDP banners and performance ads for Blinkit, Zepto, Swiggy Instamart, Amazon, Flipkart, BigBasket and Tata 1mg.",
+    canonical: 'https://sociapa.com/ecommerce-profile',
+  },
+  'brand-guidelines': {
+    title: 'Sociapa Group Brand Guidelines & Official Logo Kit (PNG, SVG, PDF)',
+    h1: 'Sociapa Group Brand Guidelines & Logo Kit',
+    description:
+      'Download the official Sociapa Group Brand Guidelines PDF and complete logo kit in PNG, SVG, PDF, WebP and favicon formats for Sociapa, Brand Studio, Sociapa News and Influencer Network.',
+    canonical: 'https://sociapa.com/brand-guidelines',
   },
   '2026': {
     title: 'Social Media Calendar 2026 | Upcoming Dates & Campaigns | Sociapa',

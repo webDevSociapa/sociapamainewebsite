@@ -14,6 +14,8 @@ const CookieConsent = React.lazy(() => import('./components/CookieConsent'))
 // Lazy loaded routes (preserves clean CSS scoping per page)
 const ContactUs = React.lazy(() => import('./pages/ContactUs'))
 const CompanyProfile = React.lazy(() => import('./pages/CompanyProfile'))
+const EcommerceProfile = React.lazy(() => import('./pages/EcommerceProfile'))
+const BrandGuidelines = React.lazy(() => import('./pages/BrandGuidelines'))
 const CalendarViewer = React.lazy(() => import('./pages/CalendarViewer'))
 
 // Legal Pages
@@ -109,6 +111,8 @@ const routeLoaders = {
   '/terms-condition': () => import('./pages/TermsCondition'),
   '/sitemap': () => import('./pages/Sitemap'),
   '/sociapa-profile': () => import('./pages/CompanyProfile'),
+  '/ecommerce-profile': () => import('./pages/EcommerceProfile'),
+  '/brand-guidelines': () => import('./pages/BrandGuidelines'),
   '/calendar-2026': () => import('./pages/CalendarViewer'),
   '/admin': () => import('./pages/AdminGateway'),
 }
@@ -321,15 +325,16 @@ function useInternalLinkInterceptor() {
       // Do not intercept if user holds modifier key (cmd/ctrl for new tab)
       if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
 
-      // Do not intercept external links, mailto, tel, downloads, or explicit targets
+      // Do not intercept external links, mailto, tel, downloads, static files, or explicit targets
       if (
         anchor.target === '_blank' ||
+        anchor.hasAttribute('download') ||
         href.startsWith('http://') ||
         href.startsWith('https://') ||
         href.startsWith('mailto:') ||
         href.startsWith('tel:') ||
         href.startsWith('#') ||
-        href.endsWith('.pdf')
+        /\.(pdf|zip|png|svg|webp|ico|jpg|jpeg|ppsx)(\?|#|$)/i.test(href)
       ) {
         return;
       }
@@ -360,6 +365,7 @@ function App() {
   useScrollAnimate(deferredLocation.pathname);
   const isProfilePage =
     deferredLocation.pathname.includes('sociapa-profile') ||
+    deferredLocation.pathname.includes('ecommerce-profile') ||
     deferredLocation.pathname.includes('calendar-2026');
 
   return (
@@ -382,6 +388,8 @@ function App() {
             <Route path="/contact-us" element={<ContactUs />} />
             <Route path="/contact" element={<Navigate to="/contact-us" replace />} />
             <Route path="/sociapa-profile" element={<CompanyProfile />} />
+            <Route path="/ecommerce-profile" element={<EcommerceProfile />} />
+            <Route path="/brand-guidelines" element={<BrandGuidelines />} />
             
             {/* Legal Routes */}
             <Route path="/privacy-policy" element={<PrivacyPolicy />} />

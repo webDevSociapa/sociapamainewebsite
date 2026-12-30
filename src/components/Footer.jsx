@@ -77,6 +77,7 @@ const footerLinks = {
     { label: "Insights & Blog", href: "/blog" },
     { label: "Awards & Recognition", href: "/best-creative-and-digital-agency-award" },
     { label: "Press Release", href: "/sociapas-press-release" },
+    { label: "Brand Guidelines Deck", href: "/brand-guidelines" },
     { label: "ChatGPT Ads Playbook", href: "pdf/ChatGPT_Ads_India_FMCG_Playbook_Sociapa.pdf", isPdf: true, isNew: true },
     { label: "Contact Us", href: "/contact-us" },
   ],
@@ -210,8 +211,8 @@ export default function Footer() {
         <div className="sf-grid footer-grid">
           <div className="sf-logo-wrap footer-brand">
             <img
-              src={`${baseUrl}logo-sociapa-footer-1x.webp`}
-              srcSet={`${baseUrl}logo-sociapa-footer-1x.webp 1x, ${baseUrl}logo-sociapa-footer-2x.webp 2x`}
+              src={`${baseUrl}logo-sociapa-footer-1x.webp?v=65`}
+              srcSet={`${baseUrl}logo-sociapa-footer-1x.webp?v=65 1x, ${baseUrl}logo-sociapa-footer-2x.webp?v=65 2x`}
               alt="Sociapa Creative Agency"
               width="113"
               height="84"
@@ -220,7 +221,7 @@ export default function Footer() {
               className="sf-logo-img"
               onError={(i) => {
                 i.target.onerror = null
-                i.target.src = `${baseUrl}images/sociapa-register-footer-logo.png`
+                i.target.src = `${baseUrl}images/sociapa-register-footer-logo.png?v=65`
               }}
             />
             <p className="sf-tagline footer-tagline">
@@ -393,6 +394,7 @@ export default function Footer() {
           <div className="sf-bottom-links footer-bottom-links">
             <Link to="/sociapa-profile" state={{ autoDownload: true }}>Creative Profile</Link>
             <Link to="/sociapa-profile">Company Profile</Link>
+            <Link to="/ecommerce-profile">Quick Commerce Listing</Link>
             <Link to="/career">Career</Link>
             <Link to="/contact-us">Contact Us</Link>
             <Link to="/privacy-policy">Privacy Policy</Link>

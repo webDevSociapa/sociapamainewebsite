@@ -76,7 +76,7 @@ AddDefaultCharset UTF-8
   RewriteRule ^marketing-era-digital-traditional/?$ Marketing-Era-Digital-Traditional [R=301,L]
 
   # Strip trailing slash on non-root routes with 301 (excludes admin & static embed/asset dirs)
-  RewriteCond $1 !^(admin|calendar-embed|profile-embed|wp-content|uploads|assets|images|fonts|icons|pdf|profile|video|sociapa-profile-assets)(/|$) [NC]
+  RewriteCond $1 !^(admin|calendar-embed|profile-embed|ecommerce-profile-embed|brand-kit|wp-content|uploads|assets|images|fonts|icons|pdf|profile|video|sociapa-profile-assets)(/|$) [NC]
   RewriteRule ^(.+)/$ $1 [R=301,L]
 
   # 2. Prerendered route HTML: serve subfolder index.html if present

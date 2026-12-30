@@ -140,8 +140,8 @@ export default function Navbar() {
             onClick={() => { window.scrollTo(0, 0); setMenuOpen(false); setServicesOpen(false) }}
           >
             <img
-              src={`${base}logo-sociapa-clean-1x.webp?v=64`}
-              srcSet={`${base}logo-sociapa-clean-1x.webp?v=64 1x, ${base}logo-sociapa-clean-2x.webp?v=64 2x, ${base}logo-sociapa-clean-3x.webp?v=64 3x`}
+              src={`${base}logo-sociapa-clean-1x.webp?v=65`}
+              srcSet={`${base}logo-sociapa-clean-1x.webp?v=65 1x, ${base}logo-sociapa-clean-2x.webp?v=65 2x, ${base}logo-sociapa-clean-3x.webp?v=65 3x`}
               alt="Sociapa — Your Social Buddy"
               className="navbar-logo"
               width="86"
@@ -340,8 +340,8 @@ export default function Navbar() {
         <div className="mobile-nav-header">
           <Link to="/" onClick={() => { window.scrollTo(0, 0); setMenuOpen(false) }}>
             <img
-              src={`${base}logo-sociapa-clean-1x.webp`}
-              srcSet={`${base}logo-sociapa-clean-1x.webp 1x, ${base}logo-sociapa-clean-2x.webp 2x`}
+              src={`${base}logo-sociapa-clean-1x.webp?v=65`}
+              srcSet={`${base}logo-sociapa-clean-1x.webp?v=65 1x, ${base}logo-sociapa-clean-2x.webp?v=65 2x`}
               alt="Sociapa"
               className="navbar-logo"
               width="87"

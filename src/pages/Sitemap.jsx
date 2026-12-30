@@ -22,7 +22,9 @@ const sitemapData = [
       { label: 'Contact Us', href: '/contact-us', badge: 'Connect', desc: 'Noida HQ, Delhi NCR, Dubai UAE & London UK offices' },
       { label: 'Free Website Audit', href: '/free-website-audit', badge: 'Free Tool', desc: 'Instant comprehensive SEO & technical website report' },
       { label: 'Marketing Calendar 2027', href: '/calendar-2026', badge: '2027 Guide', desc: 'Month-by-month 2027 event dates and social campaign calendar' },
-      { label: 'Company Profile Deck', href: '/sociapa-profile', badge: 'Credentials', desc: 'Official agency credentials & service presentation' }
+      { label: 'Company Profile Deck', href: '/sociapa-profile', badge: 'Credentials', desc: 'Official agency credentials & service presentation' },
+      { label: 'Quick Commerce Listing', href: '/ecommerce-profile', badge: 'QComm Deck', desc: 'E-commerce & quick commerce creative portfolio for Blinkit, Zepto, Instamart & Amazon' },
+      { label: 'Brand Guidelines Deck', href: '/brand-guidelines', badge: 'Brand Kit', desc: 'Official 42-page brand guidelines PDF & downloadable PNG, SVG, PDF logos' }
     ]
   },
   {

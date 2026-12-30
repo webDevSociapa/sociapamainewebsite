@@ -46,3 +46,11 @@ Whenever deployment is approved, **Local, GitHub (`origin/main`), and Live VPS (
    - **Step B (Live Server):** Sync those exact same verified files to VPS `/home/sociapa/htdocs/sociapa.com/`, run `npm run build` (`vite build && node scripts/generate-route-html.mjs` with `/` base + Varnish restart), verify `nginx -t` / live `HTTP 200` + assets + `301` redirects on `https://sociapa.com/`.
 4. **Preserve Existing URLs & Functionality:** Never alter, remove, or break existing routes, redirects, case studies, forms, or APIs (`api.php` / `/admin/`) during any update.
 
+## Sitemap, llms.txt & Route Discovery Rule (CRITICAL — Zero Missing URLs)
+Whenever ANY new public page, blog post, case study, portfolio viewer, or URL is added or updated in this project:
+1. **`public/sitemap.xml`:** MUST add the new canonical `https://sociapa.com/...` `<url>` entry immediately (or update `<lastmod>` for edited URLs). Never ship a new page/route without adding it to `sitemap.xml`.
+2. **`public/llms.txt` & `src/pages/Sitemap.jsx`:** MUST also add/update the matching entry in `public/llms.txt` (AI discovery) and `src/pages/Sitemap.jsx` (HTML sitemap page).
+3. **`scripts/generate-route-html.mjs`:** MUST ensure the route generates pre-rendered HTML during `npm run build` (`vite build && node scripts/generate-route-html.mjs`).
+
+See detailed rule reference in [sitemap_sync.md](file:///.agents/rules/sitemap_sync.md).
+

@@ -1,10 +1,10 @@
-/* ═══════════════════════════════════════════════════════════════
-   SOCIAPA HOMEPAGE — MODERN PREMIUM AGENCY DESIGN STYLESHEET
+/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+   SOCIAPA HOMEPAGE â€” MODERN PREMIUM AGENCY DESIGN STYLESHEET
    Refined visual hierarchy, elevated whitespace, subtle depth,
    frosted glassmorphism, and polished micro-interactions.
-   ═══════════════════════════════════════════════════════════════ */
+   â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
 
-/* ── 1. HERO BANNER REFINEMENT ── */
+/* â”€â”€ 1. HERO BANNER REFINEMENT â”€â”€ */
 .home-hero-section {
   position: relative !important;
   width: 100% !important;
@@ -47,7 +47,7 @@
   -webkit-filter: contrast(1.06) saturate(1.04) brightness(1.02) !important;
 }
 
-/* Hide video on mobile — poster image is shown instead (CLS-safe CSS approach) */
+/* Hide video on mobile â€” poster image is shown instead (CLS-safe CSS approach) */
 @media (max-width: 768px) {
   .home-banner-video {
     display: none !important;
@@ -67,7 +67,7 @@
   z-index: 3;
 }
 
-/* ── 2. ABOUT SOCIAPA & STATS SECTION (FIGMA SPEC) ── */
+/* â”€â”€ 2. ABOUT SOCIAPA & STATS SECTION (FIGMA SPEC) â”€â”€ */
 .home-about-stats-section {
   background: #FFFFFF !important;
   padding: clamp(54px, 6.5vw, 84px) 0 !important;
@@ -185,7 +185,6 @@
   background-color: #D8D8D8 !important;
   flex-shrink: 0 !important;
 }
-
 /* Fallback backward compatibility for .stats-section if referenced elsewhere */
 .stats-section {
   background: #FFFFFF !important;
@@ -211,7 +210,7 @@
   color: #6c757d !important;
 }
 
-/* ── 3. SERVICES SECTION WITH ENHANCED CARDS ── */
+/* â”€â”€ 3. SERVICES SECTION WITH ENHANCED CARDS â”€â”€ */
 .home-services-section {
   background: #F8FAFC !important;
   padding: 96px 0 !important;
@@ -375,7 +374,7 @@
   box-shadow: 0 8px 24px rgba(210, 12, 12, 0.6) !important;
 }
 
-/* ── 4. PROJECTS / FEATURED WORK REFINEMENT (FIGMA DARK MATCH) ── */
+/* â”€â”€ 4. PROJECTS / FEATURED WORK REFINEMENT (FIGMA DARK MATCH) â”€â”€ */
 .projects-section {
   background: #000000 !important;
   color: #FFFFFF !important;
@@ -635,7 +634,7 @@
   transform: scale(1.05) !important;
 }
 
-/* Side Info Content — Option 2 Real Campaign Details */
+/* Side Info Content â€” Option 2 Real Campaign Details */
 .projects-side-info {
   display: flex !important;
   flex-direction: column !important;
@@ -1338,7 +1337,7 @@
   }
 }
 
-/* ── 5. CLIENTS GRID — FIGMA MATCH ── */
+/* â”€â”€ 5. CLIENTS GRID â€” FIGMA MATCH â”€â”€ */
 
 /* Section wrapper */
 .clients-section-figma {
@@ -1346,7 +1345,7 @@
   padding: 80px 0 80px;
 }
 
-/* Header row: left heading + right "View more →" */
+/* Header row: left heading + right "View more â†’" */
 .clients-header-row {
   display: flex;
   justify-content: space-between;
@@ -1404,7 +1403,7 @@
   margin: 0 0 32px 0;
 }
 
-/* Tabs — plain underline style */
+/* Tabs â€” plain underline style */
 .clients-tabs-fig-wrap {
   margin-bottom: 32px;
   overflow-x: auto;
@@ -1444,7 +1443,7 @@
   border-bottom-color: #111111;
 }
 
-/* Grid — table with crisp interior dividers and open sides */
+/* Grid â€” table with crisp interior dividers and open sides */
 .clients-grid-fig {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -1614,7 +1613,7 @@
   }
 }
 
-/* ── 6. PLATFORM PARTNERS — RED BANNER ── */
+/* â”€â”€ 6. PLATFORM PARTNERS â€” RED BANNER â”€â”€ */
 
 /* Full-width red banner */
 .partners-banner-section {
@@ -1775,7 +1774,7 @@
   }
 }
 
-/* ── 7. AWARDS & CERTIFICATION SECTION — FIGMA MATCH ── */
+/* â”€â”€ 7. AWARDS & CERTIFICATION SECTION â€” FIGMA MATCH â”€â”€ */
 .awards-fig-section {
   background: #FFFFFF !important;
   padding: 80px 0 96px !important;
@@ -2070,7 +2069,7 @@
   }
 }
 
-/* ── 8. ECOSYSTEM SECTION — FIGMA MATCH ── */
+/* â”€â”€ 8. ECOSYSTEM SECTION â€” FIGMA MATCH â”€â”€ */
 
 .eco-fig-section {
   background: #FFFFFF;
@@ -2221,8 +2220,8 @@
 }
 
 .eco-fig-row-logo {
-  max-height: 50px;
-  max-width: 170px;
+  max-height: 52px;
+  max-width: 210px;
   object-fit: contain;
   display: block;
   transition: transform 0.3s ease;
@@ -2266,8 +2265,8 @@
 }
 
 .eco-fig-card-logo {
-  max-height: 42px;
-  max-width: 180px;
+  max-height: 44px;
+  max-width: 210px;
   object-fit: contain;
   display: block;
 }
@@ -2380,9 +2379,9 @@
   }
 }
 
-/* ── 9. CASE STUDIES SECTION — FIGMA MATCH ── */
+/* â”€â”€ 9. CASE STUDIES SECTION â€” FIGMA MATCH â”€â”€ */
 
-/* Section — warm sand/cream bg */
+/* Section â€” warm sand/cream bg */
 .cs-fig-section {
   background: #FAF8F5;
   padding: 80px 0 90px;
@@ -2451,7 +2450,7 @@
   transform: translateX(3px);
 }
 
-/* 2-column asymmetrical grid — exact Figma match */
+/* 2-column asymmetrical grid â€” exact Figma match */
 .cs-fig-grid {
   display: grid;
   grid-template-columns: repeat(12, 1fr);
@@ -2759,7 +2758,7 @@
   }
 }
 
-/* ── 10. BLOG SECTION — FIGMA MATCH ── */
+/* â”€â”€ 10. BLOG SECTION â€” FIGMA MATCH â”€â”€ */
 
 .blog-fig-section {
   background: #FFFFFF;
@@ -2870,7 +2869,7 @@
   margin: 24px 0 36px 0;
 }
 
-/* Horizontal Cards Track — Sleek & Clean (No scrollbar) */
+/* Horizontal Cards Track â€” Sleek & Clean (No scrollbar) */
 .blog-fig-track {
   display: flex;
   gap: 32px;
@@ -3038,7 +3037,7 @@
   }
 }
 
-/* ── 11. CTA BANNER — FIGMA MATCH ── */
+/* â”€â”€ 11. CTA BANNER â€” FIGMA MATCH â”€â”€ */
 .cta-fig-section {
   background-color: #bc2317 !important;
   background-size: cover !important;
@@ -3194,7 +3193,7 @@
   }
 }
 
-/* ── 12. RESPONSIVE POLISH (MOBILE & TABLETS) ── */
+/* â”€â”€ 12. RESPONSIVE POLISH (MOBILE & TABLETS) â”€â”€ */
 @media (max-width: 991px) {
   .home-about-stats-wrapper {
     grid-template-columns: 1fr !important;
@@ -3313,7 +3312,7 @@
   }
 }
 
-/* ── Content Visibility for Offscreen Sections (Drastically boosts Mobile Speed & TBT) ── */
+/* â”€â”€ Content Visibility for Offscreen Sections (Drastically boosts Mobile Speed & TBT) â”€â”€ */
 .home-services-section,
 .projects-section,
 #clients,

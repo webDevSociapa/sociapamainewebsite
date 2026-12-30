@@ -9,7 +9,7 @@ export default function Ecosystem() {
       id: 'brand-studio',
       title: 'BRAND STUDIO',
       link: 'https://sociapabrandstudio.com/',
-      logo: `${base}images/eco-system/brand-studio.png`,
+      logo: `${base}images/eco-system/brand-studio.png?v=65`,
       tag: 'CREATIVE AGENCY',
       desc: 'Full-service brand architecture, packaging design, video production, and high-ROI campaigns.'
     },
@@ -17,7 +17,7 @@ export default function Ecosystem() {
       id: 'sociapa-news',
       title: 'SOCIAPA NEWS',
       link: 'https://sociapanews.com',
-      logo: `${base}images/eco-system/sociapa-news.png`,
+      logo: `${base}images/eco-system/sociapa-news.png?v=65`,
       tag: 'MEDIA & PRESS',
       desc: 'Breaking industry stories, trending culture, marketing insights, and digital-first journalism.'
     },
@@ -41,7 +41,7 @@ export default function Ecosystem() {
       id: 'sociapa-influencer',
       title: 'SOCIAPA INFLUENCER',
       link: 'https://sociapainfluencer.com',
-      logo: `${base}images/eco-system/Influencer-new-Logo-light.png`,
+      logo: `${base}images/eco-system/Influencer-new-Logo-light.png?v=65`,
       tag: 'CREATOR NETWORK',
       desc: 'Top-tier creator management, brand collaborations, viral campaigns, and influencer strategy.'
     }

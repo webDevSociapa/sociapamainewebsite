@@ -22,7 +22,7 @@ export default function FloatingButtons() {
         </a>
       </div>
 
-      {/* Company Profile + Email — RIGHT side */}
+      {/* Company Profile (1st) + Quick Commerce Listing (2nd) + Email (3rd) — RIGHT side */}
       <div className="floating-btns floating-right">
         <Link
           to="/sociapa-profile"
@@ -35,6 +35,20 @@ export default function FloatingButtons() {
             <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
           </svg>
           <span className="float-label float-label-left">Company Profile</span>
+        </Link>
+
+        <Link
+          to="/ecommerce-profile"
+          className="float-btn float-btn-qcomm"
+          aria-label="Quick Commerce Listing"
+          style={{ marginBottom: '20px' }}
+        >
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <path d="M12.5 10.5 10 14.5h3l-1.5 3.5" />
+          </svg>
+          <span className="float-label float-label-left">Quick Commerce Listing</span>
         </Link>
 
         <Link
