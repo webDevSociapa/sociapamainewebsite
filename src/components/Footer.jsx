@@ -154,6 +154,7 @@ const socials = [
 
 export default function Footer() {
   const baseUrl = import.meta.env.BASE_URL || '/'
+  const currentYear = new Date().getFullYear()
   const [activeCity, setActiveCity] = useState('delhi')
   const selectedCity = localCities.find((c) => c.slug === activeCity) || localCities[0]
 
@@ -389,7 +390,7 @@ export default function Footer() {
       <div className="sf-bottom-wrap">
         <div className="sf-bottom footer-bottom">
           <span className="sf-copyright">
-            © 2019-2026 Sociapa. All rights reserved. Creative Digital Marketing Agency — Noida · Delhi NCR · Dubai · London
+            © 2019-{currentYear} Sociapa. All rights reserved. Creative Digital Marketing Agency — Noida · Delhi NCR · Dubai · London
           </span>
           <div className="sf-bottom-links footer-bottom-links">
             <Link to="/sociapa-profile" state={{ autoDownload: true }}>Creative Profile</Link>

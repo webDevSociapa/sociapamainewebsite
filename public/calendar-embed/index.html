@@ -1034,7 +1034,7 @@ footer span { color: #fff; font-weight: 700; }
 
 <!-- Footer -->
 <footer>
-  <p>&copy; 2027 <span>Sociapa</span> · Social Media &amp; Marketing Calendar 2027 · All Rights Reserved</p>
+  <p>&copy; <time id="copyYear">2027</time> <span>Sociapa</span> · Social Media &amp; Marketing Calendar 2027 · All Rights Reserved</p>
 </footer>
 
 <!-- Lightbox Zoom Modal -->
@@ -1519,6 +1519,8 @@ slideDisplay.addEventListener('touchend', (e) => {
 }, { passive: true });
 
 // Initial load
+const copyYearEl = document.getElementById('copyYear');
+if (copyYearEl) copyYearEl.textContent = new Date().getFullYear();
 showSlide(1, 'none');
 </script>
 

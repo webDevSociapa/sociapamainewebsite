@@ -141,13 +141,13 @@ export default function CompanyProfile() {
   return (
     <>
       <Helmet>
-        <title>Sociapa – Brand &amp; Creative Portfolio 2026 | Digital Marketing Agency India</title>
+        <title>Sociapa – Brand &amp; Creative Portfolio | Digital Marketing Agency India</title>
         <meta name="description" content="Full-service brand &amp; creative agency – digital marketing, social media, packaging, photography, SEO/AEO/GEO and PR. 100+ brands. 7+ years." />
         <link rel="canonical" href="https://sociapa.com/sociapa-profile" />
         <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
         <meta property="og:locale" content="en_US" />
         <meta property="og:type" content="website" />
-        <meta property="og:title" content="Sociapa Brand & Creative Portfolio 2026 | Digital Marketing Agency India" />
+        <meta property="og:title" content="Sociapa Brand & Creative Portfolio | Digital Marketing Agency India" />
         <meta property="og:description" content="Full-service brand & creative agency – digital marketing, social media, packaging, photography, SEO/AEO/GEO and PR. 100+ brands. 7+ years." />
         <meta property="og:url" content="https://sociapa.com/sociapa-profile" />
         <meta property="og:site_name" content="SOCIAPA" />
@@ -156,7 +156,7 @@ export default function CompanyProfile() {
         <meta property="og:image:height" content="630" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:site" content="@sociapa" />
-        <meta name="twitter:title" content="Sociapa Brand & Creative Portfolio 2026 | Digital Marketing Agency India" />
+        <meta name="twitter:title" content="Sociapa Brand & Creative Portfolio | Digital Marketing Agency India" />
         <meta name="twitter:description" content="Full-service brand & creative agency – digital marketing, social media, packaging, photography, SEO/AEO/GEO and PR. 100+ brands. 7+ years." />
         <meta name="twitter:image" content="https://sociapa.com/images/sociapa-og-preview.png" />
         {/* High-priority preload for Slide 1 (<0.5s instant paint) & predictive prefetch */}
@@ -240,7 +240,7 @@ export default function CompanyProfile() {
             border: 0,
           }}
         >
-          Sociapa Brand &amp; Creative Portfolio 2026 | Digital Marketing Agency India
+          Sociapa Brand &amp; Creative Portfolio | Digital Marketing Agency India
         </h1>
         <Link to="/" className="company-profile-back-btn" title="Back to Website">
           <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
@@ -277,7 +277,7 @@ export default function CompanyProfile() {
               </button>
 
               <div className="cp-modal-header">
-                <span className="cp-modal-eyebrow">Sociapa 2026 Company Profile</span>
+                <span className="cp-modal-eyebrow">Sociapa Company Profile</span>
                 <h2 id="cpModalTitle" className="cp-modal-title">Download Company Profile</h2>
                 <p className="cp-modal-subtitle">
                   Share your basic details below and your PDF download will start automatically.
@@ -289,7 +289,7 @@ export default function CompanyProfile() {
                   <div className="cp-success-icon" aria-hidden="true">&#10003;</div>
                   <h3>Thank You! Download Started</h3>
                   <p>
-                    Sociapa&apos;s 2026 Company Profile PDF is downloading now. If it doesn&apos;t start automatically, click the button below.
+                    Sociapa&apos;s Company Profile PDF is downloading now. If it doesn&apos;t start automatically, click the button below.
                   </p>
                   <div className="cp-success-actions">
                     <a

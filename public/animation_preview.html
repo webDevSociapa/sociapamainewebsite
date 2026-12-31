@@ -1432,7 +1432,7 @@
       <div class="sf-bottom-wrap">
         <div class="sf-bottom footer-bottom">
           <span class="sf-copyright">
-            © 2019-2026 Sociapa. All rights reserved. Creative Digital Marketing Agency — Noida · Delhi NCR · Dubai · London
+            © 2019-<time id="copyYear">2026</time> Sociapa. All rights reserved. Creative Digital Marketing Agency — Noida · Delhi NCR · Dubai · London
           </span>
           <div class="sf-bottom-links footer-bottom-links">
             <a href="/sociapareact/privacy-policy">Privacy Policy</a>
@@ -1604,6 +1604,8 @@
       window.addEventListener('wheel', () => { if (touring) stopTour(); }, { passive: true });
       window.addEventListener('touchstart', () => { if (touring) stopTour(); }, { passive: true });
 
+      const copyYearEl = document.getElementById('copyYear');
+      if (copyYearEl) copyYearEl.textContent = new Date().getFullYear();
       initScrollReveals();
     })();
   </script>

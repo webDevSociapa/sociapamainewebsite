@@ -357,15 +357,15 @@ const extraPages = {
     canonical: 'https://sociapa.com/calendar-2026',
   },
   'sociapa-profile': {
-    title: 'Sociapa – Brand & Creative Portfolio 2026 | Digital Marketing Agency India',
-    h1: 'Sociapa — Brand & Creative Portfolio 2026',
+    title: 'Sociapa – Brand & Creative Portfolio | Digital Marketing Agency India',
+    h1: 'Sociapa — Brand & Creative Portfolio',
     description:
       'Full-service brand & creative agency – digital marketing, social media, packaging, photography, SEO/AEO/GEO and PR. 100+ brands. 7+ years.',
     canonical: 'https://sociapa.com/sociapa-profile',
   },
   'ecommerce-profile': {
-    title: 'Sociapa – E-commerce & Quick Commerce Portfolio 2026 | Quick Commerce Listing',
-    h1: 'Sociapa E-commerce & Quick Commerce Portfolio 2026 – Quick Commerce Listing',
+    title: 'Sociapa – E-commerce & Quick Commerce Portfolio | Quick Commerce Listing',
+    h1: 'Sociapa E-commerce & Quick Commerce Portfolio – Quick Commerce Listing',
     description:
       "Sociapa's e-commerce and quick commerce creative portfolio: listing images, A+ and B+ content, PDP banners and performance ads for Blinkit, Zepto, Swiggy Instamart, Amazon, Flipkart, BigBasket and Tata 1mg.",
     canonical: 'https://sociapa.com/ecommerce-profile',
